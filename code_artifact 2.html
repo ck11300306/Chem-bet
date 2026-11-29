@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今天趕進度 🧪</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    input[type="range"].time-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    input[type="range"].time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0f766e;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.42);
+      cursor: grab;
+    }
+    input[type="range"].time-slider-amber::-webkit-slider-thumb {
+      background: #d97706;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.42);
+    }
+
+    .clean-input {
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+      letter-spacing: 0;
+      line-height: 1.4;
+    }
+
+    @keyframes modalSpring {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-spring {
+      animation: modalSpring 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. HEADER: TITLE, RULES MODAL TRIGGER, LIVE CLOCK & SYNC BADGE          -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">今天趕進度 🧪</h1>
+        <button id="btn-open-rules" type="button" class="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition active:scale-95">
+          📖 遊戲說明
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap tnum">
+        <button id="btn-cloud-status" type="button" title="點擊查看雲端連線狀態" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
+          <span id="cloud-status-text">🟡 連線中</span>
+        </button>
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200">
+          <span id="header-date-weekday" class="text-xs sm:text-sm font-bold text-teal-800">----/--/--（星期-）</span>
+          <span id="header-clock" class="font-mono text-sm font-extrabold text-slate-900">--:--:--</span>
+          <span id="header-phase" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">休盤中</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- 2. MAIN CONTENT                                                         -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT PANEL (7 cols) -->
+      <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+
+        <!-- VIEW A: Idle / Off-Hours -->
+        <div id="view-idle" class="hidden py-10 text-center space-y-3">
+          <div class="text-4xl">🧪</div>
+          <h2 id="idle-title" class="text-lg font-black text-slate-900">目前非開盤時段</h2>
+          <div id="idle-today-summary" class="hidden mx-auto max-w-sm rounded-xl bg-teal-50 border border-teal-200 px-4 py-2.5 text-xs font-bold text-teal-900 tnum">
+            今日已開獎：到教室 <span id="idle-arr-time" class="font-mono">--:--</span> ｜ 開始上課 <span id="idle-cls-time" class="font-mono">--:--</span>
+          </div>
+          <div class="inline-flex flex-col items-center rounded-2xl bg-slate-50 border border-slate-200 px-5 py-3 tnum">
+            <span id="next-open-label" class="text-xs font-bold text-slate-500">距離下次開盤</span>
+            <span id="next-open-countdown" class="font-mono text-xl font-black text-teal-700 mt-0.5">--:--:--</span>
+          </div>
+          <p id="idle-sub-hint" class="text-xs text-slate-400">每週一、四、五 12:00～12:50 準時開盤，點左上角「📖 遊戲說明」查看規則</p>
+        </div>
+
+        <!-- VIEW B: Open Betting Form -->
+        <div id="view-open" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-black text-slate-900">預測老師時間</h2>
+              <span id="open-test-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">最終測試場</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs font-mono font-bold text-slate-500 tnum">
+              <span id="open-lock-countdown" class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 border border-rose-200">封盤倒數 --:--</span>
+              <span>已下注 <span id="open-bet-count" class="text-teal-700">0</span> / 38</span>
+            </div>
+          </div>
+
+          <div id="my-bet-card" class="hidden rounded-2xl bg-teal-50/90 border border-teal-200 p-4 space-y-2.5 tnum">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-black text-teal-900">✅ 已完成下注</span>
+              <span id="my-bet-seat-label" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white text-teal-800 border border-teal-200">--</span>
+            </div>
+            <div class="text-sm font-bold text-slate-700 bg-white rounded-xl px-3.5 py-2.5 border border-teal-100 flex flex-wrap items-center justify-between gap-2">
+              <span>🚪 到教室 <b id="my-bet-arrival" class="font-mono text-base text-teal-700">13:05</b></span>
+              <span class="text-slate-300">｜</span>
+              <span>📖 開始上課 <b id="my-bet-class" class="font-mono text-base text-amber-700">13:15</b></span>
+            </div>
+            <p id="my-bet-lock-hint" class="text-[11px] text-teal-800/80 font-medium">每人每場限下注一次，封盤後自動顯示即時勝率與回報按鈕</p>
+          </div>
+
+          <form id="bet-form" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="seat-select" class="block text-xs font-bold text-slate-600 mb-1">座號 (1–38)</label>
+                <select id="seat-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-base sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white cursor-pointer"></select>
+              </div>
+              <div>
+                <label for="nickname-input" class="block text-xs font-bold text-slate-600 mb-1">暱稱（選填）</label>
+                <input id="nickname-input" type="text" maxlength="20" placeholder="最多 20 字" autocomplete="off" class="clean-input w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-base sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-700">🚪 到教室時間</span>
+                <span id="readout-arrival" class="font-mono text-2xl font-black text-teal-700 tnum">13:05</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button id="btn-arr-minus" type="button" aria-label="減少到教室 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">−</button>
+                <input id="slider-arrival" type="range" min="770" max="825" step="1" value="785" class="time-slider flex-1" />
+                <button id="btn-arr-plus" type="button" aria-label="增加到教室 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">+</button>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 px-12 tnum">
+                <span id="arr-tick-min">12:50</span><span id="arr-tick-mid">13:15</span><span id="arr-tick-max">13:45</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-slate-700">📖 開始上課時間</span>
+                  <span id="constraint-hint" class="opacity-0 transition-opacity duration-200 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">
+                    不可早於到教室
+                  </span>
+                </div>
+                <span id="readout-class" class="font-mono text-2xl font-black text-amber-600 tnum">13:15</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button id="btn-cls-minus" type="button" aria-label="減少開始上課 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">−</button>
+                <input id="slider-class" type="range" min="770" max="825" step="1" value="795" class="time-slider time-slider-amber flex-1" />
+                <button id="btn-cls-plus" type="button" aria-label="增加開始上課 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">+</button>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 px-12 tnum">
+                <span id="cls-tick-min">12:50</span><span id="cls-tick-mid">13:15</span><span id="cls-tick-max">13:45</span>
+              </div>
+            </div>
+
+            <button id="btn-submit-bet" type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-600 disabled:bg-slate-300 text-white font-black text-sm shadow-sm transition active:scale-[0.99]">
+              送出預測
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW C: Locked Phase — Sequential Report Buttons -->
+              <button id="tab-prob-arrival" type="button" class="px-2.5 py-1 rounded-md bg-teal-700 text-white transition">到教室勝率</button>
+              <button id="tab-prob-class" type="button" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課勝率</button>
+            </div>
+          </div>
+
+          <div id="report-buttons-grid" class="grid grid-cols-1 gap-3">
+            <button id="btn-report-arrived" type="button" class="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 disabled:bg-teal-50 disabled:text-teal-800 disabled:border disabled:border-teal-200 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
+              <span id="label-report-arrived">🚪 老師來了 (0/3)</span>
+            </button>
+            <button id="btn-report-class" type="button" class="hidden w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-amber-50 disabled:text-amber-800 disabled:border disabled:border-amber-200 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
+              <span id="label-report-class">📖 老師開始上課了 (0/3)</span>
+            </button>
+          </div>
+          <p id="report-step-hint" class="text-[11px] font-medium text-slate-400 text-center">
+            跨裝置同步：累計 3 台裝置回報「老師來了」後，才會出現「老師開始上課了」按鈕
+          </p>
+
+          <div id="confirmed-bar" class="hidden flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold tnum">
+            <span class="text-teal-800">🚪 到教室：<span id="confirmed-arrival" class="font-mono text-sm font-black">--:--</span></span>
+            <span class="text-amber-700">📖 開始上課：<span id="confirmed-class" class="font-mono text-sm font-black">--:--</span></span>
+          </div>
+
+          <div id="prob-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL (5 cols): Live Class Bets List -->
+      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-slate-900">全班下注清單</h3>
+          <span id="bets-list-count" class="text-xs font-mono font-bold text-slate-500 tnum">0 / 38 人</span>
+        </div>
+        <div id="bets-list" class="space-y-2 max-h-[400px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- Lower Grid: Leaderboards (6 cols) + Statistics Charts (6 cols) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-base font-black text-slate-900">🏆 神準排行榜</h2>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-bold">
+            <button data-lb="all" class="lb-tab px-2.5 py-1 rounded-md bg-teal-700 text-white transition">全部</button>
+            <button data-lb="arrival" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">到教室</button>
+            <button data-lb="class" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm tnum">
+            <thead>
+              <tr class="text-xs text-slate-400 border-b border-slate-100">
+                <th class="pb-2 font-bold w-10 text-center">#</th>
+                <th class="pb-2 font-bold">同學</th>
+                <th class="pb-2 font-bold text-right">平均誤差</th>
+                <th class="pb-2 font-bold text-right">接近分數</th>
+                <th class="pb-2 font-bold text-right">場次</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-base font-black text-slate-900">📊 時間統計圖表</h2>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-bold">
+            <button data-chart="ALL" class="chart-tab px-2.5 py-1 rounded-md bg-slate-800 text-white transition">全部時間</button>
+            <button data-chart="1" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期一</button>
+            <button data-chart="4" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期四</button>
+            <button data-chart="5" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期五</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center tnum">
+          <div class="rounded-xl bg-teal-50/80 border border-teal-100 py-2 px-2">
+            <div class="text-[11px] font-bold text-teal-800">平均到教室</div>
+            <div id="stat-avg-arrival" class="font-mono text-base sm:text-lg font-black text-teal-900">--:--</div>
+          </div>
+          <div class="rounded-xl bg-amber-50/80 border border-amber-100 py-2 px-2">
+            <div class="text-[11px] font-bold text-amber-800">平均開始上課</div>
+            <div id="stat-avg-class" class="font-mono text-base sm:text-lg font-black text-amber-900">--:--</div>
+          </div>
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 py-2 px-2">
+            <div class="text-[11px] font-bold text-slate-600">平均遲到</div>
+            <div id="stat-avg-late" class="font-mono text-base sm:text-lg font-black text-slate-900">-- 分</div>
+          </div>
+        </div>
+
+        <div class="relative w-full h-56">
+          <canvas id="statsChart"></canvas>
+          <div id="chart-empty-overlay" class="hidden absolute inset-0 flex items-center justify-center bg-white/85 rounded-xl text-xs font-bold text-slate-400">
+            尚無歷史統計紀錄
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- 3. GAME RULES MODAL                                                     -->
+  <!-- ======================================================================= -->
+  <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-modal-spring">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">📖 遊戲說明</h3>
+        <button id="btn-close-rules" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+      <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+        <li><b>正式開盤：</b>每週一、週四、週五 <b>12:00～12:50</b> 開放下注，每人每場限選一個座號下注一次（開始上課時間不可早於到教室時間）。</li>
+        <li><b>封盤與勝率：</b><b>12:50</b> 準時封盤，系統依台灣時間與歷史趨勢即時計算各座號勝率。</li>
+        <li><b>兩段式回報：</b>封盤後先由 <b>3 位同學</b>按下「🚪 老師來了」確認到班時間並跳出排名；確認後才會出現「📖 老師開始上課了」按鈕，再滿 <b>3 位同學</b>回報即完成最終結算與排行榜更新。</li>
+        <li id="rules-test-note" class="text-amber-800"><b>最終測試場：</b>本週日（2026/11/29）<b>14:40～14:45</b> 加開一次獨立測試場，資料與正式週一／四／五排行榜隔離，不影響日後統計。</li>
+      </ol>
+      <button id="btn-close-rules-2" type="button" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm transition active:scale-95">
+        明白，開始玩
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 4. SETTLEMENT POPUP MODAL + CONFETTI                                    -->
+  <!-- ======================================================================= -->
+  <div id="settlement-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+    <div id="settlement-card" class="relative z-50 w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 text-center space-y-4">
+      <div id="modal-title" class="text-lg font-black text-slate-900">🚪 老師到教室！</div>
+      <div id="modal-content" class="space-y-3"></div>
+      <button id="btn-close-modal" type="button" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+        知道了
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 5. CLOUD DIAGNOSTICS MODAL                                              -->
+  <!-- ======================================================================= -->
+  <div id="diag-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-modal-spring">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">📡 雲端連線狀態</h3>
+        <button id="btn-close-diag" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-xs tnum">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">連線狀態</span>
+          <span id="diag-status" class="font-bold text-slate-900">連線中...</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">專案／模式</span>
+          <span id="diag-backend" class="font-mono text-teal-800 font-bold">chemteacherlate (V2 節流架構)</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">裝置／Auth UID</span>
+          <span id="diag-uid" class="font-mono text-slate-800 truncate max-w-[220px]">--</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">今日場次</span>
+          <span id="diag-session" class="font-mono text-slate-800">--</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">最後同步</span>
+          <span id="diag-lastsync" class="font-mono text-slate-800">--:--:--</span>
+        </div>
+      </div>
+
+      <div id="diag-tip" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 leading-relaxed font-medium"></div>
+
+      <div id="diag-errors" class="rounded-xl bg-slate-900 text-teal-400 font-mono text-[11px] p-3 max-h-32 overflow-y-auto">
+        目前無錯誤紀錄
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-reconnect" type="button" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-xs transition active:scale-95">
+          🔄 重新連線
+        </button>
+        <button id="btn-close-diag-2" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 6. FIREBASE v11 MODULAR SDK & HIGH-EFFICIENCY 2-YEAR+ ENGINE            -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, collection, updateDoc, onSnapshot, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // CONSTANTS & SCHEDULE CONFIG (TAIPEI UTC+8)
+    // =========================================================================
+    const APP_ID = 'chem-rush-v1';
+    const FINAL_TEST_DATE = '2026-11-29'; // 單次最終測試：本週日 14:40 開盤 / 14:45 封盤
+    const MAX_HISTORY_KEEP = 360;         // 保留近 360 場（>2.5 學年），確保單文件永遠 < 30KB
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBzf4_I0jP9qZ-ukJUNAdQqVY-LTmY3LN8",
+      authDomain: "chemteacherlate.firebaseapp.com",
+      projectId: "chemteacherlate",
+      storageBucket: "chemteacherlate.firebasestorage.app",
+      messagingSenderId: "967489539000",
+      appId: "1:967489539000:web:7bddb02e45bf1108a7dd4d",
+      measurementId: "G-17591JFCSM"
+    };
+
+    const WEEKDAY_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const TAIPEI_FMT = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+
+    // =========================================================================
+    // RUNTIME STATE (SCOPED STRICTLY TO TODAY + 1 COMPACT SUMMARY DOC)
+    // =========================================================================
+    let db = null;
+    let authUnsub = null;
+    let dataUnsubs = [];
+    let statsChart = null;
+    let constraintTimer = null;
+    let confettiAnimId = null;
+    let healTimer = null;
+    let rafPending = false;
+    let pendingDirty = { clock: false, bets: false, reports: false, probs: false, lb: false, chart: false, diag: false };
+
+    const state = {
+      userId: null,
+      activeDateKey: null,
+      activeSummaryId: null,
+      cloudStatus: 'connecting', // 'connecting' | 'connected' | 'error'
+      lastSyncAt: null,
+      errors: [],
+      diagTip: '',
+      session: null,             // Only TODAY'S session doc: chem_sessions/{dateKey}
+      betsToday: [],             // Only TODAY'S bets subcollection: chem_sessions/{dateKey}/bets (max 38 docs)
+      summary: { leaderboard: {}, history: [] }, // Single compact doc: chem_meta/summary (or test_2026_11_29)
+      summaryVersion: 0,
+      probTab: 'arrival',
+      lbTab: 'all',
+      chartTab: 'ALL',
+      // Dirty-check signatures to prevent unnecessary DOM / Chart.js work
+      lastSeatSig: '',
+      lastBetsSig: '',
+      lastProbSig: '',
+      lastLbSig: '',
+      lastChartSig: '',
+      lastSliderSchedKey: '',
+      submittingBet: false,
+      submittingReport: false
+    };
+
+    const tracker = {
+      initDone: false,
+      dateKey: null,
+      arrivedMin: null,
+      classMin: null
+    };
+
+    // Firestore paths (Hybrid V2: Zero cross-day read bloat, zero 40-user write contention)
+    const sessionDocRef = (dateKey) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey);
+    const betsColRef = (dateKey) => collection(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey, 'bets');
+    const betSeatRef = (dateKey, seat) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey, 'bets', `seat_${seat}`);
+    const summaryDocRef = (summaryId) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', summaryId);
+
+    // =========================================================================
+    // TAIPEI TIME & SCHEDULE HELPERS (100% TIMEZONE-INDEPENDENT)
+    // =========================================================================
+    function getTaipeiNow(date = new Date()) {
+      const parts = TAIPEI_FMT.formatToParts(date);
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+      const year = Number(map.year);
+      const month = Number(map.month);
+      const day = Number(map.day);
+      const hour = Number(map.hour) % 24;
+      const minute = Number(map.minute);
+      const second = Number(map.second);
+      const weekday = WEEKDAY_MAP[map.weekday] ?? date.getDay();
+      const mm = String(month).padStart(2, '0');
+      const dd = String(day).padStart(2, '0');
+      return {
+        year, month, day, weekday, hour, minute, second,
+        dateKey: `${year}-${mm}-${dd}`,
+        shortDate: `${mm}/${dd}`,
+        fullDateWeekday: `${year}/${mm}/${dd}（${WEEKDAY_ZH[weekday]}）`,
+        totalSec: hour * 3600 + minute * 60 + second,
+        totalMin: hour * 60 + minute
+      };
+    }
+
+    function taipeiMs(year, month, day, hour, minute) {
+      const mm = String(month).padStart(2, '0');
+      const dd = String(day).padStart(2, '0');
+      const hh = String(hour).padStart(2, '0');
+      const mi = String(minute).padStart(2, '0');
+      return Date.parse(`${year}-${mm}-${dd}T${hh}:${mi}:00+08:00`);
+    }
+
+    function getScheduleForDate(dateKey, weekday) {
+      if (dateKey === FINAL_TEST_DATE) {
+        return {
+          key: 'final_test',
+          isOpenDay: true,
+          isFinalTest: true,
+          openHour: 14, openMin: 40,
+          closeHour: 14, closeMin: 45,
+          openSec: 14 * 3600 + 40 * 60,
+          closeSec: 14 * 3600 + 45 * 60,
+          openLabel: '14:40',
+          closeLabel: '14:45',
+          betMin: 14 * 60 + 45,      // 14:45
+          betMax: 15 * 60 + 40,      // 15:40
+          baselineMin: 14 * 60 + 55, // 14:55
+          defaultArr: 14 * 60 + 50,  // 14:50
+          defaultCls: 14 * 60 + 55,  // 14:55
+          summaryId: 'test_2026_11_29'
+        };
+      }
+      if (weekday === 1 || weekday === 4 || weekday === 5) {
+        return {
+          key: 'regular',
+          isOpenDay: true,
+          isFinalTest: false,
+          openHour: 12, openMin: 0,
+          closeHour: 12, closeMin: 50,
+          openSec: 12 * 3600,
+          closeSec: 12 * 3600 + 50 * 60,
+          openLabel: '12:00',
+          closeLabel: '12:50',
+          betMin: 12 * 60 + 50,      // 12:50
+          betMax: 13 * 60 + 45,      // 13:45
+          baselineMin: 13 * 60,      // 13:00
+          defaultArr: 13 * 60 + 5,   // 13:05
+          defaultCls: 13 * 60 + 15,  // 13:15
+          summaryId: 'summary'
+        };
+      }
+      return {
+        key: 'off',
+        isOpenDay: false,
+        isFinalTest: false,
+        openHour: 12, openMin: 0,
+        closeHour: 12, closeMin: 50,
+        openSec: 12 * 3600,
+        closeSec: 12 * 3600 + 50 * 60,
+        openLabel: '12:00',
+        closeLabel: '12:50',
+        betMin: 12 * 60 + 50,
+        betMax: 13 * 60 + 45,
+        baselineMin: 13 * 60,
+        defaultArr: 13 * 60 + 5,
+        defaultCls: 13 * 60 + 15,
+        summaryId: 'summary'
+      };
+    }
+
+    function getNextOpenInfo(nowDate = new Date()) {
+      const nowMs = nowDate.getTime();
+      const base = getTaipeiNow(nowDate);
+      const baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
+      for (let i = 0; i <= 7; i++) {
+        const cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
+        const sched = getScheduleForDate(cand.dateKey, cand.weekday);
+        if (!sched.isOpenDay) continue;
+        const openMs = taipeiMs(cand.year, cand.month, cand.day, sched.openHour, sched.openMin);
+        if (openMs > nowMs) {
+          const prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
+          const tag = sched.isFinalTest ? '（最終測試）' : '';
+          return {
+            label: `${prefix}${WEEKDAY_ZH[cand.weekday]} ${sched.openLabel}${tag}`,
+            diffMs: openMs - nowMs
+          };
+        }
+      }
+      return { label: '星期一 12:00', diffMs: 0 };
+    }
+
+    function fmtMin(m) {
+      if (m === null || m === undefined || Number.isNaN(Number(m))) return '--:--';
+      const norm = ((Math.round(Number(m)) % 1440) + 1440) % 1440;
+      return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
+    }
+
+    function fmtClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 3600) % 24).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function fmtMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function fmtCountdown(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(sec / 86400);
+      const hms = fmtClock(sec % 86400);
+      return d > 0 ? `${d}天 ${hms}` : hms;
+    }
+
+    function accuracyPct(errMin) {
+      return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-Math.abs(errMin) / 15))));
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function toast(msg, tone = 'info') {
+      const box = document.getElementById('toast-container');
+      const cls = {
+        success: 'bg-teal-700 text-white',
+        warn: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      }[tone] || 'bg-slate-800 text-white';
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-lg ${cls} transition-all duration-200`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 200);
+      }, 2200);
+    }
+
+    function getDeviceFallbackId() {
+      try {
+        let id = localStorage.getItem('chem_device_id');
+        if (!id) {
+          id = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+          localStorage.setItem('chem_device_id', id);
+        }
+        return id;
+      } catch (_) {
+        return 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+      }
+    }
+
+    // Jittered transaction retry wrapper for 40-user simultaneous burst safety
+    async function runTxWithRetry(txFn, maxAttempts = 4) {
+      let lastErr = null;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          return await runTransaction(db, txFn);
+        } catch (err) {
+          lastErr = err;
+          const code = err?.code || '';
+          const retryable = code === 'aborted' || code === 'failed-precondition' || code === 'unavailable';
+          if (!retryable || attempt === maxAttempts - 1) throw err;
+          await new Promise(r => setTimeout(r, 120 + Math.random() * 260 * (attempt + 1)));
+        }
+      }
+      throw lastErr;
+    }
+
+    // =========================================================================
+    // STATE DERIVATION
+    // =========================================================================
+    function isArrivedConfirmed() {
+      const s = state.session;
+      return Boolean(s && s.arrivalConfirmedMin !== null && s.arrivalConfirmedMin !== undefined);
+    }
+
+    function isClassConfirmed() {
+      const s = state.session;
+      return Boolean(s && s.classConfirmedMin !== null && s.classConfirmedMin !== undefined);
+    }
+
+    function getPhase(now = getTaipeiNow()) {
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+      if (!sched.isOpenDay) return 'idle';
+      if (state.session && state.session.settled) return 'idle';
+      if (now.totalSec < sched.openSec) return 'idle';
+      if (now.totalSec < sched.closeSec && !isArrivedConfirmed()) return 'open';
+      return 'locked';
+    }
+
+    function getMyBet() {
+      if (!state.userId) return null;
+      return state.betsToday.find(b => b.actorId === state.userId) || null;
+    }
+
+    function getReportCount(type) {
+      const map = type === 'arrived' ? state.session?.arrReports : state.session?.clsReports;
+      return map ? Object.keys(map).length : 0;
+    }
+
+    function hasVotedReport(type) {
+      if (!state.userId) return false;
+      const map = type === 'arrived' ? state.session?.arrReports : state.session?.clsReports;
+      return Boolean(map && map[state.userId]);
+    }
+
+    function markSynced() {
+      state.lastSyncAt = new Date();
+      if (state.cloudStatus !== 'error') state.cloudStatus = 'connected';
+      scheduleRender({ diag: true });
+    }
+
+    function logCloudError(src, err) {
+      const code = err?.code || 'error';
+      const msg = err?.message || String(err);
+      console.error(`[${src}]`, err);
+      state.errors.unshift(`[${getTaipeiNow().totalSec ? fmtClock(getTaipeiNow().totalSec) : '--:--:--'}] ${src} (${code}): ${msg}`);
+      if (state.errors.length > 20) state.errors.pop();
+
+      if (code === 'permission-denied') {
+        state.diagTip = '權限不足或測試模式已過期：請至 Firebase Console → Firestore Database → Rules 更新永久讀寫規則，才能長期使用兩年以上。';
+      } else if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
+        state.diagTip = '請至 Firebase Console → Authentication → Sign-in method 啟用「匿名 (Anonymous)」登入。';
+      } else if (code === 'resource-exhausted') {
+        state.diagTip = '今日 Firebase 免費額度已達上限，將於隔日自動重置。';
+      }
+      state.cloudStatus = 'error';
+      scheduleRender({ diag: true });
+    }
+
+    // =========================================================================
+    // RAF-COALESCED RENDER SCHEDULER (60FPS EVEN UNDER 40-USER BURSTS)
+    // =========================================================================
+    function scheduleRender(flags) {
+      Object.assign(pendingDirty, flags);
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const f = { ...pendingDirty };
+        pendingDirty = { clock: false, bets: false, reports: false, probs: false, lb: false, chart: false, diag: false };
+
+        if (f.clock) renderClockAndViews();
+        if (f.bets) { syncSeats(); renderBets(); }
+        if (f.reports) renderReports();
+        if (f.probs) renderProbs();
+        if (f.lb) renderLeaderboard();
+        if (f.chart) renderChart();
+        if (f.diag) renderDiag();
+      });
+    }
+
+    // =========================================================================
+    // FIREBASE CONNECTION & SCOPED DAILY LISTENERS (ZERO 2-YEAR READ BLOAT)
+    // =========================================================================
+    function clearDataListeners() {
+      clearTimeout(healTimer);
+      while (dataUnsubs.length) {
+        const fn = dataUnsubs.pop();
+        try { fn(); } catch (_) {}
+      }
+    }
+
+    async function connectCloud() {
+      clearDataListeners();
+      if (authUnsub) { try { authUnsub(); } catch (_) {} authUnsub = null; }
+      state.diagTip = '';
+      state.cloudStatus = 'connecting';
+      scheduleRender({ diag: true });
+
+      let app, auth;
+      try {
+        app = getApps().find(a => a.name === 'chemteacherlate-v2') || initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v2');
+        auth = getAuth(app);
+        db = getFirestore(app);
+      } catch (err) {
+        logCloudError('Init', err);
+        return;
+      }
+
+      try {
+        await signInAnonymously(auth);
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
+          state.userId = getDeviceFallbackId();
+          bindTodayListeners(true);
+          return;
+        }
+        logCloudError('Auth', err);
+        return;
+      }
+
+      authUnsub = onAuthStateChanged(auth, (user) => {
+        if (!user) return;
+        state.userId = user.uid;
+        bindTodayListeners(false);
+      }, (err) => logCloudError('AuthState', err));
+    }
+
+    // Re-binds automatically whenever date rolls over (supports tabs left open for days)
+    function bindTodayListeners(force = false) {
+      if (!db || !state.userId) return;
+      const now = getTaipeiNow();
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+
+      if (!force && state.activeDateKey === now.dateKey && state.activeSummaryId === sched.summaryId && dataUnsubs.length) {
+        return;
+      }
+
+      clearDataListeners();
+      state.activeDateKey = now.dateKey;
+      state.activeSummaryId = sched.summaryId;
+      state.session = null;
+      state.betsToday = [];
+      state.lastSeatSig = '';
+      state.lastBetsSig = '';
+      state.lastProbSig = '';
+      state.cloudStatus = 'connected';
+
+      applyScheduleToSliders(sched);
+      scheduleRender({ clock: true, bets: true, reports: true, probs: true, diag: true });
+
+      const todayKey = now.dateKey;
+      const summaryId = sched.summaryId;
+
+      // 1. Listen ONLY to TODAY'S session document (1 doc)
+      dataUnsubs.push(onSnapshot(sessionDocRef(todayKey), (snap) => {
+        const incoming = snap.exists() ? snap.data() : null;
+        state.session = incoming;
+
+        const nowArr = incoming?.arrivalConfirmedMin ?? null;
+        const nowCls = incoming?.classConfirmedMin ?? null;
+
+        if (!tracker.initDone || tracker.dateKey !== todayKey) {
+          tracker.initDone = true;
+          tracker.dateKey = todayKey;
+          tracker.arrivedMin = nowArr;
+          tracker.classMin = nowCls;
+        } else {
+          if (tracker.classMin === null && nowCls !== null) {
+            openSettlementModal('classStart', incoming);
+          } else if (tracker.arrivedMin === null && nowArr !== null) {
+            state.probTab = 'class';
+            openSettlementModal('arrived', incoming);
+          }
+          tracker.arrivedMin = nowArr;
+          tracker.classMin = nowCls;
+        }
+
+        // Self-healing summary sync: if the 3rd voter closed tab right after settling, 1 jittered client heals it
+        if (incoming?.settled && !incoming?.summarySynced) {
+          clearTimeout(healTimer);
+          healTimer = setTimeout(() => {
+            if (state.session?.settled && !state.session?.summarySynced) {
+              syncSummaryAfterSettlement(todayKey, summaryId, state.session);
+            }
+          }, 1500 + Math.random() * 2500);
+        }
+
+        markSynced();
+        scheduleRender({ clock: true, reports: true, probs: true });
+      }, (err) => logCloudError('SessionSnap', err)));
+
+      // 2. Listen ONLY to TODAY'S bets subcollection (max 38 tiny docs, never past days)
+      dataUnsubs.push(onSnapshot(betsColRef(todayKey), (snap) => {
+        const list = [];
+        snap.forEach(d => {
+          const v = d.data();
+          if (v && v.seat) list.push(v);
+        });
+        list.sort((a, b) => Number(a.seat) - Number(b.seat));
+        state.betsToday = list;
+        markSynced();
+        scheduleRender({ bets: true, probs: true, lb: true });
+      }, (err) => logCloudError('BetsSnap', err)));
+
+      // 3. Listen to SINGLE compact summary document (leaderboard + capped 360-day chart history)
+      dataUnsubs.push(onSnapshot(summaryDocRef(summaryId), (snap) => {
+        const data = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
+        state.summary = {
+          leaderboard: data.leaderboard || {},
+          history: Array.isArray(data.history) ? data.history : []
+        };
+        state.summaryVersion += 1;
+        markSynced();
+        scheduleRender({ lb: true, chart: true, probs: true });
+      }, (err) => logCloudError('SummarySnap', err)));
+    }
+
+    // =========================================================================
+    // ATOMIC ACTIONS (ZERO 40-USER CONTENTION & ZERO DUPLICATE SETTLEMENT)
+    // =========================================================================
+    async function submitBet(seat, nickname, arrivalMin, classMin) {
+      if (!db || !state.userId) {
+        toast('尚未完成雲端連線', 'warn');
+        return;
+      }
+      const now = getTaipeiNow();
+      if (state.submittingBet || getPhase(now) !== 'open') {
+        toast('目前已非開盤下注時段', 'warn');
+        return;
+      }
+      if (getMyBet()) {
+        toast('每人每場限下注一次', 'warn');
+        return;
+      }
+
+      state.submittingBet = true;
+      const btn = document.getElementById('btn-submit-bet');
+      btn.disabled = true;
+      btn.textContent = '送出中...';
+
+      try {
+        const dateKey = now.dateKey;
+        const ref = betSeatRef(dateKey, seat);
+        // Each seat writes to its own independent doc -> 40 simultaneous bets have ZERO contention
+        await runTxWithRetry(async (tx) => {
+          const snap = await tx.get(ref);
+          if (snap.exists()) throw new Error('SEAT_TAKEN');
+          tx.set(ref, {
+            seat: Number(seat),
+            nickname,
+            arrivalMin: Number(arrivalMin),
+            classMin: Math.max(Number(arrivalMin), Number(classMin)),
+            actorId: state.userId,
+            createdAt: Date.now()
+          });
+        });
+        toast(`✅ ${seat}號 ${nickname} 下注完成`, 'success');
+      } catch (err) {
+        if (err.message === 'SEAT_TAKEN') {
+          toast(`${seat} 號已被其他同學下注，請換座號`, 'warn');
+        } else {
+          logCloudError('SubmitBet', err);
+          toast('下注失敗，請稍後再試', 'warn');
+        }
+      } finally {
+        state.submittingBet = false;
+        btn.disabled = false;
+        btn.textContent = '送出預測';
+      }
+    }
+
+    // Single atomic transaction handles BOTH voting AND 3/3 consensus (eliminates 40-client race storms)
+    async function submitReport(type) {
+      if (!db || !state.userId || state.submittingReport) return;
+      const now = getTaipeiNow();
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+
+      if (getPhase(now) !== 'locked') {
+        toast(`${sched.closeLabel} 封盤後才可回報`, 'warn');
+        return;
+      }
+      if (type === 'classStart' && !isArrivedConfirmed()) {
+        toast('請先完成「老師來了」3 人確認', 'warn');
+        return;
+      }
+      if ((type === 'arrived' && isArrivedConfirmed()) || (type === 'classStart' && isClassConfirmed())) return;
+      if (hasVotedReport(type)) {
+        toast('你已經回報過囉', 'warn');
+        return;
+      }
+
+      state.submittingReport = true;
+      try {
+        const dateKey = now.dateKey;
+        const currentMin = Math.max(sched.betMin, now.totalMin);
+        const sRef = sessionDocRef(dateKey);
+
+        const outcome = await runTxWithRetry(async (tx) => {
+          const snap = await tx.get(sRef);
+          const base = snap.exists() ? snap.data() : {
+            dateKey,
+            weekday: now.weekday,
+            isFinalTest: sched.isFinalTest,
+            arrReports: {},
+            clsReports: {},
+            arrivalConfirmedMin: null,
+            classConfirmedMin: null,
+            settled: false,
+            summarySynced: false
+          };
+
+          if (type === 'arrived') {
+            if (base.arrivalConfirmedMin !== null && base.arrivalConfirmedMin !== undefined) {
+              return { status: 'already_confirmed' };
+            }
+            const arrReports = { ...(base.arrReports || {}) };
+            if (arrReports[state.userId]) return { status: 'already_voted' };
+            arrReports[state.userId] = { clockMin: currentMin, at: Date.now() };
+            const count = Object.keys(arrReports).length;
+            const confirmed = count >= 3 ? currentMin : null;
+            tx.set(sRef, {
+              ...base,
+              arrReports,
+              arrivalConfirmedMin: confirmed,
+              updatedAt: Date.now()
+            });
+            return { status: confirmed !== null ? 'confirmed_arrived' : 'voted', count };
+          } else {
+            if (base.arrivalConfirmedMin === null || base.arrivalConfirmedMin === undefined) {
+              return { status: 'need_arrival' };
+            }
+            if (base.classConfirmedMin !== null && base.classConfirmedMin !== undefined) {
+              return { status: 'already_confirmed' };
+            }
+            const clsReports = { ...(base.clsReports || {}) };
+            if (clsReports[state.userId]) return { status: 'already_voted' };
+            clsReports[state.userId] = { clockMin: currentMin, at: Date.now() };
+            const count = Object.keys(clsReports).length;
+            const effArr = Number(base.arrivalConfirmedMin);
+            const confirmed = count >= 3 ? Math.max(effArr, currentMin) : null;
+            const updated = {
+              ...base,
+              clsReports,
+              arrivalConfirmedMin: effArr,
+              classConfirmedMin: confirmed,
+              settled: confirmed !== null,
+              summarySynced: false,
+              updatedAt: Date.now()
+            };
+            tx.set(sRef, updated);
+            return { status: confirmed !== null ? 'confirmed_class' : 'voted', count, settledDoc: confirmed !== null ? updated : null };
+          }
+        });
+
+        if (outcome.status === 'already_confirmed') {
+          toast('已滿 3 人確認完成', 'info');
+        } else if (outcome.status === 'already_voted') {
+          toast('你已經回報過囉', 'warn');
+        } else if (outcome.status === 'need_arrival') {
+          toast('請先完成「老師來了」3 人確認', 'warn');
+        } else if (outcome.status === 'confirmed_arrived') {
+          toast('🚪 滿 3 人確認！已鎖定到教室時間', 'success');
+        } else if (outcome.status === 'confirmed_class') {
+          toast('📖 滿 3 人確認！本場已完成最終結算', 'success');
+          if (outcome.settledDoc) {
+            await syncSummaryAfterSettlement(dateKey, sched.summaryId, outcome.settledDoc);
+          }
+        } else {
+          toast(type === 'arrived' ? `🚪 已回報「老師來了」(${outcome.count}/3)` : `📖 已回報「老師開始上課了」(${outcome.count}/3)`, 'success');
+        }
+      } catch (err) {
+        logCloudError('SubmitReport', err);
+        toast('回報失敗，請檢查連線狀態', 'warn');
+      } finally {
+        state.submittingReport = false;
+      }
+    }
+
+    // Idempotent, bounded-size summary updater (keeps DB < 30KB even after 2+ years)
+    async function syncSummaryAfterSettlement(dateKey, summaryId, settledDoc) {
+      if (!db || !settledDoc?.settled) return;
+      try {
+        const sumRef = summaryDocRef(summaryId);
+        const arrMin = Number(settledDoc.arrivalConfirmedMin);
+        const clsMin = Number(settledDoc.classConfirmedMin);
+        const shortLabel = `${dateKey.slice(5, 7)}/${dateKey.slice(8, 10)}`;
+        const weekday = Number(settledDoc.weekday ?? getTaipeiNow().weekday);
+        const betsSnapshot = [...state.betsToday];
+
+        await runTxWithRetry(async (tx) => {
+          const snap = await tx.get(sumRef);
+          const cur = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
+          const history = Array.isArray(cur.history) ? [...cur.history] : [];
+
+          // Idempotency guard: never count the same dateKey twice
+          if (history.some(h => h.d === dateKey)) return;
+
+          const leaderboard = { ...(cur.leaderboard || {}) };
+          for (const b of betsSnapshot) {
+            const seatKey = String(b.seat);
+            const arrErr = Math.abs(Number(b.arrivalMin) - arrMin);
+            const clsErr = Math.abs(Number(b.classMin) - clsMin);
+            const prev = leaderboard[seatKey] || {
+              seat: Number(b.seat),
+              nickname: b.nickname || `${b.seat}號`,
+              games: 0,
+              arrErr: 0,
+              clsErr: 0,
+              arrScore: 0,
+              clsScore: 0,
+              allScore: 0
+            };
+            leaderboard[seatKey] = {
+              seat: Number(b.seat),
+              nickname: b.nickname || prev.nickname,
+              games: prev.games + 1,
+              arrErr: prev.arrErr + arrErr,
+              clsErr: prev.clsErr + clsErr,
+              arrScore: prev.arrScore + accuracyPct(arrErr),
+              clsScore: prev.clsScore + accuracyPct(clsErr),
+              allScore: prev.allScore + accuracyPct((arrErr + clsErr) / 2)
+            };
+          }
+
+          history.push({ d: dateKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin });
+          // Cap stored chart entries to guarantee document stays tiny forever
+          const trimmed = history.length > MAX_HISTORY_KEEP ? history.slice(-MAX_HISTORY_KEEP) : history;
+
+          tx.set(sumRef, { leaderboard, history: trimmed, updatedAt: Date.now() });
+        });
+
+        await updateDoc(sessionDocRef(dateKey), { summarySynced: true }).catch(() => {});
+      } catch (err) {
+        logCloudError('SyncSummary', err);
+      }
+    }
+
+    // =========================================================================
+    // FORM & DYNAMIC SCHEDULE SLIDERS
+    // =========================================================================
+    function paintSlider(el, color) {
+      const pct = ((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100;
+      el.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
+    }
+
+    function syncSlidersUI() {
+      const sArr = document.getElementById('slider-arrival');
+      const sCls = document.getElementById('slider-class');
+      const arr = Number(sArr.value);
+      let cls = Number(sCls.value);
+      if (cls < arr) {
+        cls = arr;
+        sCls.value = String(cls);
+      }
+      document.getElementById('readout-arrival').textContent = fmtMin(arr);
+      document.getElementById('readout-class').textContent = fmtMin(cls);
+      paintSlider(sArr, '#0f766e');
+      paintSlider(sCls, '#d97706');
+    }
+
+    function applyScheduleToSliders(sched) {
+      if (state.lastSliderSchedKey === sched.key) return;
+      state.lastSliderSchedKey = sched.key;
+
+      const sArr = document.getElementById('slider-arrival');
+      const sCls = document.getElementById('slider-class');
+      const mid = Math.round((sched.betMin + sched.betMax) / 2);
+
+      sArr.min = String(sched.betMin);
+      sArr.max = String(sched.betMax);
+      sArr.value = String(sched.defaultArr);
+
+      sCls.min = String(sched.betMin);
+      sCls.max = String(sched.betMax);
+      sCls.value = String(sched.defaultCls);
+
+      document.getElementById('arr-tick-min').textContent = fmtMin(sched.betMin);
+      document.getElementById('arr-tick-mid').textContent = fmtMin(mid);
+      document.getElementById('arr-tick-max').textContent = fmtMin(sched.betMax);
+      document.getElementById('cls-tick-min').textContent = fmtMin(sched.betMin);
+      document.getElementById('cls-tick-mid').textContent = fmtMin(mid);
+      document.getElementById('cls-tick-max').textContent = fmtMin(sched.betMax);
+
+      document.getElementById('open-test-badge').classList.toggle('hidden', !sched.isFinalTest);
+      document.getElementById('my-bet-lock-hint').textContent = `每人每場限下注一次，${sched.closeLabel} 封盤後自動顯示即時勝率與回報按鈕`;
+
+      syncSlidersUI();
+    }
+
+    function initForm() {
+      const seatSel = document.getElementById('seat-select');
+      const sArr = document.getElementById('slider-arrival');
+      const sCls = document.getElementById('slider-class');
+      const hint = document.getElementById('constraint-hint');
+
+      for (let i = 1; i <= 38; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${i} 號`;
+        seatSel.appendChild(opt);
+      }
+
+      function showHint() {
+        hint.style.opacity = '1';
+        clearTimeout(constraintTimer);
+        constraintTimer = setTimeout(() => { hint.style.opacity = '0'; }, 1200);
+      }
+
+      sArr.addEventListener('input', syncSlidersUI);
+      sArr.addEventListener('change', syncSlidersUI);
+      sCls.addEventListener('input', () => {
+        if (Number(sCls.value) < Number(sArr.value)) showHint();
+        syncSlidersUI();
+      });
+      sCls.addEventListener('change', syncSlidersUI);
+
+      document.getElementById('btn-arr-minus').addEventListener('click', () => { sArr.value = String(Math.max(Number(sArr.min), Number(sArr.value) - 1)); syncSlidersUI(); });
+      document.getElementById('btn-arr-plus').addEventListener('click', () => { sArr.value = String(Math.min(Number(sArr.max), Number(sArr.value) + 1)); syncSlidersUI(); });
+      document.getElementById('btn-cls-minus').addEventListener('click', () => {
+        if (Number(sCls.value) <= Number(sArr.value)) { showHint(); return; }
+        sCls.value = String(Number(sCls.value) - 1);
+        syncSlidersUI();
+      });
+      document.getElementById('btn-cls-plus').addEventListener('click', () => { sCls.value = String(Math.min(Number(sCls.max), Number(sCls.value) + 1)); syncSlidersUI(); });
+
+      document.getElementById('bet-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const seat = Number(seatSel.value);
+        const nick = document.getElementById('nickname-input').value.trim() || `${seat}號`;
+        await submitBet(seat, nick, Number(sArr.value), Math.max(Number(sArr.value), Number(sCls.value)));
+      });
+
+      const now = getTaipeiNow();
+      applyScheduleToSliders(getScheduleForDate(now.dateKey, now.weekday));
+    }
+
+    function syncSeats() {
+      const taken = state.betsToday.map(b => Number(b.seat));
+      const sig = `${state.activeDateKey}:${taken.join(',')}`;
+      if (sig === state.lastSeatSig) return;
+      state.lastSeatSig = sig;
+
+      const takenSet = new Set(taken);
+      const sel = document.getElementById('seat-select');
+      let firstFree = null;
+
+      for (const opt of sel.options) {
+        const s = Number(opt.value);
+        const busy = takenSet.has(s);
+        opt.disabled = busy;
+        opt.textContent = busy ? `${s} 號（已下注）` : `${s} 號`;
+        if (!busy && firstFree === null) firstFree = String(s);
+      }
+      if (takenSet.has(Number(sel.value)) && firstFree !== null) sel.value = firstFree;
+    }
+
+    // =========================================================================
+    // SETTLEMENT MODAL & CONFETTI
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const colors = ['#0f766e', '#d97706', '#0ea5e9', '#10b981', '#f43f5e'];
+      const list = Array.from({ length: 48 }, (_, i) => {
+        const a = Math.random() * Math.PI * 2;
+        const v = 3 + Math.random() * 7;
+        return {
+          x: canvas.width / 2,
+          y: canvas.height * 0.4,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v - 3,
+          size: 5 + Math.random() * 4,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        };
+      });
+
+      const t0 = performance.now();
+      function frame(now) {
+        const dt = now - t0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        for (const p of list) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vrot;
+          if (dt > 900) p.alpha = Math.max(0, p.alpha - 0.035);
+          if (p.alpha > 0.01 && p.y < canvas.height + 20) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        if (active && dt < 2200) confettiAnimId = requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    function openSettlementModal(eventType, sess) {
+      const modal = document.getElementById('settlement-modal');
+      const card = document.getElementById('settlement-card');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-content');
+      const bets = state.betsToday;
+      const myBet = getMyBet();
+      const medals = ['🥇', '🥈', '🥉'];
+
+      const isArr = eventType === 'arrived';
+      const arrMin = Number(sess.arrivalConfirmedMin ?? sess.classConfirmedMin);
+      const clsMin = Number(sess.classConfirmedMin);
+
+      title.textContent = isArr
+        ? `🚪 老師 ${fmtMin(arrMin)} 到教室！`
+        : `📖 開始上課・最終結算 (${fmtMin(clsMin)})`;
+
+      const ranked = bets.map(b => {
+        const err = isArr
+          ? Math.abs(Number(b.arrivalMin) - arrMin)
+          : (Math.abs(Number(b.arrivalMin) - arrMin) + Math.abs(Number(b.classMin) - clsMin)) / 2;
+        return { ...b, err, acc: accuracyPct(err) };
+      }).sort((a, b) => a.err - b.err || a.seat - b.seat);
+
+      let meHtml = `<div class="rounded-xl bg-slate-50 border border-slate-200 py-2.5 px-3 text-xs font-bold text-slate-500">本裝置本場未下注</div>`;
+      if (myBet) {
+        const idx = ranked.findIndex(r => r.seat === myBet.seat);
+        const me = ranked[idx];
+        const beat = bets.length > 1 ? Math.round((ranked.filter(r => r.err > me.err).length / (bets.length - 1)) * 100) : 100;
+        meHtml = `
+          <div class="rounded-2xl bg-teal-50 border border-teal-200 p-4 space-y-2 tnum">
+            <div class="text-xs font-bold text-teal-800">${me.seat}號 ${esc(me.nickname)}</div>
+            <div class="text-3xl font-black text-teal-900">第 ${idx + 1} 名 <span class="text-sm font-bold text-teal-700/70">/ ${bets.length} 人</span></div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-white rounded-xl py-1.5 px-1 border border-teal-100">
+                <div class="text-[10px] text-slate-400 font-bold">誤差</div>
+                <div class="font-mono text-sm font-black text-slate-800">${isArr ? me.err : me.err.toFixed(1)}分</div>
+              </div>
+              <div class="bg-white rounded-xl py-1.5 px-1 border border-teal-100">
+                <div class="text-[10px] text-slate-400 font-bold">準確度</div>
+                <div class="font-mono text-sm font-black text-teal-700">${me.acc}%</div>
+              </div>
+              <div class="bg-white rounded-xl py-1.5 px-1 border border-teal-100">
+                <div class="text-[10px] text-slate-400 font-bold">勝過全班</div>
+                <div class="font-mono text-sm font-black text-amber-600">${beat}%</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const top3Html = ranked.length ? `
+        <div class="space-y-1.5 text-left tnum">
+          <div class="text-[11px] font-bold text-slate-400 px-1">神算前三名</div>
+          ${ranked.slice(0, 3).map((r, i) => `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+              <span class="font-bold text-slate-800">${medals[i]} <span class="font-mono text-slate-400">${r.seat}號</span> ${esc(r.nickname)}</span>
+              <span class="font-mono font-bold text-teal-700">${isArr ? r.err : r.err.toFixed(1)}分・${r.acc}%</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      body.innerHTML = meHtml + top3Html;
+      card.classList.remove('animate-modal-spring');
+      void card.offsetWidth;
+      card.classList.add('animate-modal-spring');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti();
+    }
+
+    function closeSettlementModal() {
+      const m = document.getElementById('settlement-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    }
+
+    // =========================================================================
+    // DIRTY-CHECKED RENDERERS (ZERO UNNECESSARY DOM / CHART CHURN)
+    // =========================================================================
+    function renderDiag() {
+      const btn = document.getElementById('btn-cloud-status');
+      const txt = document.getElementById('cloud-status-text');
+      if (state.cloudStatus === 'connected') {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800 cursor-pointer';
+        txt.textContent = '🟢 已同步';
+      } else if (state.cloudStatus === 'error') {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 cursor-pointer';
+        txt.textContent = '🔴 異常';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer';
+        txt.textContent = '🟡 連線中';
+      }
+
+      document.getElementById('diag-status').textContent = state.cloudStatus === 'connected' ? '🟢 已連線同步' : (state.cloudStatus === 'error' ? '🔴 連線異常' : '🟡 連線中');
+      document.getElementById('diag-uid').textContent = state.userId || '--';
+      document.getElementById('diag-session').textContent = `${state.activeDateKey || getTaipeiNow().dateKey} (${state.activeSummaryId || 'summary'})`;
+      document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
+
+      const tip = document.getElementById('diag-tip');
+      tip.textContent = state.diagTip;
+      tip.classList.toggle('hidden', !state.diagTip);
+
+      const errBox = document.getElementById('diag-errors');
+      errBox.textContent = state.errors.length ? state.errors.join('\n') : '目前無錯誤紀錄';
+      errBox.className = state.errors.length
+        ? 'rounded-xl bg-slate-900 text-rose-300 font-mono text-[11px] p-3 max-h-32 overflow-y-auto whitespace-pre-wrap'
+        : 'rounded-xl bg-slate-900 text-teal-400 font-mono text-[11px] p-3 max-h-32 overflow-y-auto';
+    }
+
+    function renderClockAndViews() {
+      const now = getTaipeiNow();
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+      const phase = getPhase(now);
+
+      applyScheduleToSliders(sched);
+      document.getElementById('rules-test-note').classList.toggle('hidden', now.dateKey > FINAL_TEST_DATE);
+
+      document.getElementById('header-date-weekday').textContent = now.fullDateWeekday;
+      document.getElementById('header-clock').textContent = fmtClock(now.totalSec);
+
+      const pill = document.getElementById('header-phase');
+      const vIdle = document.getElementById('view-idle');
+      const vOpen = document.getElementById('view-open');
+      const vLocked = document.getElementById('view-locked');
+
+      if (phase === 'idle') {
+        const settled = Boolean(state.session && state.session.settled);
+        pill.textContent = settled ? '今日已收盤' : '休盤中';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600';
+
+        document.getElementById('idle-title').textContent = settled
+          ? (sched.isFinalTest ? '週日最終測試已開獎' : '今日化學課賭盤已開獎')
+          : '目前非開盤時段';
+
+        const sum = document.getElementById('idle-today-summary');
+        if (settled) {
+          sum.classList.remove('hidden');
+          document.getElementById('idle-arr-time').textContent = fmtMin(state.session.arrivalConfirmedMin);
+          document.getElementById('idle-cls-time').textContent = fmtMin(state.session.classConfirmedMin);
+        } else {
+          sum.classList.add('hidden');
+        }
+
+        const next = getNextOpenInfo();
+        document.getElementById('next-open-label').textContent = `下次開盤：${next.label}`;
+        document.getElementById('next-open-countdown').textContent = fmtCountdown(next.diffMs);
+
+        vIdle.classList.remove('hidden');
+        vOpen.classList.add('hidden');
+        vLocked.classList.add('hidden');
+      } else if (phase === 'open') {
+        pill.textContent = sched.isFinalTest ? '最終測試開盤' : '開盤下注中';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800';
+        document.getElementById('open-lock-countdown').textContent = `封盤倒數 ${fmtMMSS(sched.closeSec - now.totalSec)}`;
+        vIdle.classList.add('hidden');
+        vOpen.classList.remove('hidden');
+        vLocked.classList.add('hidden');
+      } else {
+        pill.textContent = sched.isFinalTest ? '最終測試封盤' : '已封盤';
+        pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
+        vIdle.classList.add('hidden');
+        vOpen.classList.add('hidden');
+        vLocked.classList.remove('hidden');
+      }
+    }
+
+    function renderBets() {
+      const bets = state.betsToday;
+      const myBet = getMyBet();
+      const mySeat = myBet ? myBet.seat : '';
+      const sig = `${mySeat}|${bets.map(b => `${b.seat}:${b.nickname}:${b.arrivalMin}:${b.classMin}`).join(',')}`;
+      if (sig === state.lastBetsSig) return;
+      state.lastBetsSig = sig;
+
+      document.getElementById('open-bet-count').textContent = String(bets.length);
+      document.getElementById('bets-list-count').textContent = `${bets.length} / 38 人`;
+
+      const card = document.getElementById('my-bet-card');
+      const form = document.getElementById('bet-form');
+      if (myBet) {
+        card.classList.remove('hidden');
+        form.classList.add('hidden');
+        document.getElementById('my-bet-seat-label').textContent = `${myBet.seat}號 ${myBet.nickname}`;
+        document.getElementById('my-bet-arrival').textContent = fmtMin(myBet.arrivalMin);
+        document.getElementById('my-bet-class').textContent = fmtMin(myBet.classMin);
+      } else {
+        card.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+
+      const list = document.getElementById('bets-list');
+      if (!bets.length) {
+        list.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">目前尚無同學下注</div>`;
+        return;
+      }
+
+      list.innerHTML = bets.map(b => {
+        const isMe = myBet && Number(b.seat) === Number(myBet.seat);
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isMe ? 'bg-teal-50/90 border-teal-200' : 'bg-slate-50 border-slate-100'} text-xs tnum">
+            <div class="flex items-center gap-2 font-bold text-slate-800 truncate">
+              <span class="font-mono w-7 text-slate-400">${b.seat}號</span>
+              <span class="truncate">${esc(b.nickname)}</span>
+              ${isMe ? '<span class="px-1.5 rounded bg-teal-700 text-white text-[10px]">我</span>' : ''}
+            </div>
+            <div class="font-mono font-bold shrink-0">
+              <span class="text-teal-700">${fmtMin(b.arrivalMin)}</span>
+              <span class="text-slate-300">/</span>
+              <span class="text-amber-700">${fmtMin(b.classMin)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderReports() {
+      const arrConfirmed = isArrivedConfirmed();
+      const clsConfirmed = isClassConfirmed();
+      const arrCount = getReportCount('arrived');
+      const clsCount = getReportCount('classStart');
+      const votedArr = hasVotedReport('arrived');
+      const votedCls = hasVotedReport('classStart');
+
+      const btnArr = document.getElementById('btn-report-arrived');
+      const lblArr = document.getElementById('label-report-arrived');
+      const btnCls = document.getElementById('btn-report-class');
+      const lblCls = document.getElementById('label-report-class');
+      const grid = document.getElementById('report-buttons-grid');
+      const hint = document.getElementById('report-step-hint');
+
+      if (arrConfirmed) {
+        btnArr.disabled = true;
+        lblArr.textContent = `✅ ${fmtMin(state.session.arrivalConfirmedMin)} 已到教室`;
+        // Show "老師開始上課了" ONLY after "老師來了" is confirmed (3/3)
+        btnCls.classList.remove('hidden');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        hint.textContent = '老師已確認到教室，請再由 3 位同學回報「老師開始上課了」進行最終結算';
+      } else {
+        btnArr.disabled = votedArr;
+        lblArr.textContent = votedArr ? `已回報 ✓ (${arrCount}/3)` : `🚪 老師來了 (${arrCount}/3)`;
+        btnCls.classList.add('hidden');
+        grid.className = 'grid grid-cols-1 gap-3';
+        hint.textContent = '跨裝置同步：累計 3 位同學回報「老師來了」後，才會出現「老師開始上課了」按鈕';
+      }
+
+      if (clsConfirmed) {
+        btnCls.disabled = true;
+        lblCls.textContent = `✅ ${fmtMin(state.session.classConfirmedMin)} 已開始上課`;
+      } else {
+        btnCls.disabled = votedCls;
+        lblCls.textContent = votedCls ? `已回報 ✓ (${clsCount}/3)` : `📖 老師開始上課了 (${clsCount}/3)`;
+      }
+
+      const bar = document.getElementById('confirmed-bar');
+      if (arrConfirmed || clsConfirmed) {
+        bar.classList.remove('hidden');
+        document.getElementById('confirmed-arrival').textContent = fmtMin(state.session?.arrivalConfirmedMin);
+        document.getElementById('confirmed-class').textContent = fmtMin(state.session?.classConfirmedMin);
+      } else {
+        bar.classList.add('hidden');
+      }
+
+      document.getElementById('tab-prob-arrival').className = state.probTab === 'arrival'
+        ? 'px-2.5 py-1 rounded-md bg-teal-700 text-white transition'
+        : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+      document.getElementById('tab-prob-class').className = state.probTab === 'class'
+        ? 'px-2.5 py-1 rounded-md bg-amber-600 text-white transition'
+        : 'px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+    }
+
+    function renderProbs() {
+      const now = getTaipeiNow();
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+      const isArrTab = state.probTab === 'arrival';
+      const confirmedVal = isArrTab ? state.session?.arrivalConfirmedMin : state.session?.classConfirmedMin;
+      const myBet = getMyBet();
+
+      // Recompute only when minute ticks, bets change, tab changes, or confirmation changes
+      const sig = `${state.probTab}|${now.totalMin}|${confirmedVal ?? ''}|${state.lastBetsSig}|${state.summaryVersion}`;
+      if (sig === state.lastProbSig) return;
+      state.lastProbSig = sig;
+
+      const probEl = document.getElementById('prob-list');
+      const bets = state.betsToday;
+      if (!bets.length) {
+        probEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">本場尚無下注資料</div>`;
+        return;
+      }
+
+      const barColor = isArrTab ? 'bg-teal-600' : 'bg-amber-500';
+      let rows = [];
+
+      if (confirmedVal !== null && confirmedVal !== undefined) {
+        const scored = bets.map(b => {
+          const pred = Number(isArrTab ? b.arrivalMin : b.classMin);
+          const err = Math.abs(pred - Number(confirmedVal));
+          return { ...b, pred, err, pct: accuracyPct(err) };
+        }).sort((a, b) => a.err - b.err || a.seat - b.seat);
+        const bestErr = scored[0].err;
+        rows = scored.map(r => ({
+          ...r,
+          win: r.err === bestErr,
+          meta: `誤差 ${r.err}分`,
+          pctTxt: `${r.pct}%`
+        }));
+      } else {
+        const nowMin = Math.max(sched.betMin, now.totalMin);
+        const endMin = Math.max(sched.betMax + 10, nowMin + 20);
+        const hist = state.summary.history;
+        const meanM = hist.length
+          ? hist.reduce((s, h) => s + Number(isArrTab ? h.a : h.c), 0) / hist.length
+          : (isArrTab ? sched.defaultArr : sched.defaultCls);
+
+        const mass = new Array(bets.length).fill(0);
+        let total = 0;
+        for (let m = nowMin; m <= endMin; m++) {
+          const z = (m - meanM) / 8;
+          const prior = Math.exp(-0.5 * z * z) + 0.015;
+          total += prior;
+          const diffs = bets.map(b => Math.abs(Number(isArrTab ? b.arrivalMin : b.classMin) - m));
+          const minD = Math.min(...diffs);
+          const winners = diffs.map((d, i) => d === minD ? i : -1).filter(i => i >= 0);
+          for (const wi of winners) mass[wi] += prior / winners.length;
+        }
+
+        rows = bets.map((b, i) => {
+          const pred = Number(isArrTab ? b.arrivalMin : b.classMin);
+          const pct = total > 0 ? Math.round((mass[i] / total) * 100) : Math.round(100 / bets.length);
+          return { ...b, pred, pct, win: false, meta: fmtMin(pred), pctTxt: `${pct}%` };
+        }).sort((a, b) => b.pct - a.pct || a.seat - b.seat);
+      }
+
+      probEl.innerHTML = rows.map(r => {
+        const isMe = myBet && Number(r.seat) === Number(myBet.seat);
+        return `
+          <div class="rounded-xl p-2.5 border ${isMe ? 'bg-teal-50/80 border-teal-200' : 'bg-slate-50 border-slate-100'} space-y-1.5 tnum">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5 truncate">
+                ${r.win ? '<span>👑</span>' : ''}
+                <span class="font-mono text-slate-400">${r.seat}號</span>
+                <span class="truncate">${esc(r.nickname)}</span>
+                ${isMe ? '<span class="px-1.5 rounded bg-teal-700 text-white text-[10px]">我</span>' : ''}
+              </div>
+              <div class="flex items-center gap-2 font-mono shrink-0">
+                <span class="text-slate-500">${r.meta}</span>
+                <span class="font-black text-slate-900 w-9 text-right">${r.pctTxt}</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${r.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      const myBet = getMyBet();
+      const mySeat = myBet ? myBet.seat : '';
+      const sig = `${state.lbTab}|${mySeat}|${state.summaryVersion}`;
+      if (sig === state.lastLbSig) return;
+      state.lastLbSig = sig;
+
+      const tbody = document.getElementById('leaderboard-body');
+      const lbObj = state.summary.leaderboard || {};
+      const entries = Object.values(lbObj).filter(x => x && x.games > 0);
+
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">尚無開獎紀錄，收盤結算後自動更新排行榜</td></tr>`;
+        return;
+      }
+
+      const rows = entries.map(x => {
+        const avgErr = state.lbTab === 'arrival'
+          ? (x.arrErr / x.games)
+          : state.lbTab === 'class'
+            ? (x.clsErr / x.games)
+            : ((x.arrErr + x.clsErr) / (2 * x.games));
+        const score = Math.round((state.lbTab === 'arrival' ? x.arrScore : state.lbTab === 'class' ? x.clsScore : x.allScore) / x.games);
+        return { ...x, avgErr, score };
+      }).sort((a, b) => b.score - a.score || a.avgErr - b.avgErr || a.seat - b.seat);
+
+      const medals = ['🥇', '🥈', '🥉'];
+      tbody.innerHTML = rows.slice(0, 15).map((r, i) => `
+        <tr class="${myBet && Number(r.seat) === Number(myBet.seat) ? 'bg-teal-50/75' : ''}">
+          <td class="py-2.5 text-center font-mono font-bold text-slate-500">${medals[i] || i + 1}</td>
+          <td class="py-2.5 font-bold text-slate-800"><span class="font-mono text-xs text-slate-400 mr-1">${r.seat}號</span>${esc(r.nickname)}</td>
+          <td class="py-2.5 text-right font-mono text-xs text-slate-600">±${r.avgErr.toFixed(1)}分</td>
+          <td class="py-2.5 text-right font-mono font-black text-teal-700">${r.score}分</td>
+          <td class="py-2.5 text-right font-mono text-xs text-slate-400">${r.games}場</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderChart() {
+      const now = getTaipeiNow();
+      const sched = getScheduleForDate(now.dateKey, now.weekday);
+      const allHist = state.summary.history || [];
+      const list = state.chartTab === 'ALL'
+        ? allHist
+        : allHist.filter(h => String(h.w) === String(state.chartTab));
+
+      const sig = `${state.chartTab}|${sched.key}|${state.summaryVersion}|${list.length}`;
+      if (sig === state.lastChartSig) return;
+      state.lastChartSig = sig;
+
+      const empty = document.getElementById('chart-empty-overlay');
+      if (list.length) {
+        const avgA = list.reduce((s, h) => s + Number(h.a), 0) / list.length;
+        const avgC = list.reduce((s, h) => s + Number(h.c), 0) / list.length;
+        const late = Math.round(avgA - sched.baselineMin);
+        document.getElementById('stat-avg-arrival').textContent = fmtMin(avgA);
+        document.getElementById('stat-avg-class').textContent = fmtMin(avgC);
+        document.getElementById('stat-avg-late').textContent = late >= 0 ? `+${late} 分` : `${late} 分`;
+        empty.classList.add('hidden');
+      } else {
+        document.getElementById('stat-avg-arrival').textContent = '--:--';
+        document.getElementById('stat-avg-class').textContent = '--:--';
+        document.getElementById('stat-avg-late').textContent = '-- 分';
+        empty.classList.remove('hidden');
+      }
+
+      if (typeof Chart === 'undefined') return;
+      // Display latest 30 sessions on chart for crisp readability across 2+ years
+      const viewList = list.slice(-30);
+      const labels = viewList.length ? viewList.map(h => h.l || '') : [''];
+      const arrData = viewList.map(h => Number(h.a));
+      const clsData = viewList.map(h => Number(h.c));
+
+      const minVal = viewList.length ? Math.min(sched.betMin, ...arrData) : sched.betMin;
+      const maxVal = viewList.length ? Math.max(sched.betMax, ...clsData + 5) : sched.betMax;
+      const yMin = Math.floor(minVal / 5) * 5;
+      const yMax = Math.ceil(Math.max(sched.betMax, ...(clsData.length ? clsData : [sched.betMax])) / 5) * 5;
+
+      // Update existing Chart.js instance in place (zero destroy/recreate memory churn)
+      if (statsChart) {
+        statsChart.data.labels = labels;
+        statsChart.data.datasets[0].data = arrData;
+        statsChart.data.datasets[1].data = clsData;
+        statsChart.options.scales.y.min = yMin;
+        statsChart.options.scales.y.max = yMax;
+        statsChart.update('none');
+        return;
+      }
+
+      const ctx = document.getElementById('statsChart').getContext('2d');
+      statsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '到教室',
+              data: arrData,
+              borderColor: '#0f766e',
+              backgroundColor: 'rgba(15, 118, 110, 0.12)',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: '開始上課',
+              data: clsData,
+              borderColor: '#d97706',
+              backgroundColor: 'rgba(217, 119, 6, 0.10)',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              tension: 0.25,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (c) => `${c.dataset.label}：${fmtMin(c.parsed.y)}` } }
+          },
+          scales: {
+            y: {
+              min: yMin,
+              max: yMax,
+              grid: { color: '#f1f5f9' },
+              ticks: { stepSize: 10, font: { family: '"JetBrains Mono"', size: 10 }, callback: (v) => fmtMin(v) }
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // EVENTS & 2-YEAR LIFECYCLE MANAGEMENT
+    // =========================================================================
+    function bindUI() {
+      document.getElementById('btn-report-arrived').addEventListener('click', () => submitReport('arrived'));
+      document.getElementById('btn-report-class').addEventListener('click', () => submitReport('classStart'));
+
+      document.getElementById('tab-prob-arrival').addEventListener('click', () => {
+        state.probTab = 'arrival';
+        scheduleRender({ reports: true, probs: true });
+      });
+      document.getElementById('tab-prob-class').addEventListener('click', () => {
+        state.probTab = 'class';
+        scheduleRender({ reports: true, probs: true });
+      });
+
+      document.querySelectorAll('.lb-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lbTab = btn.dataset.lb;
+          document.querySelectorAll('.lb-tab').forEach(b => {
+            b.className = b.dataset.lb === state.lbTab
+              ? 'lb-tab px-2.5 py-1 rounded-md bg-teal-700 text-white transition'
+              : 'lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+          });
+          scheduleRender({ lb: true });
+        });
+      });
+
+      document.querySelectorAll('.chart-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.chartTab = btn.dataset.chart;
+          document.querySelectorAll('.chart-tab').forEach(b => {
+            b.className = b.dataset.chart === state.chartTab
+              ? 'chart-tab px-2.5 py-1 rounded-md bg-slate-800 text-white transition'
+              : 'chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+          });
+          scheduleRender({ chart: true });
+        });
+      });
+
+      const rulesModal = document.getElementById('rules-modal');
+      const openRules = () => { rulesModal.classList.remove('hidden'); rulesModal.classList.add('flex'); };
+      const closeRules = () => { rulesModal.classList.add('hidden'); rulesModal.classList.remove('flex'); };
+      document.getElementById('btn-open-rules').addEventListener('click', openRules);
+      document.getElementById('btn-close-rules').addEventListener('click', closeRules);
+      document.getElementById('btn-close-rules-2').addEventListener('click', closeRules);
+      rulesModal.addEventListener('click', (e) => { if (e.target.id === 'rules-modal') closeRules(); });
+
+      const diagModal = document.getElementById('diag-modal');
+      const openDiag = () => { renderDiag(); diagModal.classList.remove('hidden'); diagModal.classList.add('flex'); };
+      const closeDiag = () => { diagModal.classList.add('hidden'); diagModal.classList.remove('flex'); };
+      document.getElementById('btn-cloud-status').addEventListener('click', openDiag);
+      document.getElementById('btn-close-diag').addEventListener('click', closeDiag);
+      document.getElementById('btn-close-diag-2').addEventListener('click', closeDiag);
+      diagModal.addEventListener('click', (e) => { if (e.target.id === 'diag-modal') closeDiag(); });
+      document.getElementById('btn-reconnect').addEventListener('click', async () => {
+        toast('🔄 正在重新連線...', 'info');
+        await connectCloud();
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', closeSettlementModal);
+      document.getElementById('settlement-modal').addEventListener('click', (e) => { if (e.target.id === 'settlement-modal') closeSettlementModal(); });
+
+      // Auto-heal after phone/iPad wakes up or reconnects to Wi-Fi/4G
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          bindTodayListeners(false);
+          scheduleRender({ clock: true, reports: true, probs: true });
+        }
+      });
+      window.addEventListener('online', () => {
+        if (state.cloudStatus === 'error') connectCloud();
+        else bindTodayListeners(false);
+      });
+    }
+
+    // 1-second lightweight heartbeat (handles clock, lock transition & midnight rollover)
+    setInterval(() => {
+      const now = getTaipeiNow();
+      if (state.userId && state.activeDateKey && state.activeDateKey !== now.dateKey) {
+        bindTodayListeners(true);
+      }
+      renderClockAndViews();
+      if (getPhase(now) === 'locked') {
+        renderProbs(); // Internally dirty-checked by minute, zero DOM churn per second
+      }
+    }, 1000);
+
+    function start() {
+      initForm();
+      bindUI();
+      scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, chart: true, diag: true });
+      connectCloud();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+  </script>
+</body>
+</html>

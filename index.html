@@ -12,44 +12,48 @@
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
 
   <!-- PWA / Add-to-Home-Screen Meta -->
-  <meta name="theme-color" content="#f6f6f4" />
+  <meta name="theme-color" content="#f3f3ef" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="今天趕進度" />
   <meta name="application-name" content="今天趕進度" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23111111'/%3E%3Crect x='24' y='24' width='80' height='80' fill='none' stroke='%23f6f6f4' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='14' fill='%23dc3522'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23111111'/%3E%3Ccircle cx='64' cy='64' r='34' fill='none' stroke='%23f3f3ef' stroke-width='7'/%3E%3Ccircle cx='64' cy='64' r='11' fill='%23e03e2d'/%3E%3C/svg%3E" />
 
   <style>
     /* =========================================================================
-       INTERNATIONAL TYPOGRAPHIC STYLE (MIES / MÜLLER-BROCKMANN / BRAUN)
-       8px Modular Rhythm · Warm Architectural Paper · Structural 1px/2px Rules
-       Strict Typographic Hierarchy · Single Braun Signal Accent (#dc3522)
+       MODERN SWISS / BRAUN INDUSTRIAL DESIGN SYSTEM
+       Refined Soft Geometry · Warm Paper Canvas · Tactile Precision Controls
+       Zero External Blocking CSS · Instant 60fps Hardware-Accelerated Motion
        ========================================================================= */
     :root {
-      --canvas: #f6f6f4;
+      --canvas: #f3f3ef;
       --paper: #ffffff;
-      --recess: #efefec;
-      --recess-hover: #e5e5e1;
+      --recess: #ecece7;
+      --recess-hover: #e3e3dc;
 
-      --hairline: rgba(17, 17, 17, 0.11);
-      --hairline-mid: rgba(17, 17, 17, 0.22);
-      --anchor: #111111;
+      --line: rgba(17, 17, 17, 0.08);
+      --line-strong: rgba(17, 17, 17, 0.16);
+      --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 10px 30px rgba(17, 17, 17, 0.04);
+      --shadow-thumb: 0 2px 8px rgba(17, 17, 17, 0.18), 0 1px 2px rgba(17, 17, 17, 0.12);
 
-      --ink: #111111;
-      --ink-2: #555552;
-      --ink-3: #8a8a85;
+      --ink: #141413;
+      --ink-2: #5c5c57;
+      --ink-3: #90908a;
 
-      --signal: #dc3522;
-      --signal-dark: #b92717;
-      --signal-bg: rgba(220, 53, 34, 0.06);
+      --signal: #e03e2d;
+      --signal-dark: #c43020;
+      --signal-soft: rgba(224, 62, 45, 0.08);
 
-      --ok: #157347;
-      --ok-bg: rgba(21, 115, 71, 0.07);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.09);
       --warn: #b45309;
 
-      --r: 2px;
-      --sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      --r-card: 20px;
+      --r-ctrl: 12px;
+      --r-pill: 999px;
+
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -92,10 +96,10 @@
       background: transparent;
       color: inherit;
       padding: 0;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, opacity 0.12s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
     }
-    button:active:not(:disabled) { transform: scale(0.985); }
-    button:disabled { cursor: not-allowed; opacity: 0.38; }
+    button:active:not(:disabled) { transform: scale(0.975); }
+    button:disabled { cursor: not-allowed; opacity: 0.4; }
 
     input[type="text"], select {
       font-size: 16px !important;
@@ -103,45 +107,44 @@
       line-height: 1.4;
       -webkit-appearance: none;
       appearance: none;
-      border-radius: var(--r);
+      border-radius: var(--r-ctrl);
     }
 
     /* =========================================================================
-       SYSTEM NOTICES & TOAST
+       TOAST & SYSTEM BANNERS
        ========================================================================= */
     .toast-stack {
       position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      width: min(360px, calc(100vw - 32px));
+      gap: 8px;
+      width: min(340px, calc(100vw - 32px));
       pointer-events: none;
     }
     .toast-item {
       pointer-events: auto;
-      padding: 11px 18px;
-      border-radius: var(--r);
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.01em;
       color: #ffffff;
-      background: #111111;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
-      animation: toastSlide 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      background: #1a1a19;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      animation: toastPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       text-align: center;
     }
-    .toast-item.is-ok { border-left: 3px solid #22c55e; }
+    .toast-item.is-ok { background: #14532d; }
     .toast-item.is-warn { background: var(--signal); }
-    .toast-item.is-out { opacity: 0; transform: translateY(4px); }
-    @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .toast-item.is-out { opacity: 0; transform: translateY(6px) scale(0.97); }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .notice-bar {
@@ -152,34 +155,30 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      border-bottom: 1px solid var(--hairline);
-      background: var(--paper);
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
       color: var(--ink);
     }
-    .notice-bar.is-err {
-      background: var(--signal);
-      color: #ffffff;
-      border-bottom-color: var(--signal);
-    }
+    .notice-bar.is-err { background: var(--signal); color: #ffffff; border-bottom-color: var(--signal); }
 
     /* =========================================================================
-       00 / MASTHEAD & ARCHITECTURAL RULE STRIP
+       MASTHEAD (CLEAN FLOATING GLASS)
        ========================================================================= */
     .masthead {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(246, 246, 244, 0.92);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
+      background: rgba(243, 243, 239, 0.86);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--line);
       padding-top: env(safe-area-inset-top, 0px);
     }
     .masthead-in {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
-      height: 56px;
+      padding: 0 18px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -188,34 +187,37 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
-    .brand-mark {
+    .brand-dot {
       width: 10px;
       height: 10px;
+      border-radius: 50%;
       background: var(--signal);
       flex-shrink: 0;
     }
     .brand-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
       white-space: nowrap;
     }
-    .sync-btn {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 8px;
-      border-radius: var(--r);
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-2);
     }
-    .sync-btn:hover { background: var(--recess); color: var(--ink); }
+    .sync-pill:hover { background: #ffffff; color: var(--ink); }
     .sync-dot {
       width: 6px;
       height: 6px;
@@ -230,13 +232,17 @@
     .mast-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .mast-clock {
       display: flex;
       align-items: baseline;
       gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
     }
     .mast-date {
       font-size: 11px;
@@ -244,119 +250,130 @@
       color: var(--ink-3);
       display: none;
     }
-    @media (min-width: 640px) { .mast-date { display: inline; } }
+    @media (min-width: 680px) { .mast-date { display: inline; } }
     .mast-time {
       font-family: var(--mono);
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       color: var(--ink);
     }
-    .mast-nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-left: 14px;
-      border-left: 1px solid var(--hairline);
-    }
-    .nav-btn {
+    .mast-nav { display: flex; align-items: center; gap: 6px; }
+    .nav-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-2);
-      padding: 4px 0;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--line);
     }
-    .nav-btn:hover { color: var(--ink); }
-    .nav-btn.is-signal { color: var(--signal); }
-
-    .rule-ribbon {
-      border-bottom: 1px solid var(--hairline);
-      background: var(--paper);
+    .nav-pill:hover { background: #ffffff; color: var(--ink); }
+    .nav-pill.is-accent {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
     }
-    .rule-ribbon-in {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 9px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--ink-2);
-    }
-    .rule-ribbon strong { color: var(--ink); font-weight: 700; }
+    .nav-pill.is-accent:hover { background: #2c2c2a; }
 
     /* =========================================================================
-       ARCHITECTURAL PAGE GRID (STRICT MODULAR PROPORTION)
+       LAYOUT SHELL & ELEVATED SOFT CARDS
        ========================================================================= */
     .shell {
       flex: 1;
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 18px 18px 64px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 18px;
+    }
+
+    .rule-banner {
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rule-banner strong { color: var(--ink); font-weight: 700; }
+    .test-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--signal-soft);
+      color: var(--signal);
+      font-size: 11px;
+      font-weight: 800;
     }
 
     .grid-primary {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1px;
-      background: var(--hairline);
-      border: 1px solid var(--hairline);
-      border-top: 2px solid var(--anchor);
+      gap: 18px;
+      align-items: start;
     }
     @media (min-width: 900px) {
-      .grid-primary { grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
+      .grid-primary { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
     }
 
     .grid-secondary {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1px;
-      background: var(--hairline);
-      border: 1px solid var(--hairline);
-      border-top: 2px solid var(--anchor);
+      gap: 18px;
+      align-items: start;
     }
     @media (min-width: 900px) {
       .grid-secondary { grid-template-columns: 1fr 1fr; }
     }
 
-    .plane {
+    .card {
       background: var(--paper);
-      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
       min-width: 0;
     }
-    @media (min-width: 640px) { .plane { padding: 32px; } }
+    @media (min-width: 640px) { .card { padding: 28px; } }
 
-    /* Architectural Module Header */
-    .mod-head {
+    .card-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    .mod-tag {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--ink-2);
     }
-    .mod-num {
-      font-family: var(--mono);
-      color: var(--ink-3);
-      font-weight: 700;
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-3);
     }
-    .mod-tag.is-live { color: var(--signal); }
-    .mod-tag.is-live .mod-num { color: var(--signal); }
-    .mod-meta {
+    .eyebrow.is-live { color: var(--signal); }
+    .eyebrow.is-live .eyebrow-dot {
+      background: var(--signal);
+      box-shadow: 0 0 0 4px var(--signal-soft);
+    }
+    .card-meta {
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
@@ -364,44 +381,42 @@
     }
 
     /* =========================================================================
-       BUTTONS (TACTILE BRAUN GEOMETRY)
+       BUTTONS
        ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-radius: var(--r);
+      border-radius: var(--r-ctrl);
       font-weight: 700;
       white-space: nowrap;
     }
     .btn-ink {
       width: 100%;
-      height: 48px;
+      height: 50px;
       padding: 0 20px;
       background: var(--ink);
       color: #ffffff;
       font-size: 14px;
-      letter-spacing: 0.03em;
     }
-    .btn-ink:hover:not(:disabled) { background: #262626; }
+    .btn-ink:hover:not(:disabled) { background: #292927; }
 
     .btn-signal {
       width: 100%;
-      height: 48px;
+      height: 50px;
       padding: 0 20px;
       background: var(--signal);
       color: #ffffff;
       font-size: 14px;
-      letter-spacing: 0.03em;
     }
     .btn-signal:hover:not(:disabled) { background: var(--signal-dark); }
 
-    .btn-signal-ghost {
+    .btn-signal-soft {
       width: 100%;
-      height: 48px;
+      height: 50px;
       padding: 0 18px;
-      background: var(--signal-bg);
+      background: var(--signal-soft);
       color: var(--signal);
       border: 1.5px solid var(--signal);
       font-size: 14px;
@@ -409,74 +424,67 @@
 
     .btn-done {
       width: 100%;
-      height: 48px;
+      height: 50px;
       padding: 0 18px;
       background: var(--recess);
       color: var(--ink-2);
-      border: 1px solid var(--hairline);
       font-size: 14px;
     }
 
-    .btn-outline {
+    .btn-soft {
       height: 36px;
       padding: 0 14px;
-      border: 1px solid var(--hairline-mid);
-      background: var(--paper);
+      border-radius: var(--r-pill);
+      background: var(--recess);
       color: var(--ink);
       font-size: 12px;
     }
-    .btn-outline:hover:not(:disabled) { border-color: var(--ink); background: var(--canvas); }
+    .btn-soft:hover:not(:disabled) { background: var(--recess-hover); }
 
-    .btn-quiet {
+    .btn-ghost {
       height: 32px;
-      padding: 0 4px;
+      padding: 0 6px;
       font-size: 12px;
       color: var(--ink-2);
     }
-    .btn-quiet:hover:not(:disabled) { color: var(--ink); }
+    .btn-ghost:hover:not(:disabled) { color: var(--ink); }
 
     /* =========================================================================
-       01 / STAGE A: IDLE (MONUMENTAL CHRONOGRAPH)
+       STAGE A: IDLE CHRONOGRAPH
        ========================================================================= */
     .stage-title {
       margin: 0 0 6px;
-      font-size: clamp(24px, 4vw, 32px);
+      font-size: clamp(24px, 4vw, 30px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.2;
     }
-    .stage-desc {
-      margin: 0 0 28px;
+    .stage-sub {
+      margin: 0 0 22px;
       font-size: 13px;
       color: var(--ink-2);
     }
 
-    .settled-placard {
-      padding: 16px 0;
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 24px;
+    .settled-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--canvas);
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
-    .settled-times {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .settled-cell-k {
+    .settled-times { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+    .mini-k {
       display: block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--ink-3);
       margin-bottom: 2px;
     }
-    .settled-cell-v {
+    .settled-v {
       font-family: var(--mono);
       font-size: 26px;
       font-weight: 700;
@@ -484,22 +492,21 @@
       line-height: 1.1;
     }
 
-    .chrono-frame {
-      padding: 24px 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 24px;
+    .chrono-panel {
+      padding: 24px 22px;
+      border-radius: 16px;
+      background: var(--canvas);
+      margin-bottom: 20px;
     }
     .chrono-k {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
+      color: var(--ink-2);
       margin-bottom: 6px;
     }
     .chrono-v {
       font-family: var(--mono);
-      font-size: clamp(40px, 8vw, 60px);
+      font-size: clamp(38px, 8vw, 56px);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
@@ -515,224 +522,184 @@
     }
 
     /* =========================================================================
-       01 / STAGE B: OPEN BETTING INSTRUMENT (NATIVE RANGE + SWISS PRECISION)
+       STAGE B: OPEN BETTING + ZERO-LAG DIRECT SCRUBBER
        ========================================================================= */
-    .countdown-pill {
+    .countdown-chip {
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
       color: var(--signal);
-      letter-spacing: -0.01em;
+      background: var(--signal-soft);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
     }
 
-    .ticket-box {
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--hairline);
-      padding: 20px 0;
+    .ticket-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--canvas);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
-    .ticket-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .ticket-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      padding: 16px 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      gap: 12px;
     }
-    .ticket-k {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--ink-3);
-      margin-bottom: 4px;
+    .ticket-cell {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
     }
     .ticket-v {
       font-family: var(--mono);
-      font-size: clamp(28px, 6vw, 38px);
+      font-size: clamp(26px, 6vw, 34px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1;
+      line-height: 1.05;
     }
 
-    .bet-form {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .id-grid {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 12px;
-    }
+    .bet-form { display: flex; flex-direction: column; gap: 18px; }
+    .id-grid { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
     .field-k {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.05em;
       color: var(--ink-2);
       margin-bottom: 6px;
     }
     .field-ctrl {
       width: 100%;
-      height: 44px;
-      padding: 0 12px;
-      border: 1px solid var(--hairline-mid);
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid var(--line);
       background: var(--canvas);
       color: var(--ink);
       outline: none;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
     }
-    .field-ctrl:focus {
-      border-color: var(--ink);
-      background: var(--paper);
-    }
+    .field-ctrl:focus { border-color: var(--ink); background: var(--paper); }
     select.field-ctrl {
       font-weight: 700;
-      padding-right: 30px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141413' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 10px center;
+      background-position: right 12px center;
     }
 
-    /* Braun Precision Time Instrument */
-    .instrument {
-      padding-top: 18px;
-      border-top: 1px solid var(--hairline);
+    /* Tactile Time Dial Module */
+    .dial-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--canvas);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .inst-head {
+    .dial-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
     }
-    .inst-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .inst-label {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .inst-sub {
-      font-size: 11px;
+    .dial-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .dial-sub {
+      font-size: 12px;
       color: var(--ink-3);
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-top: 2px;
     }
-    .inst-warn {
+    .dial-warn {
       color: var(--signal);
       font-weight: 700;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.14s ease;
     }
-    .inst-warn.show { opacity: 1; }
-
-    .inst-readout {
+    .dial-warn.show { opacity: 1; }
+    .dial-readout {
       font-family: var(--mono);
-      font-size: clamp(34px, 7vw, 44px);
+      font-size: clamp(32px, 7vw, 42px);
       font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 0.95;
+      line-height: 1;
       color: var(--ink);
       flex-shrink: 0;
     }
-    .inst-readout.is-signal { color: var(--signal); }
+    .dial-readout.is-signal { color: var(--signal); }
 
-    /* Native Range Overlaid on Zero-Reflow Visual Scale */
-    .scrub-wrap {
+    /* Direct 0ms Touch/Mouse Scrubber (GPU-Accelerated) */
+    .scrubber {
       position: relative;
-      height: 48px;
+      height: 52px;
       display: flex;
       align-items: center;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    .scrub-native {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-      z-index: 3;
       cursor: pointer;
       touch-action: none;
-      -webkit-appearance: none;
-      appearance: none;
+      -webkit-user-select: none;
+      user-select: none;
+      padding: 0 2px;
     }
-    .scrub-rail {
+    .scrubber-rail {
       position: relative;
       width: 100%;
-      height: 2px;
-      background: var(--hairline-mid);
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: rgba(17, 17, 17, 0.12);
+      overflow: hidden;
       pointer-events: none;
     }
-    .scrub-ticks {
+    .scrubber-fill {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 10px;
-      transform: translateY(-50%);
-      pointer-events: none;
-      background-image: linear-gradient(to right, var(--hairline-mid) 1px, transparent 1px);
-      background-size: 18.1818% 100%;
-      opacity: 0.65;
-    }
-    .scrub-fill {
-      position: absolute;
-      left: 0;
-      top: -1px;
-      bottom: -1px;
-      width: 0%;
+      inset: 0;
       background: var(--ink);
+      border-radius: var(--r-pill);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
       pointer-events: none;
     }
-    .scrub-fill.is-signal { background: var(--signal); }
-    .scrub-knob {
+    .scrubber-fill.is-signal { background: var(--signal); }
+    .scrubber-thumb-track {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+    .scrubber-thumb {
       position: absolute;
       top: 50%;
       left: 0%;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
       border-radius: 50%;
-      background: var(--paper);
+      background: #ffffff;
       border: 2.5px solid var(--ink);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-      pointer-events: none;
-      transition: transform 0.08s ease;
+      box-shadow: var(--shadow-thumb);
+      will-change: left, transform;
+      transition: transform 0.1s ease;
     }
-    .scrub-knob::after {
+    .scrubber-thumb::after {
       content: "";
       position: absolute;
-      inset: 6px;
+      inset: 7px;
       border-radius: 50%;
       background: var(--ink);
     }
-    .scrub-knob.is-signal { border-color: var(--signal); }
-    .scrub-knob.is-signal::after { background: var(--signal); }
-    .scrub-wrap.is-active .scrub-knob { transform: scale(1.22); }
+    .scrubber-thumb.is-signal { border-color: var(--signal); }
+    .scrubber-thumb.is-signal::after { background: var(--signal); }
+    .scrubber.is-active .scrubber-thumb { transform: scale(1.18); }
 
-    .scrub-scale {
+    .scrubber-scale {
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
@@ -740,69 +707,64 @@
       font-weight: 600;
       color: var(--ink-3);
       margin-top: -8px;
+      padding: 0 2px;
     }
 
-    /* Segmented Braun Keystrip */
-    .keystrip {
+    /* Tactile Pill Steppers */
+    .step-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--hairline-mid);
-      border-radius: var(--r);
-      overflow: hidden;
-      background: var(--hairline-mid);
-      gap: 1px;
+      gap: 8px;
+      margin-top: 2px;
     }
-    .key-btn {
-      height: 40px;
+    .step-btn {
+      height: 38px;
+      border-radius: 10px;
       background: var(--paper);
+      border: 1px solid var(--line);
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
       color: var(--ink);
     }
-    .key-btn:hover { background: var(--canvas); }
-    .key-btn:active { background: var(--recess); transform: none; }
+    .step-btn:hover { border-color: var(--line-strong); background: #fafaf8; }
+    .step-btn:active { background: var(--recess); }
 
     .form-actions { display: flex; gap: 10px; }
 
     /* =========================================================================
-       01 / STAGE C: LOCKED & TWO-PHASE CONFIRMATION
+       STAGE C: LOCKED & TWO-PHASE CONFIRMATION
        ========================================================================= */
-    .phase-rail {
+    .step-pills {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .phase-cell {
-      padding: 14px 0;
+    .step-pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--canvas);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
       font-size: 12px;
+      font-weight: 700;
       color: var(--ink-3);
     }
-    .phase-cell:first-child { padding-right: 16px; border-right: 1px solid var(--hairline); }
-    .phase-cell:last-child { padding-left: 16px; }
-    .phase-cell.is-active { color: var(--ink); font-weight: 700; }
-    .phase-cell.is-done { color: var(--ok); font-weight: 700; }
+    .step-pill.is-active { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .step-pill.is-done { color: var(--ok); background: var(--ok-soft); }
 
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .report-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
     @media (min-width: 520px) { .report-grid.two { grid-template-columns: 1fr 1fr; } }
 
     .voters-log {
       font-size: 12px;
       color: var(--ink-2);
-      padding: 10px 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
       background: var(--canvas);
-      border-left: 2px solid var(--ink);
       margin-bottom: 12px;
       line-height: 1.6;
     }
@@ -812,171 +774,169 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
 
     /* =========================================================================
-       TABS, LISTS, TABLES & METRICS
+       SEGMENTED TABS, LISTS, TABLES & KPIs
        ========================================================================= */
-    .tabs {
-      display: flex;
+    .seg {
+      display: inline-flex;
       align-items: center;
-      gap: 16px;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--canvas);
       flex-wrap: wrap;
     }
-    .tab {
+    .seg-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-3);
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
+      color: var(--ink-2);
     }
-    .tab:hover { color: var(--ink); }
-    .tab.active { color: var(--ink); border-bottom-color: var(--ink); }
-    .tab.active-signal { color: var(--signal); border-bottom-color: var(--signal); }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .seg-btn.active-signal {
+      background: var(--signal);
+      color: #ffffff;
+    }
 
     .sentiment-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .sent-k {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--ink-3);
-      margin-bottom: 3px;
+    .sent-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--canvas);
     }
-    .sent-v {
-      font-family: var(--mono);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .sent-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
+    .sent-v { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+    .sent-sub { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 
-    .scroll-box {
-      max-height: 400px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .scroll-box { max-height: 400px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .row-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--hairline);
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--line);
       font-size: 13px;
     }
     .row-item:last-child { border-bottom: 0; }
     .row-item.is-me {
-      background: var(--signal-bg);
+      background: var(--signal-soft);
+      border-radius: 10px;
       padding-left: 10px;
       padding-right: 10px;
-      margin: 0 -10px;
+      border-bottom-color: transparent;
+      margin-bottom: 2px;
     }
     .me-chip {
       font-size: 10px;
       font-weight: 800;
-      color: var(--signal);
-      border: 1px solid var(--signal);
-      padding: 0 4px;
-      border-radius: 2px;
+      color: #ffffff;
+      background: var(--signal);
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
       margin-left: 4px;
     }
 
     .prob-row {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--hairline);
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .prob-row:last-child { border-bottom: 0; }
     .prob-row.is-me {
-      background: var(--signal-bg);
-      padding-left: 10px;
-      padding-right: 10px;
-      margin: 0 -10px;
+      background: var(--signal-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      border-bottom-color: transparent;
+      margin-bottom: 4px;
     }
-    .prob-track { width: 100%; height: 3px; background: var(--recess); }
-    .prob-bar { height: 100%; transition: width 0.2s ease; }
+    .prob-track { width: 100%; height: 5px; border-radius: var(--r-pill); background: var(--recess); overflow: hidden; }
+    .prob-bar { height: 100%; border-radius: var(--r-pill); transition: width 0.22s ease; }
 
-    .empty-cell {
-      padding: 40px 0;
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-3);
-    }
+    .empty-cell { padding: 38px 0; text-align: center; font-size: 13px; color: var(--ink-3); }
 
     .tbl-wrap { width: 100%; overflow-x: auto; }
-    table.tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.tbl th {
       text-align: left;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--ink-3);
-      padding: 0 4px 10px;
-      border-bottom: 1.5px solid var(--ink);
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--line-strong);
       white-space: nowrap;
     }
-    table.tbl td {
-      padding: 11px 4px;
-      border-bottom: 1px solid var(--hairline);
-      vertical-align: middle;
-    }
+    table.tbl td { padding: 11px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     table.tbl tr:last-child td { border-bottom: 0; }
-    table.tbl tr.is-me td { background: var(--signal-bg); }
+    table.tbl tr.is-me td { background: var(--signal-soft); }
     table.tbl tr.is-hl td { background: var(--canvas); }
 
-    .rk { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-3); }
-    .rk.top { color: var(--signal); font-weight: 800; }
+    .rk {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .rk.top { background: var(--ink); color: #ffffff; }
+    .rk.top-1 { background: var(--signal); color: #ffffff; }
 
     .badge {
       display: inline-block;
-      padding: 1px 6px;
-      border-radius: 2px;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
       font-size: 11px;
       font-weight: 700;
       background: var(--recess);
       color: var(--ink-2);
     }
-    .badge.ok { color: var(--ok); background: var(--ok-bg); }
-    .badge.sig { color: var(--signal); background: var(--signal-bg); }
+    .badge.ok { color: var(--ok); background: var(--ok-soft); }
+    .badge.sig { color: var(--signal); background: var(--signal-soft); }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
     @media (min-width: 520px) { .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .kpi-k { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-3); }
-    .kpi-v { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+    .kpi-cell {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .kpi-k { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+    .kpi-v { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
     .kpi-v.is-signal { color: var(--signal); }
     .kpi-s { font-size: 11px; color: var(--ink-2); }
 
-    .chart-box { position: relative; width: 100%; height: 224px; }
+    .chart-box { position: relative; width: 100%; height: 220px; }
     .chart-cv { width: 100%; height: 100%; display: block; }
     .chart-empty {
       position: absolute;
@@ -984,33 +944,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
       font-size: 13px;
       color: var(--ink-3);
     }
 
-    .dist-wrap { display: flex; flex-direction: column; gap: 20px; }
-    .dist-h { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 10px; }
+    .dist-wrap { display: flex; flex-direction: column; gap: 18px; }
+    .dist-h { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
     .dist-r { margin-bottom: 10px; font-size: 12px; }
-    .dist-m { display: flex; justify-content: space-between; color: var(--ink-2); margin-bottom: 4px; }
-    .dist-rail { height: 4px; background: var(--recess); }
-    .dist-bar { height: 100%; }
+    .dist-m { display: flex; justify-content: space-between; color: var(--ink-2); margin-bottom: 5px; }
+    .dist-rail { height: 6px; border-radius: var(--r-pill); background: var(--recess); overflow: hidden; }
+    .dist-bar { height: 100%; border-radius: var(--r-pill); }
 
     .callout {
       margin-top: 14px;
-      padding: 10px 14px;
-      border-left: 3px solid var(--signal);
-      background: var(--canvas);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--signal-soft);
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--signal-dark);
     }
 
-    details.drawer {
-      margin-top: 22px;
-      border-top: 1px solid var(--hairline);
-      padding-top: 12px;
-    }
+    details.drawer { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
     details.drawer summary {
       cursor: pointer;
       list-style: none;
@@ -1027,7 +984,7 @@
     .drawer-body { margin-top: 10px; max-height: 220px; overflow-y: auto; }
 
     /* =========================================================================
-       MODALS (SHARP ARCHITECTURAL OVERLAYS)
+       MODALS
        ========================================================================= */
     .mask {
       position: fixed;
@@ -1037,7 +994,9 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(17, 17, 17, 0.56);
+      background: rgba(17, 17, 17, 0.48);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
     }
     .dialog {
       position: relative;
@@ -1048,10 +1007,9 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       background: var(--paper);
-      border-top: 3px solid var(--ink);
-      border-radius: var(--r);
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -1061,21 +1019,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--hairline);
     }
-    .dialog-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .dialog-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
     .dialog-close {
       width: 32px;
       height: 32px;
-      font-size: 15px;
+      border-radius: 50%;
+      background: var(--canvas);
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink-2);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .dialog-close:hover { color: var(--ink); background: var(--recess); }
+    .dialog-close:hover { background: var(--recess); color: var(--ink); }
     .rules-ol {
       margin: 0;
       padding-left: 18px;
@@ -1087,17 +1045,17 @@
       color: var(--ink-2);
     }
     .rules-ol b { color: var(--ink); }
-    .kv-list { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
-    .kv-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); }
+    .kv-list { display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+    .kv-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .log-box {
-      background: #141414;
-      color: #d4d4d4;
+      background: #181817;
+      color: #d4d4d0;
       font-family: var(--mono);
       font-size: 11px;
       line-height: 1.5;
-      padding: 12px;
-      border-radius: var(--r);
+      padding: 12px 14px;
+      border-radius: 12px;
       max-height: 130px;
       overflow-y: auto;
       white-space: pre-wrap;
@@ -1127,9 +1085,9 @@
   <header class="masthead">
     <div class="masthead-in">
       <div class="brand-group">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <h1 class="brand-title">今天趕進度</h1>
-        <button id="btn-cloud-status" type="button" class="sync-btn" title="檢視雲端連線狀態">
+        <button id="btn-cloud-status" type="button" class="sync-pill" title="檢視雲端連線狀態">
           <span id="cloud-status-dot" class="sync-dot"></span>
           <span id="cloud-status-text">連線中</span>
         </button>
@@ -1141,103 +1099,101 @@
           <span id="header-clock" class="mast-time">--:--:--</span>
         </div>
         <div class="mast-nav">
-          <button id="btn-open-rules" type="button" class="nav-btn">規則</button>
-          <button id="btn-open-install" type="button" class="nav-btn is-signal">主畫面</button>
+          <button id="btn-open-rules" type="button" class="nav-pill">規則</button>
+          <button id="btn-open-install" type="button" class="nav-pill is-accent">主畫面</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Concise Core Rule Ribbon -->
-  <div class="rule-ribbon">
-    <div class="rule-ribbon-in">
-      <span>每週一、四、五 <strong>12:00–12:50</strong> 開放下注；封盤後「<strong>老師來了</strong>」與「<strong>開始上課</strong>」皆須滿 <strong>3 人通報</strong>確認。</span>
-    </div>
-  </div>
-
   <!-- ======================================================================= -->
-  <!-- ARCHITECTURAL GRID                                                      -->
+  <!-- MAIN CONTENT                                                            -->
   <!-- ======================================================================= -->
   <main class="shell">
 
-    <!-- ACT I & II: PRIMARY STAGE + CLASS LEDGER -->
+    <div class="rule-banner">
+      <span id="rule-banner-text">每週一、四、五 <strong>12:00–12:50</strong> 開放下注；封盤後「<strong>老師來了</strong>」與「<strong>開始上課</strong>」皆須滿 <strong>3 人通報</strong>確認。</span>
+      <span id="test-session-chip" class="test-chip hidden">今晚 21:20–21:25 測試場</span>
+    </div>
+
+    <!-- PRIMARY ROW -->
     <section class="grid-primary">
 
       <!-- 01 / PRIMARY STAGE -->
-      <div class="plane">
+      <div class="card">
 
         <!-- STAGE A: IDLE -->
         <div id="view-idle">
-          <div class="mod-head">
-            <div class="mod-tag">
-              <span class="mod-num">01</span>
+          <div class="card-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
               <span id="idle-eyebrow-text">休盤中</span>
             </div>
           </div>
 
           <h2 id="idle-title" class="stage-title">等待下次開盤</h2>
-          <p class="stage-desc">固定於每週一、四、五午休開放預測，封盤前可自由修改時間。</p>
+          <p id="idle-sub" class="stage-sub">固定於每週一、四、五 12:00–12:50 開放預測，封盤前可隨時修改時間。</p>
 
-          <div id="idle-today-summary" class="settled-placard hidden tnum">
+          <div id="idle-today-summary" class="settled-box hidden tnum">
             <div class="settled-times">
               <div>
-                <span class="settled-cell-k">到教室</span>
-                <span id="idle-arr-time" class="settled-cell-v">--:--</span>
+                <span class="mini-k">到教室</span>
+                <span id="idle-arr-time" class="settled-v">--:--</span>
               </div>
               <div>
-                <span class="settled-cell-k">開始上課</span>
-                <span id="idle-cls-time" class="settled-cell-v" style="color:var(--signal);">--:--</span>
+                <span class="mini-k">開始上課</span>
+                <span id="idle-cls-time" class="settled-v" style="color:var(--signal);">--:--</span>
               </div>
             </div>
-            <button id="btn-reopen-result" type="button" class="btn btn-outline">查看今日排名</button>
+            <button id="btn-reopen-result" type="button" class="btn btn-soft">查看今日排名</button>
           </div>
 
-          <div class="chrono-frame tnum">
+          <div class="chrono-panel tnum">
             <div id="next-open-label" class="chrono-k">距離下次開盤</div>
             <div id="next-open-countdown" class="chrono-v">--:--:--</div>
           </div>
 
           <div class="idle-foot">
-            <span style="font-size:12px;color:var(--ink-3);">休盤期間可隨時測試滑桿與下注流程（僅本機預覽）</span>
-            <button id="btn-enter-practice" type="button" class="btn btn-outline">操作測試</button>
+            <span style="font-size:12px;color:var(--ink-3);">休盤期間可隨時預覽與測試滑桿手感</span>
+            <button id="btn-enter-practice" type="button" class="btn btn-soft">操作測試</button>
           </div>
         </div>
 
         <!-- STAGE B: OPEN BETTING (OR PRACTICE) -->
         <div id="view-open" class="hidden">
-          <div class="mod-head">
-            <div class="mod-tag is-live">
-              <span class="mod-num">01</span>
+          <div class="card-head">
+            <div class="eyebrow is-live">
+              <span class="eyebrow-dot"></span>
               <span id="open-eyebrow-text">開盤下注中</span>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <button id="btn-exit-practice" type="button" class="btn btn-outline hidden">結束測試</button>
-              <span id="open-lock-countdown" class="countdown-pill tnum">封盤倒數 --:--</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button id="btn-exit-practice" type="button" class="btn btn-soft hidden">結束測試</button>
+              <span id="open-lock-countdown" class="countdown-chip tnum">封盤倒數 --:--</span>
             </div>
           </div>
 
           <!-- Completed Ticket -->
-          <div id="my-bet-card" class="ticket-box hidden tnum">
-            <div class="ticket-head">
+          <div id="my-bet-card" class="ticket-card hidden tnum">
+            <div class="ticket-top">
               <div>
-                <div style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">已完成預測</div>
+                <div style="font-size:17px;font-weight:800;letter-spacing:-0.02em;">已完成預測</div>
                 <div id="my-bet-seat-label" style="font-size:12px;color:var(--ink-2);margin-top:2px;">--</div>
               </div>
-              <button id="btn-edit-bet" type="button" class="btn btn-outline">修改時間</button>
+              <button id="btn-edit-bet" type="button" class="btn btn-soft" style="background:var(--paper);border:1px solid var(--line);">修改時間</button>
             </div>
             <div class="ticket-grid">
-              <div>
-                <div class="ticket-k">到教室時間</div>
+              <div class="ticket-cell">
+                <span class="mini-k">到教室時間</span>
                 <div id="my-bet-arrival" class="ticket-v">13:05</div>
               </div>
-              <div>
-                <div class="ticket-k">開始上課時間</div>
+              <div class="ticket-cell">
+                <span class="mini-k">開始上課時間</span>
                 <div id="my-bet-class" class="ticket-v" style="color:var(--signal);">13:15</div>
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-2);">
               <span id="my-bet-gap">預測進門後暖機 10 分鐘</span>
-              <span id="my-bet-hint">12:50 封盤前可隨時修改</span>
+              <span id="my-bet-hint">封盤前可隨時修改</span>
             </div>
           </div>
 
@@ -1254,84 +1210,84 @@
               </div>
             </div>
 
-            <!-- Instrument 1: Arrival Time -->
-            <div class="instrument">
-              <div class="inst-head">
-                <div class="inst-meta">
-                  <span class="inst-label">到教室時間</span>
-                  <span class="inst-sub">區間 12:50–13:45</span>
+            <!-- Dial 1: Arrival Time -->
+            <div class="dial-card">
+              <div class="dial-head">
+                <div>
+                  <div class="dial-title">到教室時間</div>
+                  <div id="arr-range-hint" class="dial-sub tnum">區間 12:50–13:45</div>
                 </div>
-                <span id="readout-arrival" class="inst-readout tnum">13:05</span>
+                <span id="readout-arrival" class="dial-readout tnum">13:05</span>
               </div>
-              <div id="scrub-wrap-arr" class="scrub-wrap">
-                <input id="range-arrival" type="range" min="770" max="825" step="1" value="785" aria-label="到教室時間" class="scrub-native" />
-                <div class="scrub-rail">
-                  <div class="scrub-ticks"></div>
-                  <div id="fill-arrival" class="scrub-fill"></div>
+              <div id="scrubber-arr" class="scrubber" role="slider" aria-label="到教室時間" tabindex="0">
+                <div class="scrubber-rail">
+                  <div id="fill-arrival" class="scrubber-fill"></div>
                 </div>
-                <div id="thumb-arrival" class="scrub-knob"></div>
+                <div class="scrubber-thumb-track">
+                  <div id="thumb-arrival" class="scrubber-thumb"></div>
+                </div>
               </div>
-              <div class="scrub-scale tnum"><span>12:50</span><span>13:00</span><span>13:15</span><span>13:30</span><span>13:45</span></div>
-              <div class="keystrip tnum">
-                <button type="button" data-target="arr" data-delta="-5" class="key-btn">−5分</button>
-                <button type="button" data-target="arr" data-delta="-1" class="key-btn">−1分</button>
-                <button type="button" data-target="arr" data-delta="1" class="key-btn">+1分</button>
-                <button type="button" data-target="arr" data-delta="5" class="key-btn">+5分</button>
+              <div id="scale-arr" class="scrubber-scale tnum"><span>12:50</span><span>13:05</span><span>13:20</span><span>13:35</span><span>13:45</span></div>
+              <div class="step-row tnum">
+                <button type="button" data-target="arr" data-delta="-5" class="step-btn">−5分</button>
+                <button type="button" data-target="arr" data-delta="-1" class="step-btn">−1分</button>
+                <button type="button" data-target="arr" data-delta="1" class="step-btn">+1分</button>
+                <button type="button" data-target="arr" data-delta="5" class="step-btn">+5分</button>
               </div>
             </div>
 
-            <!-- Instrument 2: Class Start Time -->
-            <div class="instrument">
-              <div class="inst-head">
-                <div class="inst-meta">
-                  <span class="inst-label">開始上課時間</span>
-                  <div class="inst-sub tnum">
+            <!-- Dial 2: Class Start Time -->
+            <div class="dial-card">
+              <div class="dial-head">
+                <div>
+                  <div class="dial-title">開始上課時間</div>
+                  <div class="dial-sub tnum">
                     <span id="warmup-gap-badge">進門 +10 分開課</span>
-                    <span id="constraint-hint" class="inst-warn">不可早於到教室</span>
+                    <span id="constraint-hint" class="dial-warn">不可早於到教室</span>
                   </div>
                 </div>
-                <span id="readout-class" class="inst-readout is-signal tnum">13:15</span>
+                <span id="readout-class" class="dial-readout is-signal tnum">13:15</span>
               </div>
-              <div id="scrub-wrap-cls" class="scrub-wrap">
-                <input id="range-class" type="range" min="770" max="825" step="1" value="795" aria-label="開始上課時間" class="scrub-native" />
-                <div class="scrub-rail">
-                  <div class="scrub-ticks"></div>
-                  <div id="fill-class" class="scrub-fill is-signal"></div>
+              <div id="scrubber-cls" class="scrubber" role="slider" aria-label="開始上課時間" tabindex="0">
+                <div class="scrubber-rail">
+                  <div id="fill-class" class="scrubber-fill is-signal"></div>
                 </div>
-                <div id="thumb-class" class="scrub-knob is-signal"></div>
+                <div class="scrubber-thumb-track">
+                  <div id="thumb-class" class="scrubber-thumb is-signal"></div>
+                </div>
               </div>
-              <div class="scrub-scale tnum"><span>12:50</span><span>13:00</span><span>13:15</span><span>13:30</span><span>13:45</span></div>
-              <div class="keystrip tnum">
-                <button type="button" data-target="cls" data-delta="-5" class="key-btn">−5分</button>
-                <button type="button" data-target="cls" data-delta="-1" class="key-btn">−1分</button>
-                <button type="button" data-target="cls" data-delta="1" class="key-btn">+1分</button>
-                <button type="button" data-target="cls" data-delta="5" class="key-btn">+5分</button>
+              <div id="scale-cls" class="scrubber-scale tnum"><span>12:50</span><span>13:05</span><span>13:20</span><span>13:35</span><span>13:45</span></div>
+              <div class="step-row tnum">
+                <button type="button" data-target="cls" data-delta="-5" class="step-btn">−5分</button>
+                <button type="button" data-target="cls" data-delta="-1" class="step-btn">−1分</button>
+                <button type="button" data-target="cls" data-delta="1" class="step-btn">+1分</button>
+                <button type="button" data-target="cls" data-delta="5" class="step-btn">+5分</button>
               </div>
             </div>
 
             <div class="form-actions">
               <button id="btn-submit-bet" type="submit" class="btn btn-ink">送出預測</button>
-              <button id="btn-cancel-edit" type="button" class="btn btn-outline hidden" style="height:48px;padding:0 18px;">取消</button>
+              <button id="btn-cancel-edit" type="button" class="btn btn-soft hidden" style="height:50px;padding:0 18px;border-radius:12px;">取消</button>
             </div>
           </form>
         </div>
 
         <!-- STAGE C: LOCKED -->
         <div id="view-locked" class="hidden">
-          <div class="mod-head">
-            <div class="mod-tag is-live">
-              <span class="mod-num">01</span>
+          <div class="card-head">
+            <div class="eyebrow is-live">
+              <span class="eyebrow-dot"></span>
               <span>已封盤 · 通報與即時勝率</span>
             </div>
           </div>
 
-          <div class="phase-rail tnum">
-            <div id="step-node-1" class="phase-cell is-active">
-              <span>01 老師到教室</span>
+          <div class="step-pills tnum">
+            <div id="step-node-1" class="step-pill is-active">
+              <span>1. 老師到教室</span>
               <span id="step-val-1" class="mono">0/3</span>
             </div>
-            <div id="step-node-2" class="phase-cell">
-              <span>02 開始上課</span>
+            <div id="step-node-2" class="step-pill">
+              <span>2. 開始上課</span>
               <span id="step-val-2" class="mono">待進門</span>
             </div>
           </div>
@@ -1349,14 +1305,14 @@
 
           <div class="locked-foot">
             <span id="report-step-hint" style="font-size:12px;color:var(--ink-3);">滿 3 人實名通報即確認，確認前再點一次可撤回</span>
-            <button id="btn-report-cancel" type="button" class="btn btn-quiet tnum">今日無課／流局 (0/3)</button>
+            <button id="btn-report-cancel" type="button" class="btn btn-ghost tnum">今日無課／流局 (0/3)</button>
           </div>
 
-          <div class="mod-head" style="margin-bottom:10px;">
-            <span style="font-size:13px;font-weight:800;">即時勝率</span>
-            <div class="tabs">
-              <button id="tab-prob-arrival" type="button" class="tab active">到教室</button>
-              <button id="tab-prob-class" type="button" class="tab">開始上課</button>
+          <div class="card-head" style="margin-bottom:10px;">
+            <span style="font-size:14px;font-weight:800;">即時勝率</span>
+            <div class="seg">
+              <button id="tab-prob-arrival" type="button" class="seg-btn active">到教室</button>
+              <button id="tab-prob-class" type="button" class="seg-btn">開始上課</button>
             </div>
           </div>
 
@@ -1365,26 +1321,26 @@
       </div>
 
       <!-- 02 / LIVE CLASS BETS -->
-      <div class="plane">
-        <div class="mod-head">
-          <div class="mod-tag">
-            <span class="mod-num">02</span>
+      <div class="card">
+        <div class="card-head">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
             <span>全班下注</span>
           </div>
-          <span id="bets-list-count" class="mod-meta tnum">0 / 38 人</span>
+          <span id="bets-list-count" class="card-meta tnum">0 / 38 人</span>
         </div>
 
         <div id="class-sentiment-bar" class="sentiment-grid hidden tnum">
-          <div>
-            <div class="sent-k">全班平均預測</div>
+          <div class="sent-box">
+            <span class="mini-k">全班平均預測</span>
             <div class="sent-v">
               <span id="sent-avg-arr">--:--</span>
               <span style="color:var(--ink-3);margin:0 4px;">/</span>
               <span id="sent-avg-cls" style="color:var(--signal);">--:--</span>
             </div>
           </div>
-          <div>
-            <div class="sent-k">到教室區間</div>
+          <div class="sent-box">
+            <span class="mini-k">到教室區間</span>
             <div id="sent-range" class="sent-sub truncate">--</div>
           </div>
         </div>
@@ -1395,22 +1351,22 @@
       </div>
     </section>
 
-    <!-- ACT III: LEADERBOARD + ANALYTICS -->
+    <!-- SECONDARY ROW -->
     <section class="grid-secondary">
 
       <!-- 03 / LEADERBOARD -->
-      <div class="plane">
-        <div class="mod-head">
-          <div class="mod-tag">
-            <span class="mod-num">03</span>
+      <div class="card">
+        <div class="card-head">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
             <span>排行榜</span>
           </div>
-          <div class="tabs">
-            <button data-lb="all" type="button" class="lb-tab tab active">總榜</button>
-            <button data-lb="arrival" type="button" class="lb-tab tab">到教室</button>
-            <button data-lb="class" type="button" class="lb-tab tab">開課</button>
-            <button data-lb="style" type="button" class="lb-tab tab">風格榜</button>
-            <button data-lb="today" type="button" class="lb-tab tab">本場表</button>
+          <div class="seg">
+            <button data-lb="all" type="button" class="lb-tab seg-btn active">總榜</button>
+            <button data-lb="arrival" type="button" class="lb-tab seg-btn">到教室</button>
+            <button data-lb="class" type="button" class="lb-tab seg-btn">開課</button>
+            <button data-lb="style" type="button" class="lb-tab seg-btn">風格榜</button>
+            <button data-lb="today" type="button" class="lb-tab seg-btn">本場表</button>
           </div>
         </div>
 
@@ -1435,17 +1391,17 @@
       </div>
 
       <!-- 04 / TIME ANALYTICS -->
-      <div class="plane">
-        <div class="mod-head">
-          <div class="mod-tag">
-            <span class="mod-num">04</span>
+      <div class="card">
+        <div class="card-head">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
             <span>時間統計</span>
           </div>
-          <div class="tabs">
-            <button data-chart="ALL" type="button" class="chart-tab tab active">全部</button>
-            <button data-chart="1" type="button" class="chart-tab tab">週一</button>
-            <button data-chart="4" type="button" class="chart-tab tab">週四</button>
-            <button data-chart="5" type="button" class="chart-tab tab">週五</button>
+          <div class="seg">
+            <button data-chart="ALL" type="button" class="chart-tab seg-btn active">全部</button>
+            <button data-chart="1" type="button" class="chart-tab seg-btn">週一</button>
+            <button data-chart="4" type="button" class="chart-tab seg-btn">週四</button>
+            <button data-chart="5" type="button" class="chart-tab seg-btn">週五</button>
           </div>
         </div>
 
@@ -1468,11 +1424,11 @@
           </div>
         </div>
 
-        <div class="tabs" style="margin-bottom:18px;">
-          <button type="button" data-chart-mode="line" class="chart-mode-btn tab active">趨勢折線</button>
-          <button type="button" data-chart-mode="weekday" class="chart-mode-btn tab">星期對照</button>
-          <button type="button" data-chart-mode="dist" class="chart-mode-btn tab">遲到分布</button>
-          <button type="button" data-chart-mode="records" class="chart-mode-btn tab">歷史之最</button>
+        <div class="seg" style="margin-bottom:16px;">
+          <button type="button" data-chart-mode="line" class="chart-mode-btn seg-btn active">趨勢折線</button>
+          <button type="button" data-chart-mode="weekday" class="chart-mode-btn seg-btn">星期對照</button>
+          <button type="button" data-chart-mode="dist" class="chart-mode-btn seg-btn">遲到分布</button>
+          <button type="button" data-chart-mode="records" class="chart-mode-btn seg-btn">歷史之最</button>
         </div>
 
         <div id="stats-mode-canvas">
@@ -1507,14 +1463,14 @@
         <h3 class="dialog-title">加到主畫面</h3>
         <button id="btn-close-install" type="button" class="dialog-close">✕</button>
       </div>
-      <div class="tabs">
-        <button type="button" data-inst-tab="ios" class="inst-tab tab active">iPhone / iPad</button>
-        <button type="button" data-inst-tab="android" class="inst-tab tab">Android</button>
-        <button type="button" data-inst-tab="desktop" class="inst-tab tab">電腦</button>
+      <div class="seg">
+        <button type="button" data-inst-tab="ios" class="inst-tab seg-btn active">iPhone / iPad</button>
+        <button type="button" data-inst-tab="android" class="inst-tab seg-btn">Android</button>
+        <button type="button" data-inst-tab="desktop" class="inst-tab seg-btn">電腦</button>
       </div>
       <button id="btn-native-install" type="button" class="btn btn-ink hidden">一鍵加入主畫面</button>
       <div id="install-guide-body"></div>
-      <button id="btn-close-install-2" type="button" class="btn btn-outline" style="width:100%;height:42px;">關閉</button>
+      <button id="btn-close-install-2" type="button" class="btn btn-soft" style="width:100%;height:42px;border-radius:12px;">關閉</button>
     </div>
   </div>
 
@@ -1532,6 +1488,7 @@
         <li><b>封盤與勝率：</b><b>12:50</b> 準時封盤，系統依台灣時間與歷史統計即時計算各座號勝率。</li>
         <li><b>三人實名通報：</b>封盤後「<b>老師來了</b>」與「<b>開始上課了</b>」皆須滿 <b>3 人通報</b>才會正式確認（取三人通報時間之中位數）；確認前若誤按，可再點一次撤回。</li>
         <li><b>無課流局：</b>若遇調課、段考或請假，封盤後滿 3 人點「今日無課／流局」即可作廢本場，不影響排行榜與統計。</li>
+        <li id="rules-test-item"><b>今晚測試場：</b>今日（11/29）<b>21:20–21:25</b> 加開獨立測試場，資料與週一／四／五正式排行榜完全隔離。</li>
       </ol>
       <button id="btn-close-rules-2" type="button" class="btn btn-ink">知道了</button>
     </div>
@@ -1563,7 +1520,7 @@
       </div>
       <div class="kv-list tnum">
         <div class="kv-row"><span style="color:var(--ink-3);">連線狀態</span><strong id="diag-status">連線中...</strong></div>
-        <div class="kv-row"><span style="color:var(--ink-3);">傳輸通道</span><span class="mono">XHR 長輪詢（Safari／校園網相容）</span></div>
+        <div class="kv-row"><span style="color:var(--ink-3);">傳輸通道</span><span class="mono">XHR 長輪詢（全網路相容）</span></div>
         <div class="kv-row"><span style="color:var(--ink-3);">裝置 ID</span><span id="diag-uid" class="mono truncate" style="max-width:200px;">--</span></div>
         <div class="kv-row"><span style="color:var(--ink-3);">當日場次</span><span id="diag-session" class="mono">--</span></div>
         <div class="kv-row"><span style="color:var(--ink-3);">最後同步</span><span id="diag-lastsync" class="mono">--:--:--</span></div>
@@ -1572,14 +1529,14 @@
       <div id="diag-tip" class="callout hidden" style="margin-top:0;"></div>
       <div id="diag-errors" class="log-box">目前無錯誤紀錄</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button id="btn-reconnect" type="button" class="btn btn-ink" style="height:40px;font-size:13px;">重新連線</button>
-        <button id="btn-close-diag-2" type="button" class="btn btn-outline" style="height:40px;font-size:13px;">關閉</button>
+        <button id="btn-reconnect" type="button" class="btn btn-ink" style="height:42px;font-size:13px;">重新連線</button>
+        <button id="btn-close-diag-2" type="button" class="btn btn-soft" style="height:42px;font-size:13px;border-radius:12px;">關閉</button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- CORE ENGINE: ZERO-DEPENDENCY INSTANT BOOT + BULLETPROOF CROSS-DEVICE    -->
+  <!-- CORE ENGINE: ZERO-LAG DIRECT SCRUBBER + BULLETPROOF CROSS-DEVICE SYNC   -->
   <!-- ======================================================================= -->
   <script>
     (function () {
@@ -1599,22 +1556,13 @@
       });
 
       // =======================================================================
-      // CONSTANTS (MON / THU / FRI 12:00–12:50 TAIPEI UTC+8)
+      // CONSTANTS & SCHEDULE (TONIGHT 21:20–21:25 TEST + REGULAR MON/THU/FRI)
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
-      var OPEN_HOUR = 12, OPEN_MIN = 0;
-      var CLOSE_HOUR = 12, CLOSE_MIN = 50;
-      var OPEN_SEC = OPEN_HOUR * 3600 + OPEN_MIN * 60;
-      var CLOSE_SEC = CLOSE_HOUR * 3600 + CLOSE_MIN * 60;
-      var BET_MIN = 12 * 60 + 50;   // 12:50
-      var BET_MAX = 13 * 60 + 45;   // 13:45
-      var BASELINE_MIN = 13 * 60;   // 13:00
-      var DEFAULT_ARR = 13 * 60 + 5;
-      var DEFAULT_CLS = 13 * 60 + 15;
-      var SUMMARY_ID = 'summary';
+      var TEST_DATE = '2026-11-29'; // 今晚 21:20 開盤、21:25 封盤獨立測試場
       var MAX_HISTORY_KEEP = 360;
-      var CACHE_SUMMARY_KEY = 'chem_cache_summary_v5';
-      var CACHE_BETS_KEY = 'chem_cache_bets_v5';
+      var CACHE_SUMMARY_PREFIX = 'chem_cache_sum_v6_';
+      var CACHE_BETS_KEY = 'chem_cache_bets_v6';
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
       var FIREBASE_CONFIG = {
@@ -1653,7 +1601,9 @@
       var state = {
         userId: null,
         activeDateKey: null,
-        cloudStatus: 'connecting', // connecting | connected | slow | offline | error
+        activeSummaryId: null,
+        activeSchedKey: '',
+        cloudStatus: 'connecting',
         retryCount: 0,
         lastSyncAt: null,
         serverOffsetMs: 0,
@@ -1679,8 +1629,8 @@
         installTab: 'ios',
 
         editingBet: false,
-        draftArrMin: DEFAULT_ARR,
-        draftClsMin: DEFAULT_CLS,
+        draftArrMin: 785,
+        draftClsMin: 795,
 
         submittingBet: false,
         submittingReport: false,
@@ -1704,7 +1654,7 @@
       };
 
       // =======================================================================
-      // UTILITIES (ZERO EXTERNAL DEPENDENCIES, SAFARI-SAFE)
+      // UTILITIES
       // =======================================================================
       function mergeObj() {
         var out = {};
@@ -1738,8 +1688,8 @@
           if (!navigator || typeof navigator.vibrate !== 'function') return;
           if (kind === 'tick') navigator.vibrate(4);
           else if (kind === 'light') navigator.vibrate(8);
-          else if (kind === 'success') navigator.vibrate([10, 26, 14]);
-          else if (kind === 'warn') navigator.vibrate([16, 22, 16]);
+          else if (kind === 'success') navigator.vibrate([10, 24, 14]);
+          else if (kind === 'warn') navigator.vibrate([14, 20, 14]);
         } catch (_) {}
       }
 
@@ -1779,7 +1729,52 @@
 
       function taipeiMs(y, m, d, h, mi) { return Date.UTC(y, m - 1, d, h - 8, mi, 0, 0); }
 
-      function isOpenWeekday(w) { return w === 1 || w === 4 || w === 5; }
+      function getScheduleForDate(dateKey, weekday) {
+        if (dateKey === TEST_DATE) {
+          return {
+            key: 'test_2120',
+            isOpenDay: true,
+            isTest: true,
+            sessionId: dateKey + '_t2120',
+            summaryId: 'test_2026_11_29_2120',
+            openHour: 21, openMin: 20,
+            closeHour: 21, closeMin: 25,
+            openSec: 21 * 3600 + 20 * 60,
+            closeSec: 21 * 3600 + 25 * 60,
+            openLabel: '21:20',
+            closeLabel: '21:25',
+            betMin: 21 * 60 + 25,      // 21:25
+            betMax: 22 * 60 + 20,      // 22:20
+            baselineMin: 21 * 60 + 35, // 21:35
+            defaultArr: 21 * 60 + 30,  // 21:30
+            defaultCls: 21 * 60 + 40   // 21:40
+          };
+        }
+        var isRegular = weekday === 1 || weekday === 4 || weekday === 5;
+        return {
+          key: isRegular ? 'regular' : 'off',
+          isOpenDay: isRegular,
+          isTest: false,
+          sessionId: dateKey,
+          summaryId: 'summary',
+          openHour: 12, openMin: 0,
+          closeHour: 12, closeMin: 50,
+          openSec: 12 * 3600,
+          closeSec: 12 * 3600 + 50 * 60,
+          openLabel: '12:00',
+          closeLabel: '12:50',
+          betMin: 12 * 60 + 50,      // 12:50
+          betMax: 13 * 60 + 45,      // 13:45
+          baselineMin: 13 * 60,      // 13:00
+          defaultArr: 13 * 60 + 5,   // 13:05
+          defaultCls: 13 * 60 + 15   // 13:15
+        };
+      }
+
+      function getActiveSched(now) {
+        var t = now || getTaipeiNow();
+        return getScheduleForDate(t.dateKey, t.weekday);
+      }
 
       function getNextOpenInfo() {
         var nowMs = getNowMs();
@@ -1787,11 +1782,13 @@
         var baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
         for (var i = 0; i <= 7; i++) {
           var cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
-          if (!isOpenWeekday(cand.weekday)) continue;
-          var openMs = taipeiMs(cand.year, cand.month, cand.day, OPEN_HOUR, OPEN_MIN);
+          var sched = getScheduleForDate(cand.dateKey, cand.weekday);
+          if (!sched.isOpenDay) continue;
+          var openMs = taipeiMs(cand.year, cand.month, cand.day, sched.openHour, sched.openMin);
           if (openMs > nowMs) {
             var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
-            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' 12:00', diffMs: openMs - nowMs };
+            var tag = sched.isTest ? '（今晚測試場）' : '';
+            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' ' + sched.openLabel + tag, diffMs: openMs - nowMs };
           }
         }
         return { label: '星期一 12:00', diffMs: 0 };
@@ -1868,10 +1865,10 @@
         return (isNaN(n) || n < 1 || n > 38) ? null : n;
       }
 
-      function clampMin(v, fallback) {
+      function clampMin(v, sched, fallback) {
         var n = Math.round(Number(v));
         if (isNaN(n)) return fallback;
-        return Math.max(BET_MIN, Math.min(BET_MAX, n));
+        return Math.max(sched.betMin, Math.min(sched.betMax, n));
       }
 
       function sanitizeNickname(nick, seat) {
@@ -1939,7 +1936,8 @@
 
       function loadCache() {
         try {
-          var rawSum = localStorage.getItem(CACHE_SUMMARY_KEY);
+          var sched = getActiveSched();
+          var rawSum = localStorage.getItem(CACHE_SUMMARY_PREFIX + sched.summaryId);
           if (rawSum) {
             var s = JSON.parse(rawSum);
             if (s && typeof s === 'object') {
@@ -1947,11 +1945,10 @@
               state.summaryVersion += 1;
             }
           }
-          var todayKey = getTaipeiNow().dateKey;
           var rawBets = localStorage.getItem(CACHE_BETS_KEY);
           if (rawBets) {
             var b = JSON.parse(rawBets);
-            if (b && b.dateKey === todayKey && Array.isArray(b.list)) {
+            if (b && b.sessionId === sched.sessionId && Array.isArray(b.list)) {
               state.betsToday = b.list;
               state.betsLoaded = true;
             }
@@ -1982,13 +1979,13 @@
             c.width = size; c.height = size;
             var ctx = c.getContext('2d');
             if (!ctx) return '';
-            ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#141413'; ctx.fillRect(0, 0, size, size);
             var s = size / 128;
             ctx.save(); ctx.scale(s, s);
-            ctx.strokeStyle = '#f6f6f4'; ctx.lineWidth = 6;
-            ctx.strokeRect(24, 24, 80, 80);
-            ctx.fillStyle = '#dc3522';
-            ctx.beginPath(); ctx.arc(64, 64, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#f3f3ef'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.arc(64, 64, 34, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#e03e2d';
+            ctx.beginPath(); ctx.arc(64, 64, 11, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
             return c.toDataURL('image/png');
           }
@@ -2008,7 +2005,7 @@
                 start_url: window.location.origin + window.location.pathname,
                 scope: window.location.origin + '/',
                 display: 'standalone', orientation: 'portrait',
-                background_color: '#f6f6f4', theme_color: '#111111',
+                background_color: '#f3f3ef', theme_color: '#141413',
                 icons: [
                   { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
                   { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -2036,10 +2033,11 @@
 
       function getPhase(now) {
         var t = now || getTaipeiNow();
-        if (!isOpenWeekday(t.weekday)) return 'idle';
+        var sched = getScheduleForDate(t.dateKey, t.weekday);
+        if (!sched.isOpenDay) return 'idle';
         if (state.session && (state.session.settled || state.session.cancelled)) return 'idle';
-        if (t.totalSec < OPEN_SEC) return 'idle';
-        if (t.totalSec < CLOSE_SEC && !isArrivedConfirmed()) return 'open';
+        if (t.totalSec < sched.openSec) return 'idle';
+        if (t.totalSec < sched.closeSec && !isArrivedConfirmed()) return 'open';
         return 'locked';
       }
 
@@ -2081,8 +2079,36 @@
       }
 
       // =======================================================================
-      // NATIVE RANGE + ZERO-REFLOW VISUAL SCALE (WORKS ON EVERY OS & BROWSER)
+      // ZERO-LAG DIRECT TOUCH/MOUSE SCRUBBER (0ms RESPONSE ON iOS & ANDROID)
       // =======================================================================
+      function syncScheduleScales(sched) {
+        if (state.activeSchedKey === sched.key) return;
+        state.activeSchedKey = sched.key;
+
+        state.draftArrMin = sched.defaultArr;
+        state.draftClsMin = sched.defaultCls;
+
+        var span = sched.betMax - sched.betMin;
+        var ticks = [
+          fmtMin(sched.betMin),
+          fmtMin(sched.betMin + Math.round(span * 0.25)),
+          fmtMin(sched.betMin + Math.round(span * 0.5)),
+          fmtMin(sched.betMin + Math.round(span * 0.75)),
+          fmtMin(sched.betMax)
+        ];
+        var html = ticks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+        document.getElementById('scale-arr').innerHTML = html;
+        document.getElementById('scale-cls').innerHTML = html;
+        document.getElementById('arr-range-hint').textContent = '區間 ' + fmtMin(sched.betMin) + '–' + fmtMin(sched.betMax);
+
+        var chip = document.getElementById('test-session-chip');
+        if (chip) chip.classList.toggle('hidden', !sched.isTest);
+        var rItem = document.getElementById('rules-test-item');
+        if (rItem) rItem.classList.toggle('hidden', getTaipeiNow().dateKey > TEST_DATE);
+
+        renderTimePickers();
+      }
+
       function flashConstraint() {
         var el = document.getElementById('constraint-hint');
         if (el) {
@@ -2094,35 +2120,32 @@
       }
 
       function renderTimePickers() {
-        var arr = clampMin(state.draftArrMin, DEFAULT_ARR);
-        var cls = Math.max(arr, clampMin(state.draftClsMin, DEFAULT_CLS));
+        var sched = getActiveSched();
+        var arr = clampMin(state.draftArrMin, sched, sched.defaultArr);
+        var cls = Math.max(arr, clampMin(state.draftClsMin, sched, sched.defaultCls));
         state.draftArrMin = arr;
         state.draftClsMin = cls;
 
-        var span = BET_MAX - BET_MIN;
-        var arrPct = ((arr - BET_MIN) / span) * 100;
-        var clsPct = ((cls - BET_MIN) / span) * 100;
-
-        var rArr = document.getElementById('range-arrival');
-        var rCls = document.getElementById('range-class');
-        if (rArr && Number(rArr.value) !== arr) rArr.value = String(arr);
-        if (rCls && Number(rCls.value) !== cls) rCls.value = String(cls);
+        var span = Math.max(1, sched.betMax - sched.betMin);
+        var arrRatio = (arr - sched.betMin) / span;
+        var clsRatio = (cls - sched.betMin) / span;
 
         document.getElementById('readout-arrival').textContent = fmtMin(arr);
         document.getElementById('readout-class').textContent = fmtMin(cls);
 
-        document.getElementById('fill-arrival').style.width = arrPct + '%';
-        document.getElementById('thumb-arrival').style.left = arrPct + '%';
-        document.getElementById('fill-class').style.width = clsPct + '%';
-        document.getElementById('thumb-class').style.left = clsPct + '%';
+        document.getElementById('fill-arrival').style.transform = 'scaleX(' + arrRatio.toFixed(4) + ')';
+        document.getElementById('thumb-arrival').style.left = (arrRatio * 100).toFixed(2) + '%';
+        document.getElementById('fill-class').style.transform = 'scaleX(' + clsRatio.toFixed(4) + ')';
+        document.getElementById('thumb-class').style.left = (clsRatio * 100).toFixed(2) + '%';
 
         var gap = cls - arr;
         document.getElementById('warmup-gap-badge').textContent = gap === 0 ? '進門即開課' : ('進門 +' + gap + ' 分開課');
       }
 
       function setDraftArrival(val) {
-        var next = clampMin(val, DEFAULT_ARR);
-        if (next === state.draftArrMin) { renderTimePickers(); return; }
+        var sched = getActiveSched();
+        var next = clampMin(val, sched, sched.defaultArr);
+        if (next === state.draftArrMin) return;
         state.draftArrMin = next;
         if (state.draftClsMin < next) state.draftClsMin = next;
         haptic('tick');
@@ -2130,33 +2153,81 @@
       }
 
       function setDraftClass(val) {
-        var next = clampMin(val, DEFAULT_CLS);
+        var sched = getActiveSched();
+        var next = clampMin(val, sched, sched.defaultCls);
         if (next < state.draftArrMin) {
           next = state.draftArrMin;
           flashConstraint();
         }
-        if (next === state.draftClsMin) { renderTimePickers(); return; }
+        if (next === state.draftClsMin) return;
         state.draftClsMin = next;
         haptic('tick');
         renderTimePickers();
       }
 
-      function bindNativeRange(rangeId, wrapId, setter) {
-        var input = document.getElementById(rangeId);
-        var wrap = document.getElementById(wrapId);
-        if (!input || !wrap) return;
+      function bindDirectScrubber(elId, setter) {
+        var el = document.getElementById(elId);
+        if (!el) return;
+        var dragging = false;
+        var rectCache = null;
 
-        function setOn() { wrap.classList.add('is-active'); }
-        function setOff() { wrap.classList.remove('is-active'); }
+        function applyX(clientX) {
+          var rect = rectCache || el.getBoundingClientRect();
+          if (!rect || rect.width <= 0) return;
+          var pad = 14;
+          var usable = Math.max(1, rect.width - pad * 2);
+          var ratio = (clientX - (rect.left + pad)) / usable;
+          if (ratio < 0) ratio = 0;
+          if (ratio > 1) ratio = 1;
+          var sched = getActiveSched();
+          var val = Math.round(sched.betMin + ratio * (sched.betMax - sched.betMin));
+          setter(val);
+        }
 
-        input.addEventListener('input', function () { setter(Number(this.value)); });
-        input.addEventListener('change', function () { setter(Number(this.value)); });
-        input.addEventListener('touchstart', setOn, { passive: true });
-        input.addEventListener('touchend', setOff, { passive: true });
-        input.addEventListener('touchcancel', setOff, { passive: true });
-        input.addEventListener('mousedown', setOn);
-        input.addEventListener('mouseup', setOff);
-        input.addEventListener('blur', setOff);
+        // Touch: instant 0ms jump + immediate smooth drag (no iOS hold delay)
+        el.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches.length) return;
+          e.preventDefault();
+          dragging = true;
+          rectCache = el.getBoundingClientRect();
+          el.classList.add('is-active');
+          applyX(e.touches[0].clientX);
+        }, { passive: false });
+
+        el.addEventListener('touchmove', function (e) {
+          if (!dragging || !e.touches || !e.touches.length) return;
+          e.preventDefault();
+          applyX(e.touches[0].clientX);
+        }, { passive: false });
+
+        function endTouch() {
+          if (!dragging) return;
+          dragging = false;
+          rectCache = null;
+          el.classList.remove('is-active');
+        }
+        el.addEventListener('touchend', endTouch, { passive: true });
+        el.addEventListener('touchcancel', endTouch, { passive: true });
+
+        // Mouse: desktop instant click & drag
+        el.addEventListener('mousedown', function (e) {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          dragging = true;
+          rectCache = el.getBoundingClientRect();
+          el.classList.add('is-active');
+          applyX(e.clientX);
+        });
+        window.addEventListener('mousemove', function (e) {
+          if (!dragging) return;
+          applyX(e.clientX);
+        });
+        window.addEventListener('mouseup', function () {
+          if (!dragging) return;
+          dragging = false;
+          rectCache = null;
+          el.classList.remove('is-active');
+        });
       }
 
       // =======================================================================
@@ -2190,10 +2261,10 @@
       // =======================================================================
       // FIREBASE ENGINE (SAFARI + SCHOOL WI-FI BULLETPROOF SINGLETON)
       // =======================================================================
-      function sessionDocRef(dk) { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk); }
-      function betsColRef(dk) { return fb.collection(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk, 'bets'); }
-      function betSeatRef(dk, seat) { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk, 'bets', 'seat_' + seat); }
-      function summaryDocRef() { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', SUMMARY_ID); }
+      function sessionDocRef(sid) { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sid); }
+      function betsColRef(sid) { return fb.collection(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sid, 'bets'); }
+      function betSeatRef(sid, seat) { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sid, 'bets', 'seat_' + seat); }
+      function summaryDocRef(sumId) { return fb.doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', sumId); }
 
       function clearListeners() {
         clearTimeout(healTimer);
@@ -2261,15 +2332,12 @@
         if (!fbApp) {
           var apps = fb.getApps();
           for (var i = 0; i < apps.length; i++) {
-            if (apps[i].name === 'chemteacherlate-v7') { fbApp = apps[i]; break; }
+            if (apps[i].name === 'chemteacherlate-v8') { fbApp = apps[i]; break; }
           }
-          if (!fbApp) fbApp = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v7');
+          if (!fbApp) fbApp = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v8');
         }
-        if (!fbAuth) {
-          fbAuth = fb.getAuth(fbApp);
-        }
+        if (!fbAuth) fbAuth = fb.getAuth(fbApp);
         if (!fbDb) {
-          // Pure XHR long-polling (useFetchStreams: false) avoids Safari & school-proxy stream hangs
           try {
             fbDb = fb.initializeFirestore(fbApp, {
               experimentalForceLongPolling: true,
@@ -2298,13 +2366,8 @@
         state.cloudStatus = 'connecting';
         scheduleRender({ diag: true });
 
-        try {
-          ensureFirebaseInstances();
-        } catch (err) {
-          logCloudError('Init', err);
-          scheduleAutoRetry();
-          return;
-        }
+        try { ensureFirebaseInstances(); }
+        catch (err) { logCloudError('Init', err); scheduleAutoRetry(); return; }
 
         if (fbAuth && fbAuth.currentUser && fbAuth.currentUser.uid) {
           state.userId = fbAuth.currentUser.uid;
@@ -2342,13 +2405,16 @@
 
       function bindTodayListeners(force) {
         if (!fb || !fbDb || !state.userId) return;
-        var todayKey = getTaipeiNow().dateKey;
-        if (!force && state.activeDateKey === todayKey && dataUnsubs.length) return;
+        var now = getTaipeiNow();
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
+        if (!force && state.activeDateKey === now.dateKey && state.activeSummaryId === sched.summaryId && dataUnsubs.length) return;
 
         clearListeners();
-        state.activeDateKey = todayKey;
+        state.activeDateKey = now.dateKey;
+        state.activeSummaryId = sched.summaryId;
         state.session = null;
         state.lastProbKey = '';
+        syncScheduleScales(sched);
 
         watchdogTimer = setTimeout(function () {
           if (state.cloudStatus === 'connecting') {
@@ -2360,8 +2426,11 @@
 
         scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, diag: true });
 
+        var sid = sched.sessionId;
+        var sumId = sched.summaryId;
+
         // 1. Today's Session
-        dataUnsubs.push(fb.onSnapshot(sessionDocRef(todayKey), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(sessionDocRef(sid), function (snap) {
           var incoming = snap.exists() ? snap.data() : null;
           state.session = incoming;
           state.dataVersion += 1;
@@ -2370,9 +2439,9 @@
           var nowCls = (incoming && incoming.classConfirmedMin !== undefined) ? incoming.classConfirmedMin : null;
           var nowCan = Boolean(incoming && incoming.cancelled);
 
-          if (!tracker.initDone || tracker.dateKey !== todayKey) {
+          if (!tracker.initDone || tracker.dateKey !== sid) {
             tracker.initDone = true;
-            tracker.dateKey = todayKey;
+            tracker.dateKey = sid;
             tracker.arrivedMin = nowArr;
             tracker.classMin = nowCls;
             tracker.cancelled = nowCan;
@@ -2396,7 +2465,7 @@
             clearTimeout(healTimer);
             healTimer = setTimeout(function () {
               if (state.session && state.session.settled && !state.session.cancelled && !state.session.summarySynced) {
-                syncSummaryAfterSettlement(todayKey, state.session);
+                syncSummaryAfterSettlement(now.dateKey, sid, sumId, state.session);
               }
             }, 1200 + Math.random() * 2000);
           }
@@ -2406,14 +2475,14 @@
         }, function (err) { logCloudError('SessionSnap', err); scheduleAutoRetry(); }));
 
         // 2. Today's Bets
-        dataUnsubs.push(fb.onSnapshot(betsColRef(todayKey), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(betsColRef(sid), function (snap) {
           var list = [];
           snap.forEach(function (d) {
             var v = d.data();
             var seatNum = v ? clampSeat(v.seat) : null;
             if (!seatNum) return;
-            var arrM = clampMin(v.arrivalMin, DEFAULT_ARR);
-            var clsM = Math.max(arrM, clampMin(v.classMin, DEFAULT_CLS));
+            var arrM = clampMin(v.arrivalMin, sched, sched.defaultArr);
+            var clsM = Math.max(arrM, clampMin(v.classMin, sched, sched.defaultCls));
             list.push({
               seat: seatNum,
               nickname: sanitizeNickname(v.nickname, seatNum),
@@ -2426,18 +2495,18 @@
           state.betsToday = list;
           state.betsLoaded = true;
           state.dataVersion += 1;
-          saveCache(CACHE_BETS_KEY, { dateKey: todayKey, list: list });
+          saveCache(CACHE_BETS_KEY, { sessionId: sid, list: list });
           markSynced();
           scheduleRender({ bets: true, reports: true, probs: true, lb: true });
         }, function (err) { logCloudError('BetsSnap', err); scheduleAutoRetry(); }));
 
         // 3. Compact Summary
-        dataUnsubs.push(fb.onSnapshot(summaryDocRef(), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(summaryDocRef(sumId), function (snap) {
           var data = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
           state.summary = { leaderboard: data.leaderboard || {}, history: Array.isArray(data.history) ? data.history : [] };
           state.summaryVersion += 1;
           state.dataVersion += 1;
-          saveCache(CACHE_SUMMARY_KEY, state.summary);
+          saveCache(CACHE_SUMMARY_PREFIX + sumId, state.summary);
           markSynced();
           scheduleRender({ lb: true, chart: true, probs: true });
         }, function (err) { logCloudError('SummarySnap', err); scheduleAutoRetry(); }));
@@ -2473,20 +2542,15 @@
       }
 
       function submitBet(seat, nickname, arrivalMin, classMin, isEdit) {
+        var sched = getActiveSched();
         var validSeat = clampSeat(seat);
         if (!validSeat) { toast('請選擇座號 (1–38)', 'warn'); return; }
         var cleanNick = sanitizeNickname(nickname, validSeat);
-        var safeArr = clampMin(arrivalMin, DEFAULT_ARR);
-        var safeCls = Math.max(safeArr, clampMin(classMin, DEFAULT_CLS));
+        var safeArr = clampMin(arrivalMin, sched, sched.defaultArr);
+        var safeCls = Math.max(safeArr, clampMin(classMin, sched, sched.defaultCls));
 
         if (state.practiceMode) {
-          state.practiceBet = {
-            seat: validSeat,
-            nickname: cleanNick,
-            arrivalMin: safeArr,
-            classMin: safeCls,
-            actorId: 'practice'
-          };
+          state.practiceBet = { seat: validSeat, nickname: cleanNick, arrivalMin: safeArr, classMin: safeCls, actorId: 'practice' };
           state.editingBet = false;
           haptic('success');
           toast('測試預測已更新（僅本機預覽）', 'success');
@@ -2514,19 +2578,15 @@
 
         var targetSeat = isEdit ? Number(mine.seat) : validSeat;
         var finalNick = sanitizeNickname(nickname, targetSeat);
-        var dateKey = now.dateKey;
-        var ref = betSeatRef(dateKey, targetSeat);
+        var sid = sched.sessionId;
+        var ref = betSeatRef(sid, targetSeat);
 
         var prevBets = state.betsToday.slice();
         var optimisticBet = {
-          seat: targetSeat,
-          nickname: finalNick,
-          arrivalMin: safeArr,
-          classMin: safeCls,
-          actorId: state.userId
+          seat: targetSeat, nickname: finalNick,
+          arrivalMin: safeArr, classMin: safeCls, actorId: state.userId
         };
 
-        // Instant zero-latency update across all panels
         upsertLocalBet(optimisticBet);
         saveProfile(targetSeat, finalNick);
         state.editingBet = false;
@@ -2536,24 +2596,18 @@
         var writePromise;
         if (isEdit) {
           writePromise = withTimeout(fb.setDoc(ref, {
-            seat: targetSeat,
-            nickname: finalNick,
-            arrivalMin: safeArr,
-            classMin: safeCls,
-            actorId: state.userId,
-            updatedAt: getNowMs()
+            seat: targetSeat, nickname: finalNick,
+            arrivalMin: safeArr, classMin: safeCls,
+            actorId: state.userId, updatedAt: getNowMs()
           }, { merge: true }), 14000, '更新預測');
         } else {
           writePromise = runTxWithRetry(function (tx) {
             return tx.get(ref).then(function (snap) {
               if (snap.exists()) throw new Error('SEAT_TAKEN');
               tx.set(ref, {
-                seat: targetSeat,
-                nickname: finalNick,
-                arrivalMin: safeArr,
-                classMin: safeCls,
-                actorId: state.userId,
-                createdAt: getNowMs()
+                seat: targetSeat, nickname: finalNick,
+                arrivalMin: safeArr, classMin: safeCls,
+                actorId: state.userId, createdAt: getNowMs()
               });
             });
           });
@@ -2561,7 +2615,7 @@
 
         writePromise.then(function () {
           state.submittingBet = false;
-          saveCache(CACHE_BETS_KEY, { dateKey: dateKey, list: state.betsToday });
+          saveCache(CACHE_BETS_KEY, { sessionId: sid, list: state.betsToday });
           trackAnalytics(isEdit ? 'bet_updated' : 'bet_submitted');
           toast(isEdit ? ('已更新 ' + targetSeat + '號 預測時間') : (targetSeat + '號 ' + finalNick + ' 下注完成'), 'success');
           scheduleRender({ bets: true, probs: true, lb: true });
@@ -2570,12 +2624,8 @@
           state.betsToday = prevBets;
           state.dataVersion += 1;
           haptic('warn');
-          if (err && err.message === 'SEAT_TAKEN') {
-            toast(targetSeat + ' 號已被其他同學下注，請換座號', 'warn');
-          } else {
-            logCloudError('SubmitBet', err);
-            toast('同步失敗，請檢查網路後重試', 'warn');
-          }
+          if (err && err.message === 'SEAT_TAKEN') toast(targetSeat + ' 號已被其他同學下注，請換座號', 'warn');
+          else { logCloudError('SubmitBet', err); toast('同步失敗，請檢查網路後重試', 'warn'); }
           scheduleRender({ bets: true, probs: true, lb: true });
         });
       }
@@ -2588,19 +2638,17 @@
         }
         if (state.submittingReport || (Date.now() - state.lastActionAt < 250)) return;
         var now = getTaipeiNow();
-        if (getPhase(now) !== 'locked') { toast('12:50 封盤後才可通報', 'warn'); return; }
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
+        if (getPhase(now) !== 'locked') { toast(sched.closeLabel + ' 封盤後才可通報', 'warn'); return; }
         if (type === 'classStart' && !isArrivedConfirmed()) { toast('請先完成「老師來了」3 人通報', 'warn'); return; }
         if ((type === 'arrived' && isArrivedConfirmed()) || (type === 'classStart' && isClassConfirmed())) return;
 
         var myBet = getMyBet();
-        if (!myBet && state.betsToday.length >= 3) {
-          toast('本場僅限已下注同學通報', 'warn');
-          return;
-        }
+        if (!myBet && state.betsToday.length >= 3) { toast('本場僅限已下注同學通報', 'warn'); return; }
         var voterLabel = myBet ? (myBet.seat + '號 ' + myBet.nickname) : '未下注同學';
-        var dateKey = now.dateKey;
-        var currentMin = Math.max(BET_MIN, now.totalMin);
-        var sRef = sessionDocRef(dateKey);
+        var sid = sched.sessionId;
+        var currentMin = Math.max(sched.betMin, now.totalMin);
+        var sRef = sessionDocRef(sid);
 
         state.lastActionAt = Date.now();
         state.submittingReport = true;
@@ -2608,7 +2656,7 @@
 
         var prevSession = state.session ? JSON.parse(JSON.stringify(state.session)) : null;
         var draftSess = prevSession ? JSON.parse(JSON.stringify(prevSession)) : {
-          dateKey: dateKey, weekday: now.weekday, arrReports: {}, clsReports: {}, cancelReports: {},
+          dateKey: now.dateKey, weekday: now.weekday, arrReports: {}, clsReports: {}, cancelReports: {},
           arrivalConfirmedMin: null, classConfirmedMin: null, settled: false, cancelled: false, summarySynced: false
         };
         var mapKey = type === 'arrived' ? 'arrReports' : (type === 'classStart' ? 'clsReports' : 'cancelReports');
@@ -2621,7 +2669,7 @@
         runTxWithRetry(function (tx) {
           return tx.get(sRef).then(function (snap) {
             var base = snap.exists() ? snap.data() : {
-              dateKey: dateKey, weekday: now.weekday, arrReports: {}, clsReports: {}, cancelReports: {},
+              dateKey: now.dateKey, weekday: now.weekday, arrReports: {}, clsReports: {}, cancelReports: {},
               arrivalConfirmedMin: null, classConfirmedMin: null, settled: false, cancelled: false, summarySynced: false
             };
             if (base.settled || base.cancelled) return { status: 'already_settled' };
@@ -2656,7 +2704,7 @@
               var aConfirmed = null;
               if (aKeys.length >= 3) {
                 var aTimes = aKeys.map(function (k) { return Number(aMap[k].clockMin) || currentMin; });
-                aConfirmed = Math.max(BET_MIN, medianNum(aTimes));
+                aConfirmed = Math.max(sched.betMin, medianNum(aTimes));
               }
               tx.set(sRef, mergeObj(base, { arrReports: aMap, arrivalConfirmedMin: aConfirmed, updatedAt: getNowMs() }));
               return { status: aConfirmed !== null ? 'confirmed_arrived' : 'voted', count: aKeys.length };
@@ -2699,7 +2747,7 @@
             trackAnalytics('class_confirmed');
             haptic('success');
             toast('已完成最終結算！', 'success');
-            if (out.settledDoc) syncSummaryAfterSettlement(dateKey, out.settledDoc);
+            if (out.settledDoc) syncSummaryAfterSettlement(now.dateKey, sid, sched.summaryId, out.settledDoc);
           } else {
             var lbl = type === 'arrived' ? '已通報老師來了' : (type === 'classStart' ? '已通報開始上課' : '已通報流局');
             toast(lbl + ' (' + out.count + '/3)', 'success');
@@ -2713,16 +2761,16 @@
         });
       }
 
-      function syncSummaryAfterSettlement(dateKey, settledDoc) {
+      function syncSummaryAfterSettlement(dateKey, sid, sumId, settledDoc) {
         if (!fb || !fbDb || !settledDoc || !settledDoc.settled || settledDoc.cancelled) return;
-        var sumRef = summaryDocRef();
+        var sumRef = summaryDocRef(sumId);
         var arrMin = Number(settledDoc.arrivalConfirmedMin);
         var clsMin = Number(settledDoc.classConfirmedMin);
         var shortLabel = dateKey.slice(5, 7) + '/' + dateKey.slice(8, 10);
         var weekday = Number(settledDoc.weekday !== undefined ? settledDoc.weekday : getTaipeiNow().weekday);
 
         var betsPromise = (typeof fb.getDocs === 'function')
-          ? fb.getDocs(betsColRef(dateKey)).then(function (snap) {
+          ? fb.getDocs(betsColRef(sid)).then(function (snap) {
               var arr = [];
               snap.forEach(function (d) {
                 var v = d.data();
@@ -2749,7 +2797,7 @@
             return tx.get(sumRef).then(function (snap) {
               var cur = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
               var history = Array.isArray(cur.history) ? cur.history.slice() : [];
-              for (var hi = 0; hi < history.length; hi++) if (history[hi].d === dateKey) return;
+              for (var hi = 0; hi < history.length; hi++) if (history[hi].d === sid) return;
 
               var lb = mergeObj(cur.leaderboard || {});
               for (var i = 0; i < betsSnap.length; i++) {
@@ -2782,13 +2830,13 @@
                   winCount: (Number(prev.winCount) || 0) + (sk === winSeat ? 1 : 0)
                 };
               }
-              history.push({ d: dateKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: winner });
+              history.push({ d: sid, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: winner });
               var trimmed = history.length > MAX_HISTORY_KEEP ? history.slice(-MAX_HISTORY_KEEP) : history;
               tx.set(sumRef, { leaderboard: lb, history: trimmed, updatedAt: getNowMs() });
             });
           });
         }).then(function () {
-          fb.updateDoc(sessionDocRef(dateKey), { summarySynced: true }).then(function () {}, function () {});
+          fb.updateDoc(sessionDocRef(sid), { summarySynced: true }).then(function () {}, function () {});
         }, function (err) { logCloudError('SyncSummary', err); });
       }
 
@@ -2799,11 +2847,12 @@
         var mine = getMyBet();
         if (!mine) return;
         if (!state.practiceMode && getPhase() !== 'open') return;
+        var sched = getActiveSched();
         state.editingBet = true;
         document.getElementById('seat-select').value = String(mine.seat);
         document.getElementById('nickname-input').value = mine.nickname === (mine.seat + '號') ? '' : mine.nickname;
-        state.draftArrMin = clampMin(mine.arrivalMin, DEFAULT_ARR);
-        state.draftClsMin = Math.max(state.draftArrMin, clampMin(mine.classMin, DEFAULT_CLS));
+        state.draftArrMin = clampMin(mine.arrivalMin, sched, sched.defaultArr);
+        state.draftClsMin = Math.max(state.draftArrMin, clampMin(mine.classMin, sched, sched.defaultCls));
         renderTimePickers();
         scheduleRender({ bets: true });
       }
@@ -2823,15 +2872,14 @@
           sel.appendChild(opt);
         }
         var saved = loadSavedProfile();
-        var initSeat = clampSeat(saved.seat) || 1;
-        sel.value = String(initSeat);
+        sel.value = String(clampSeat(saved.seat) || 1);
         if (saved.nickname) document.getElementById('nickname-input').value = saved.nickname;
 
-        bindNativeRange('range-arrival', 'scrub-wrap-arr', setDraftArrival);
-        bindNativeRange('range-class', 'scrub-wrap-cls', setDraftClass);
+        bindDirectScrubber('scrubber-arr', setDraftArrival);
+        bindDirectScrubber('scrubber-cls', setDraftClass);
 
-        var keyBtns = document.querySelectorAll('.key-btn');
-        for (var k = 0; k < keyBtns.length; k++) {
+        var stepBtns = document.querySelectorAll('.step-btn');
+        for (var k = 0; k < stepBtns.length; k++) {
           (function (btn) {
             btn.addEventListener('click', function () {
               var target = btn.getAttribute('data-target');
@@ -2839,7 +2887,7 @@
               if (target === 'arr') setDraftArrival(state.draftArrMin + delta);
               else setDraftClass(state.draftClsMin + delta);
             });
-          })(keyBtns[k]);
+          })(stepBtns[k]);
         }
 
         document.getElementById('nickname-input').addEventListener('keydown', function (e) {
@@ -2855,7 +2903,7 @@
 
         document.getElementById('btn-edit-bet').addEventListener('click', enterEditBetMode);
         document.getElementById('btn-cancel-edit').addEventListener('click', exitEditBetMode);
-        renderTimePickers();
+        syncScheduleScales(getActiveSched());
       }
 
       function syncSeats() {
@@ -2921,7 +2969,7 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
-        var colors = ['#111111', '#dc3522', '#737373', '#d4d4d4'];
+        var colors = ['#141413', '#e03e2d', '#737373', '#d4d4d0'];
         var list = [];
         for (var i = 0; i < 28; i++) {
           var a = Math.random() * Math.PI * 2;
@@ -2976,7 +3024,7 @@
           return { seat: b.seat, nickname: b.nickname, err: err, acc: accuracyPct(err) };
         }).sort(function (a, b) { return a.err - b.err || a.seat - b.seat; });
 
-        var meHtml = '<div style="padding:12px 0;border-bottom:1px solid var(--hairline);font-size:12px;color:var(--ink-2);text-align:center;">本裝置本場未下注</div>';
+        var meHtml = '<div style="padding:12px;border-radius:12px;background:var(--canvas);font-size:12px;color:var(--ink-2);text-align:center;">本裝置本場未下注</div>';
         if (myBet) {
           var idx = -1;
           for (var i = 0; i < ranked.length; i++) if (Number(ranked[i].seat) === Number(myBet.seat)) { idx = i; break; }
@@ -2985,23 +3033,23 @@
             var worse = 0;
             for (var j = 0; j < ranked.length; j++) if (ranked[j].err > me.err) worse++;
             var beat = bets.length > 1 ? Math.round((worse / (bets.length - 1)) * 100) : 100;
-            meHtml = '<div style="padding:14px 0;border-bottom:1px solid var(--hairline);text-align:center;" class="tnum">' +
+            meHtml = '<div style="padding:16px;border-radius:16px;background:var(--canvas);text-align:center;" class="tnum">' +
               '<div style="font-size:12px;font-weight:700;color:var(--ink-2);">' + me.seat + '號 ' + esc(me.nickname) + '</div>' +
               '<div style="font-size:32px;font-weight:800;letter-spacing:-0.03em;margin:4px 0 12px;">第 ' + (idx + 1) + ' 名 <span style="font-size:13px;color:var(--ink-3);font-weight:600;">/ ' + bets.length + ' 人</span></div>' +
-              '<div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hairline);padding-top:10px;">' +
-                '<div><div style="font-size:10px;font-weight:800;color:var(--ink-3);">誤差</div><div class="mono" style="font-size:15px;font-weight:700;">' + (isArr ? me.err : me.err.toFixed(1)) + '分</div></div>' +
-                '<div><div style="font-size:10px;font-weight:800;color:var(--ink-3);">準確度</div><div class="mono" style="font-size:15px;font-weight:700;">' + me.acc + '%</div></div>' +
-                '<div><div style="font-size:10px;font-weight:800;color:var(--ink-3);">勝過全班</div><div class="mono" style="font-size:15px;font-weight:700;color:var(--signal);">' + beat + '%</div></div>' +
+              '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
+                '<div style="background:#fff;border-radius:10px;padding:8px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">誤差</div><div class="mono" style="font-size:14px;font-weight:700;">' + (isArr ? me.err : me.err.toFixed(1)) + '分</div></div>' +
+                '<div style="background:#fff;border-radius:10px;padding:8px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">準確度</div><div class="mono" style="font-size:14px;font-weight:700;">' + me.acc + '%</div></div>' +
+                '<div style="background:#fff;border-radius:10px;padding:8px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">勝過全班</div><div class="mono" style="font-size:14px;font-weight:700;color:var(--signal);">' + beat + '%</div></div>' +
               '</div></div>';
           }
         }
 
         var topHtml = '';
         if (ranked.length) {
-          topHtml = '<div class="tnum"><div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:var(--ink-3);margin-bottom:6px;">本場前三名</div>' +
+          topHtml = '<div class="tnum"><div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:6px;">本場前三名</div>' +
             ranked.slice(0, 3).map(function (r, k) {
               return '<div class="row-item">' +
-                '<span style="font-weight:700;"><span class="rk top" style="margin-right:8px;">0' + (k + 1) + '</span><span class="mono" style="color:var(--ink-3);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + '</span>' +
+                '<span style="font-weight:700;"><span class="rk ' + (k === 0 ? 'top-1' : 'top') + '" style="margin-right:8px;">' + (k + 1) + '</span><span class="mono" style="color:var(--ink-3);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + '</span>' +
                 '<span class="mono" style="font-weight:700;">' + (isArr ? r.err : r.err.toFixed(1)) + '分 · ' + r.acc + '%</span>' +
               '</div>';
             }).join('') + '</div>';
@@ -3090,7 +3138,7 @@
             : (state.cloudStatus === 'slow' ? '網路較慢（背景重試）'
               : (state.cloudStatus === 'error' ? '連線異常（自動重連中）' : '連線中')));
         document.getElementById('diag-uid').textContent = state.userId || '--';
-        document.getElementById('diag-session').textContent = state.activeDateKey || getTaipeiNow().dateKey;
+        document.getElementById('diag-session').textContent = getActiveSched().sessionId;
         document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
 
         var offEl = document.getElementById('diag-offset');
@@ -3109,6 +3157,9 @@
 
       function renderClockAndViews() {
         var now = getTaipeiNow();
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
+        syncScheduleScales(sched);
+
         var phase = getPhase(now);
         if (phase !== 'idle' && state.practiceMode) {
           state.practiceMode = false;
@@ -3134,7 +3185,7 @@
             document.getElementById('next-open-countdown').textContent = nextTxt;
           }
         } else if (phase === 'open' && !state.practiceMode) {
-          var lockTxt = '封盤倒數 ' + fmtMMSS(CLOSE_SEC - now.totalSec);
+          var lockTxt = '封盤倒數 ' + fmtMMSS(sched.closeSec - now.totalSec);
           if (state.lastCountdownText !== lockTxt) {
             state.lastCountdownText = lockTxt;
             document.getElementById('open-lock-countdown').textContent = lockTxt;
@@ -3143,7 +3194,7 @@
 
         var settled = Boolean(state.session && state.session.settled);
         var cancelled = Boolean(state.session && state.session.cancelled);
-        var viewKey = phase + '|' + (state.practiceMode ? 'P' : 'N') + '|' + (settled ? 'S' : '0') + '|' + (cancelled ? 'C' : '0') + '|' + (state.session ? (state.session.arrivalConfirmedMin + ':' + state.session.classConfirmedMin) : '');
+        var viewKey = phase + '|' + sched.key + '|' + (state.practiceMode ? 'P' : 'N') + '|' + (settled ? 'S' : '0') + '|' + (cancelled ? 'C' : '0') + '|' + (state.session ? (state.session.arrivalConfirmedMin + ':' + state.session.classConfirmedMin) : '');
 
         if (viewKey !== state.lastViewKey) {
           state.lastViewKey = viewKey;
@@ -3152,8 +3203,12 @@
           var vLocked = document.getElementById('view-locked');
 
           if (phase === 'idle' && !state.practiceMode) {
-            document.getElementById('idle-eyebrow-text').textContent = cancelled ? '今日流局' : (settled ? '今日已開獎' : '休盤中');
-            document.getElementById('idle-title').textContent = cancelled ? '今日無課 · 已流局' : (settled ? '今日化學課已開獎' : '等待下次開盤');
+            document.getElementById('idle-eyebrow-text').textContent = cancelled ? '今日流局' : (settled ? (sched.isTest ? '測試場已開獎' : '今日已開獎') : '休盤中');
+            document.getElementById('idle-title').textContent = cancelled ? '今日無課 · 已流局' : (settled ? (sched.isTest ? '今晚測試場已開獎' : '今日化學課已開獎') : '等待下次開盤');
+            document.getElementById('idle-sub').textContent = sched.isTest
+              ? '今晚 21:20–21:25 獨立測試場（資料不影響正式排行榜），明日恢復常態排程。'
+              : '固定於每週一、四、五 12:00–12:50 開放預測，封盤前可隨時修改時間。';
+
             var sum = document.getElementById('idle-today-summary');
             if (settled && !cancelled) {
               sum.classList.remove('hidden');
@@ -3166,7 +3221,7 @@
             vOpen.classList.add('hidden');
             vLocked.classList.add('hidden');
           } else if (phase === 'open' || state.practiceMode) {
-            document.getElementById('open-eyebrow-text').textContent = state.practiceMode ? '操作測試（本機預覽）' : '開盤下注中';
+            document.getElementById('open-eyebrow-text').textContent = state.practiceMode ? '操作測試（本機預覽）' : (sched.isTest ? '今晚測試場開盤中' : '開盤下注中');
             document.getElementById('btn-exit-practice').classList.toggle('hidden', !state.practiceMode);
             document.getElementById('open-lock-countdown').classList.toggle('hidden', state.practiceMode);
             vIdle.classList.add('hidden');
@@ -3182,13 +3237,14 @@
         if (phase !== state.lastPhase) {
           var prev = state.lastPhase;
           state.lastPhase = phase;
-          if (prev === 'open' && phase === 'locked') toast('12:50 已準時封盤', 'info');
+          if (prev === 'open' && phase === 'locked') toast(sched.closeLabel + ' 已準時封盤', 'info');
           if (phase !== 'open' && state.editingBet) state.editingBet = false;
           scheduleRender({ bets: true, reports: true, probs: true });
         }
       }
 
       function renderBets() {
+        var sched = getActiveSched();
         var bets = state.betsToday;
         var myBet = getMyBet();
 
@@ -3207,7 +3263,7 @@
           document.getElementById('my-bet-class').textContent = fmtMin(myBet.classMin);
           var wu = Math.max(0, Number(myBet.classMin) - Number(myBet.arrivalMin));
           document.getElementById('my-bet-gap').textContent = wu === 0 ? '預測進門即開課' : ('預測進門後暖機 ' + wu + ' 分鐘');
-          document.getElementById('my-bet-hint').textContent = state.practiceMode ? '點右上「修改時間」可繼續測試' : '12:50 封盤前可隨時修改';
+          document.getElementById('my-bet-hint').textContent = state.practiceMode ? '點右上「修改時間」可繼續測試' : (sched.closeLabel + ' 封盤前可隨時修改');
         } else {
           card.classList.add('hidden');
           form.classList.remove('hidden');
@@ -3277,14 +3333,14 @@
         var v1 = document.getElementById('step-val-1');
         var v2 = document.getElementById('step-val-2');
         if (arrDone) {
-          n1.className = 'phase-cell is-done';
+          n1.className = 'step-pill is-done';
           v1.textContent = fmtMin(state.session.arrivalConfirmedMin);
-          n2.className = clsDone ? 'phase-cell is-done' : 'phase-cell is-active';
+          n2.className = clsDone ? 'step-pill is-done' : 'step-pill is-active';
           v2.textContent = clsDone ? fmtMin(state.session.classConfirmedMin) : (clsC + '/3');
         } else {
-          n1.className = 'phase-cell is-active';
+          n1.className = 'step-pill is-active';
           v1.textContent = arrC + '/3';
-          n2.className = 'phase-cell';
+          n2.className = 'step-pill';
           v2.textContent = '待進門';
         }
 
@@ -3305,7 +3361,7 @@
           grid.className = 'report-grid two';
         } else {
           btnArr.disabled = state.submittingReport || restricted;
-          btnArr.className = vArr ? 'btn btn-signal-ghost tnum' : 'btn btn-ink tnum';
+          btnArr.className = vArr ? 'btn btn-signal-soft tnum' : 'btn btn-ink tnum';
           lblArr.textContent = vArr ? ('已通報 · 點此撤回 (' + arrC + '/3)') : ('老師來了 (' + arrC + '/3)');
           btnCls.classList.add('hidden');
           grid.className = 'report-grid';
@@ -3317,7 +3373,7 @@
           lblCls.textContent = '已確認開課 · ' + fmtMin(state.session.classConfirmedMin);
         } else if (arrDone) {
           btnCls.disabled = state.submittingReport || restricted;
-          btnCls.className = vCls ? 'btn btn-signal-ghost tnum' : 'btn btn-signal tnum';
+          btnCls.className = vCls ? 'btn btn-signal-soft tnum' : 'btn btn-signal tnum';
           lblCls.textContent = vCls ? ('已通報 · 點此撤回 (' + clsC + '/3)') : ('開始上課了 (' + clsC + '/3)');
         }
 
@@ -3325,15 +3381,11 @@
         btnCan.textContent = vCan ? ('撤回流局通報 (' + canC + '/3)') : ('今日無課／流局 (' + canC + '/3)');
         btnCan.style.color = vCan ? 'var(--signal)' : '';
 
-        if (restricted) {
-          hint.textContent = '本場僅限已下注同學參與通報';
-        } else if (arrDone) {
-          hint.textContent = '滿 3 人通報「開始上課」即正式結算，確認前可撤回';
-        } else {
-          hint.textContent = state.betsToday.length === 0
-            ? '本場無人下注，仍可 3 人通報記錄老師到班統計'
-            : '滿 3 人實名通報即確認，確認前再點一次可撤回';
-        }
+        if (restricted) hint.textContent = '本場僅限已下注同學參與通報';
+        else if (arrDone) hint.textContent = '滿 3 人通報「開始上課」即正式結算，確認前可撤回';
+        else hint.textContent = state.betsToday.length === 0
+          ? '本場無人下注，仍可 3 人通報記錄老師到班統計'
+          : '滿 3 人實名通報即確認，確認前再點一次可撤回';
 
         var lines = [];
         var arrN = getReportLabels('arrived');
@@ -3345,12 +3397,13 @@
         if (lines.length) { votersBar.innerHTML = lines.join(''); votersBar.classList.remove('hidden'); }
         else votersBar.classList.add('hidden');
 
-        document.getElementById('tab-prob-arrival').className = state.probTab === 'arrival' ? 'tab active' : 'tab';
-        document.getElementById('tab-prob-class').className = state.probTab === 'class' ? 'tab active-signal' : 'tab';
+        document.getElementById('tab-prob-arrival').className = state.probTab === 'arrival' ? 'seg-btn active' : 'seg-btn';
+        document.getElementById('tab-prob-class').className = state.probTab === 'class' ? 'seg-btn active-signal' : 'seg-btn';
       }
 
       function renderProbs() {
         var now = getTaipeiNow();
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
         var isArrTab = state.probTab === 'arrival';
         var confirmedVal = state.session ? (isArrTab ? state.session.arrivalConfirmedMin : state.session.classConfirmedMin) : null;
         var arrConfirmed = state.session ? state.session.arrivalConfirmedMin : null;
@@ -3367,7 +3420,7 @@
           return;
         }
 
-        var barFill = isArrTab ? '#111111' : '#dc3522';
+        var barFill = isArrTab ? '#141413' : '#e03e2d';
         var rows = [];
 
         if (confirmedVal !== null && confirmedVal !== undefined) {
@@ -3381,13 +3434,13 @@
             return { seat: r.seat, nickname: r.nickname, pct: r.pct, win: r.err === bestErr, meta: '誤差 ' + r.err + '分', pctTxt: r.pct + '%' };
           });
         } else {
-          var floorMin = Math.max(BET_MIN, now.totalMin);
+          var floorMin = Math.max(sched.betMin, now.totalMin);
           if (!isArrTab && arrConfirmed !== null && arrConfirmed !== undefined) {
             floorMin = Math.max(floorMin, Number(arrConfirmed));
           }
-          var endMin = Math.max(BET_MAX + 10, floorMin + 20);
+          var endMin = Math.max(sched.betMax + 10, floorMin + 20);
           var hist = state.summary.history;
-          var meanM = isArrTab ? DEFAULT_ARR : DEFAULT_CLS;
+          var meanM = isArrTab ? sched.defaultArr : sched.defaultCls;
           if (hist.length) {
             var sM = 0;
             for (var hi = 0; hi < hist.length; hi++) sM += Number(isArrTab ? hist[hi].a : hist[hi].c);
@@ -3437,8 +3490,8 @@
       }
 
       function rankCellHtml(i) {
-        var label = i < 9 ? ('0' + (i + 1)) : String(i + 1);
-        return '<span class="rk ' + (i < 3 ? 'top' : '') + '">' + label + '</span>';
+        var cls = i === 0 ? 'rk top-1' : (i < 3 ? 'rk top' : 'rk');
+        return '<span class="' + cls + '">' + (i + 1) + '</span>';
       }
 
       function renderLeaderboard() {
@@ -3574,7 +3627,7 @@
       }
 
       // =======================================================================
-      // HI-DPI VECTOR-CRISP SWISS CHARTS
+      // HI-DPI VECTOR-CRISP CHARTS
       // =======================================================================
       function drawLineChart(canvas, labels, arrData, clsData, yMin, yMax) {
         if (!canvas || !canvas.getContext) return;
@@ -3589,11 +3642,11 @@
         ctx.clearRect(0, 0, w, h);
         if (!arrData.length) return;
 
-        ctx.font = 'bold 11px Helvetica Neue, sans-serif';
-        ctx.fillStyle = '#111111'; ctx.fillRect(w - 134, 6, 12, 2);
-        ctx.fillStyle = '#555552'; ctx.fillText('到教室', w - 118, 11);
-        ctx.fillStyle = '#dc3522'; ctx.fillRect(w - 68, 6, 12, 2);
-        ctx.fillStyle = '#555552'; ctx.fillText('開始上課', w - 52, 11);
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        ctx.fillStyle = '#141413'; ctx.fillRect(w - 134, 6, 12, 2.5);
+        ctx.fillStyle = '#5c5c57'; ctx.fillText('到教室', w - 118, 11);
+        ctx.fillStyle = '#e03e2d'; ctx.fillRect(w - 68, 6, 12, 2.5);
+        ctx.fillStyle = '#5c5c57'; ctx.fillText('開始上課', w - 52, 11);
 
         var padL = 42, padR = 12, padT = 24, padB = 24;
         var plotW = w - padL - padR, plotH = h - padT - padB;
@@ -3603,16 +3656,16 @@
         for (var t = 0; t <= 4; t++) {
           var v = yMin + (span * t) / 4;
           var y = padT + plotH - (plotH * t) / 4;
-          ctx.strokeStyle = 'rgba(17,17,17,0.08)'; ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(17,17,17,0.07)'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-          ctx.fillStyle = '#8a8a85'; ctx.fillText(fmtMin(v), 0, y + 3);
+          ctx.fillStyle = '#90908a'; ctx.fillText(fmtMin(v), 0, y + 3);
         }
 
         function xAt(i) { return arrData.length === 1 ? (padL + plotW / 2) : (padL + (plotW * i) / (arrData.length - 1)); }
         function yAt(val) { return padT + plotH - ((val - yMin) / span) * plotH; }
 
         var step = Math.max(1, Math.ceil(labels.length / 6));
-        ctx.fillStyle = '#8a8a85'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#90908a'; ctx.textAlign = 'center';
         for (var xi = 0; xi < labels.length; xi += step) ctx.fillText(labels[xi], xAt(xi), h - 6);
         ctx.textAlign = 'left';
 
@@ -3622,14 +3675,14 @@
             var lx = xAt(k), ly = yAt(data[k]);
             if (k === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
           }
-          ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke();
           for (var j = 0; j < data.length; j++) {
-            ctx.beginPath(); ctx.arc(xAt(j), yAt(data[j]), 3, 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(xAt(j), yAt(data[j]), 3.5, 0, Math.PI * 2);
             ctx.fillStyle = stroke; ctx.fill();
           }
         }
-        drawSeries(arrData, '#111111');
-        drawSeries(clsData, '#dc3522');
+        drawSeries(arrData, '#141413');
+        drawSeries(clsData, '#e03e2d');
       }
 
       function drawWeekdayBarChart(canvas, wkStats) {
@@ -3648,11 +3701,11 @@
         for (var i = 0; i < wkStats.length; i++) if (wkStats[i].count > 0) hasAny = true;
         if (!hasAny) return;
 
-        ctx.font = 'bold 11px Helvetica Neue, sans-serif';
-        ctx.fillStyle = '#111111'; ctx.fillRect(w - 148, 4, 9, 9);
-        ctx.fillStyle = '#555552'; ctx.fillText('平均遲到', w - 135, 12);
-        ctx.fillStyle = '#dc3522'; ctx.fillRect(w - 74, 4, 9, 9);
-        ctx.fillStyle = '#555552'; ctx.fillText('平均暖機', w - 61, 12);
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        ctx.fillStyle = '#141413'; ctx.fillRect(w - 148, 4, 9, 9);
+        ctx.fillStyle = '#5c5c57'; ctx.fillText('平均遲到', w - 135, 12);
+        ctx.fillStyle = '#e03e2d'; ctx.fillRect(w - 74, 4, 9, 9);
+        ctx.fillStyle = '#5c5c57'; ctx.fillText('平均暖機', w - 61, 12);
 
         var padL = 36, padR = 12, padT = 26, padB = 26;
         var plotW = w - padL - padR, plotH = h - padT - padB;
@@ -3666,9 +3719,9 @@
         for (var t = 0; t <= 4; t++) {
           var v = (maxVal * t) / 4;
           var y = padT + plotH - (plotH * t) / 4;
-          ctx.strokeStyle = 'rgba(17,17,17,0.08)'; ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(17,17,17,0.07)'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-          ctx.fillStyle = '#8a8a85'; ctx.fillText(Math.round(v) + '分', 0, y + 3);
+          ctx.fillStyle = '#90908a'; ctx.fillText(Math.round(v) + '分', 0, y + 3);
         }
 
         var groupW = plotW / wkStats.length;
@@ -3676,18 +3729,18 @@
         for (var k = 0; k < wkStats.length; k++) {
           var st = wkStats[k];
           var cx = padL + groupW * (k + 0.5);
-          ctx.fillStyle = '#111111'; ctx.font = 'bold 12px Helvetica Neue, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#141413'; ctx.font = 'bold 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
           ctx.fillText(st.name + ' (' + st.count + ')', cx, h - 6);
           if (st.count > 0) {
             var lv = Math.max(0, st.avgLate), wv = Math.max(0, st.avgWarmup);
             var hl = (lv / maxVal) * plotH, hw = (wv / maxVal) * plotH;
-            ctx.fillStyle = '#111111'; ctx.fillRect(cx - barW - 2, padT + plotH - hl, barW, hl);
-            ctx.fillStyle = '#dc3522'; ctx.fillRect(cx + 2, padT + plotH - hw, barW, hw);
+            ctx.fillStyle = '#141413'; ctx.fillRect(cx - barW - 2, padT + plotH - hl, barW, hl);
+            ctx.fillStyle = '#e03e2d'; ctx.fillRect(cx + 2, padT + plotH - hw, barW, hw);
             ctx.font = 'bold 10px ui-monospace, monospace';
-            ctx.fillStyle = '#111111'; ctx.fillText(lv.toFixed(1), cx - barW / 2 - 2, padT + plotH - hl - 4);
-            ctx.fillStyle = '#dc3522'; ctx.fillText(wv.toFixed(1), cx + barW / 2 + 2, padT + plotH - hw - 4);
+            ctx.fillStyle = '#141413'; ctx.fillText(lv.toFixed(1), cx - barW / 2 - 2, padT + plotH - hl - 4);
+            ctx.fillStyle = '#e03e2d'; ctx.fillText(wv.toFixed(1), cx + barW / 2 + 2, padT + plotH - hw - 4);
           } else {
-            ctx.font = '11px Helvetica Neue, sans-serif'; ctx.fillStyle = '#8a8a85';
+            ctx.font = '11px -apple-system, sans-serif'; ctx.fillStyle = '#90908a';
             ctx.fillText('無紀錄', cx, padT + plotH / 2);
           }
         }
@@ -3695,11 +3748,12 @@
       }
 
       function renderChart() {
+        var sched = getActiveSched();
         var allHist = state.summary.history || [];
         var list = state.chartTab === 'ALL' ? allHist
           : allHist.filter(function (h) { return String(h.w) === String(state.chartTab); });
 
-        var key = state.chartTab + '|' + state.chartMode + '|' + state.summaryVersion + '|' + list.length;
+        var key = state.chartTab + '|' + state.chartMode + '|' + sched.key + '|' + state.summaryVersion + '|' + list.length;
         if (key === state.lastChartKey) return;
         state.lastChartKey = key;
 
@@ -3707,7 +3761,7 @@
           var sumA = 0, sumC = 0;
           for (var i = 0; i < list.length; i++) { sumA += Number(list[i].a); sumC += Number(list[i].c); }
           var avgA = sumA / list.length, avgC = sumC / list.length;
-          var late = Math.round(avgA - BASELINE_MIN);
+          var late = Math.round(avgA - sched.baselineMin);
           var wu = Math.max(0, Math.round(avgC - avgA));
           document.getElementById('stat-avg-arrival').textContent = fmtMin(avgA);
           document.getElementById('stat-avg-class').textContent = fmtMin(avgC);
@@ -3737,7 +3791,7 @@
           var labels = view.map(function (h) { return h.l || ''; });
           var arrD = view.map(function (h) { return Number(h.a); });
           var clsD = view.map(function (h) { return Number(h.c); });
-          var minV = BET_MIN, maxV = BET_MAX;
+          var minV = sched.betMin, maxV = sched.betMax;
           for (var vi = 0; vi < arrD.length; vi++) {
             if (arrD[vi] < minV) minV = arrD[vi];
             if (clsD[vi] + 5 > maxV) maxV = clsD[vi] + 5;
@@ -3752,7 +3806,7 @@
             var sa = 0, sc = 0;
             for (var r = 0; r < c; r++) { sa += Number(rows[r].a); sc += Number(rows[r].c); }
             var aa = sa / c, ac = sc / c;
-            return { w: d.w, name: d.name, count: c, avgA: aa, avgC: ac, avgLate: aa - BASELINE_MIN, avgWarmup: Math.max(0, ac - aa) };
+            return { w: d.w, name: d.name, count: c, avgA: aa, avgC: ac, avgLate: aa - sched.baselineMin, avgWarmup: Math.max(0, ac - aa) };
           });
           empty.classList.toggle('hidden', allHist.length > 0);
           drawWeekdayBarChart(document.getElementById('statsChart'), wkStats);
@@ -3780,20 +3834,20 @@
             distWrap.innerHTML = '<div class="empty-cell">尚無歷史紀錄</div>';
           } else {
             var lateB = [
-              { label: '準時 (≤13:00)', count: 0, color: '#157347' },
-              { label: '小遲 (+1–5分)', count: 0, color: '#111111' },
-              { label: '中遲 (+6–10分)', count: 0, color: '#555552' },
+              { label: '準時 (≤' + fmtMin(sched.baselineMin) + ')', count: 0, color: '#15803d' },
+              { label: '小遲 (+1–5分)', count: 0, color: '#141413' },
+              { label: '中遲 (+6–10分)', count: 0, color: '#5c5c57' },
               { label: '大遲 (+11–15分)', count: 0, color: '#b45309' },
-              { label: '超遲 (+16分以上)', count: 0, color: '#dc3522' }
+              { label: '超遲 (+16分以上)', count: 0, color: '#e03e2d' }
             ];
             var wuB = [
-              { label: '快速開課 (0–3分)', count: 0, color: '#111111' },
-              { label: '正常暖機 (4–8分)', count: 0, color: '#555552' },
+              { label: '快速開課 (0–3分)', count: 0, color: '#141413' },
+              { label: '正常暖機 (4–8分)', count: 0, color: '#5c5c57' },
               { label: '暖機偏長 (9–14分)', count: 0, color: '#b45309' },
-              { label: '重度拖延 (15分+)', count: 0, color: '#dc3522' }
+              { label: '重度拖延 (15分+)', count: 0, color: '#e03e2d' }
             ];
             for (var di = 0; di < list.length; di++) {
-              var la = Number(list[di].a) - BASELINE_MIN;
+              var la = Number(list[di].a) - sched.baselineMin;
               if (la <= 0) lateB[0].count++;
               else if (la <= 5) lateB[1].count++;
               else if (la <= 10) lateB[2].count++;
@@ -3821,7 +3875,7 @@
             var earliest = list[0], latest = list[0], longWu = list[0], fastWu = list[0], onTime = 0;
             for (var ri = 0; ri < list.length; ri++) {
               var it = list[ri];
-              if (Number(it.a) <= BASELINE_MIN) onTime++;
+              if (Number(it.a) <= sched.baselineMin) onTime++;
               if (Number(it.a) < Number(earliest.a)) earliest = it;
               if (Number(it.a) > Number(latest.a)) latest = it;
               if ((Number(it.c) - Number(it.a)) > (Number(longWu.c) - Number(longWu.a))) longWu = it;
@@ -3829,7 +3883,7 @@
             }
             recWrap.innerHTML = '<div class="kpi-grid">' +
               '<div class="kpi-cell"><span class="kpi-k">最早到教室</span><span class="kpi-v">' + fmtMin(earliest.a) + '</span><span class="kpi-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</span></div>' +
-              '<div class="kpi-cell"><span class="kpi-k">最晚遲到</span><span class="kpi-v is-signal">' + fmtMin(latest.a) + '</span><span class="kpi-s">' + esc(latest.l || '') + ' · 遲到 ' + Math.max(0, Math.round(Number(latest.a) - BASELINE_MIN)) + ' 分</span></div>' +
+              '<div class="kpi-cell"><span class="kpi-k">最晚遲到</span><span class="kpi-v is-signal">' + fmtMin(latest.a) + '</span><span class="kpi-s">' + esc(latest.l || '') + ' · 遲到 ' + Math.max(0, Math.round(Number(latest.a) - sched.baselineMin)) + ' 分</span></div>' +
               '<div class="kpi-cell"><span class="kpi-k">最長暖機</span><span class="kpi-v">' + Math.max(0, Math.round(Number(longWu.c) - Number(longWu.a))) + ' 分</span><span class="kpi-s">' + esc(longWu.l || '') + ' (' + fmtMin(longWu.a) + '→' + fmtMin(longWu.c) + ')</span></div>' +
               '<div class="kpi-cell"><span class="kpi-k">最快開課</span><span class="kpi-v">' + Math.max(0, Math.round(Number(fastWu.c) - Number(fastWu.a))) + ' 分</span><span class="kpi-s">' + esc(fastWu.l || '') + ' · 準時率 ' + Math.round((onTime / list.length) * 100) + '%</span></div>' +
             '</div>';
@@ -3843,7 +3897,7 @@
             var wu = Math.max(0, Math.round(Number(h.c) - Number(h.a)));
             var wk = WEEKDAY_ZH[Number(h.w)] ? WEEKDAY_ZH[Number(h.w)].replace('星期', '') : '';
             var winTag = h.t ? ('<span class="truncate" style="font-weight:700;max-width:110px;font-size:12px;">#1 ' + esc(h.t) + '</span>') : '';
-            return '<div class="row-item" style="padding:8px 0;">' +
+            return '<div class="row-item" style="padding:8px 4px;">' +
               '<div style="display:flex;align-items:center;gap:8px;font-size:12px;">' +
                 '<span class="mono" style="font-weight:700;color:var(--ink-2);">' + esc(h.l || '') + (wk ? ('(' + wk + ')') : '') + '</span>' +
                 '<span class="mono" style="font-weight:700;">' + fmtMin(h.a) + '</span>' +

@@ -2,157 +2,299 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>今天趕進度 🧪</title>
 
-  <!-- Early error handler so the page never fails silently into a blank screen -->
-  <script>
-    window.__chemBootErrors = [];
-    window.addEventListener('error', function (ev) {
-      var msg = (ev && ev.message) ? ev.message : '未知腳本錯誤';
-      window.__chemBootErrors.push(msg);
-      var banner = document.getElementById('fatal-error-banner');
-      if (banner) {
-        banner.textContent = '載入提示：' + msg + '（請重新整理或切換網路）';
-        banner.classList.remove('hidden');
-      }
-    });
-
-    // Injects clean fallback CSS ONLY if Tailwind CDN is blocked by a strict school firewall
-    window.__injectFallbackCSS = function () {
-      if (window.tailwind || document.getElementById('chem-fallback-css')) return;
-      var style = document.createElement('style');
-      style.id = 'chem-fallback-css';
-      style.textContent = [
-        'body{margin:0;background:#f4f6f9;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;}',
-        '.hidden{display:none !important;}',
-        '.flex{display:flex;}.inline-flex{display:inline-flex;}.flex-col{flex-direction:column;}.flex-wrap{flex-wrap:wrap;}',
-        '.items-center{align-items:center;}.justify-between{justify-content:space-between;}.justify-center{justify-content:center;}',
-        '.grid{display:grid;gap:14px;}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}',
-        'header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 14px;}',
-        'main{max-width:1100px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px;}',
-        'section{display:grid;grid-template-columns:1fr;gap:16px;}',
-        '@media(min-width:1024px){section{grid-template-columns:1.2fr 0.8fr;}}',
-        '.bg-white{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;}',
-        'button,select,input{font:inherit;border-radius:10px;}',
-        'button{cursor:pointer;border:1px solid #cbd5e1;padding:8px 12px;background:#0f766e;color:#fff;font-weight:700;}',
-        'button:disabled{opacity:0.55;cursor:not-allowed;}',
-        'select,input[type="text"]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;background:#f8fafc;}',
-        'table{width:100%;border-collapse:collapse;}th,td{padding:8px 6px;border-bottom:1px solid #f1f5f9;text-align:left;}',
-        '.fixed.inset-0{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:16px;}',
-        '.max-w-md,.max-w-sm{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:20px;}',
-        '.w-full{width:100%;}.text-center{text-align:center;}.space-y-4>*+*{margin-top:14px;}.space-y-3>*+*{margin-top:10px;}.space-y-2>*+*{margin-top:8px;}',
-        '.gap-2{gap:8px;}.gap-3{gap:12px;}.relative{position:relative;}.h-56{height:224px;}'
-      ].join('');
-      document.head.appendChild(style);
-    };
-  </script>
-
-  <!-- Single Tailwind CSS CDN load with firewall fallback -->
-  <script src="https://cdn.tailwindcss.com" onerror="window.__injectFallbackCSS()"></script>
+  <!-- Tailwind CSS CDN (enhanced with complete inline critical CSS fallback below) -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (window.tailwind) {
       window.tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', '"PingFang TC"', 'Inter', 'sans-serif'],
+              sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
               mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
             }
           }
         }
       };
-    } else {
-      setTimeout(function () { if (!window.tailwind) window.__injectFallbackCSS(); }, 2500);
     }
   </script>
 
-  <!-- Non-blocking Google Fonts (gracefully falls back to system fonts if blocked) -->
+  <!-- Non-blocking Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
-  <!-- Deferred Chart.js CDN (app has built-in native canvas chart fallback if blocked) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <!-- Chart.js CDN (with native Canvas fallback if blocked by school Wi-Fi) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
+    /* =========================================================================
+       CRITICAL CROSS-BROWSER RESET & FALLBACK LAYOUT
+       Ensures zero breakage across iOS Safari, Android Chrome, Firefox,
+       Samsung Internet, in-app WebViews, and restricted school Wi-Fi.
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
+      margin: 0;
       background-color: #f4f6f9;
       color: #0f172a;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .tnum { font-variant-numeric: tabular-nums; }
+    .hidden {
+      display: none !important;
+    }
 
-    input[type="range"].time-slider {
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Prevent iOS Safari double-tap zoom and text selection on rapid taps */
+    button, .step-btn {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    /* Prevent iOS Safari auto-zoom on inputs/selects (<16px triggers zoom) */
+    input[type="text"], select {
+      font-size: 16px !important;
+      font-family: inherit;
+      line-height: 1.4;
       -webkit-appearance: none;
       appearance: none;
+    }
+
+    select.custom-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.25rem;
+    }
+
+    /* =========================================================================
+       ULTRA-STABLE CROSS-BROWSER TIME SLIDER (WebKit + Gecko + Touch WebViews)
+       44px touch height + touch-action:none prevents vertical scroll hijacking
+       ========================================================================= */
+    .slider-wrap {
+      position: relative;
       width: 100%;
-      height: 10px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .slider-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background-color: #e2e8f0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .slider-fill {
+      height: 100%;
+      border-radius: 9999px;
+      width: 0%;
+      pointer-events: none;
+    }
+
+    .slider-fill-teal {
+      background-color: #0f766e;
+    }
+
+    .slider-fill-amber {
+      background-color: #d97706;
+    }
+
+    input[type="range"].clean-range {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
       outline: none;
       cursor: pointer;
-      touch-action: pan-y;
-    }
-    input[type="range"].time-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #0f766e;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.42);
-      cursor: grab;
-    }
-    input[type="range"].time-slider-amber::-webkit-slider-thumb {
-      background: #d97706;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.42);
+      touch-action: none;
     }
 
-    .clean-input {
-      font-family: system-ui, -apple-system, "PingFang TC", "Segoe UI", "Noto Sans TC", sans-serif;
-      letter-spacing: 0;
-      line-height: 1.4;
+    /* WebKit (iOS Safari, iPadOS Safari, Chrome, Edge, Samsung Internet) */
+    input[type="range"].clean-range::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 9999px;
+    }
+
+    input[type="range"].clean-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin-top: -10px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      cursor: grab;
+    }
+
+    input[type="range"].clean-range.range-teal::-webkit-slider-thumb {
+      background-color: #0f766e;
+    }
+
+    input[type="range"].clean-range.range-amber::-webkit-slider-thumb {
+      background-color: #d97706;
+    }
+
+    /* Gecko (Firefox Desktop & Android) */
+    input[type="range"].clean-range::-moz-range-track {
+      width: 100%;
+      height: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 9999px;
+    }
+
+    input[type="range"].clean-range::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      cursor: grab;
+    }
+
+    input[type="range"].clean-range.range-teal::-moz-range-thumb {
+      background-color: #0f766e;
+    }
+
+    input[type="range"].clean-range.range-amber::-moz-range-thumb {
+      background-color: #d97706;
+    }
+
+    /* Crisp stepper buttons */
+    .step-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.8125rem;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .step-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+      background-color: #e2e8f0;
+    }
+
+    /* Fallback structural helpers if Tailwind CDN is slow or blocked */
+    .fallback-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .fallback-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.5);
+      padding: 1rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fallback-modal-card {
+      width: 100%;
+      max-width: 26rem;
+      background-color: #ffffff;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      padding: 1.25rem;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
     }
 
     @keyframes modalSpring {
-      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
+
     .animate-modal-spring {
-      animation: modalSpring 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: modalSpring 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
-  <div id="fatal-error-banner" class="hidden bg-rose-600 text-white text-xs font-bold px-4 py-2 text-center"></div>
 
   <!-- Toast Notification Stack -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
+  <!-- In-App Browser Notice (Shown only inside LINE/IG/FB WebViews) -->
+  <div id="inapp-browser-banner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs font-bold text-amber-900 flex items-center justify-between gap-2">
+    <span>⚠️ 偵測到內建瀏覽器，建議改用 Safari 或 Chrome 開啟以避免滑桿或資料異常。</span>
+    <button id="btn-dismiss-inapp" type="button" class="shrink-0 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">✕</button>
+  </div>
+
+  <!-- Runtime / Network Notice Banner -->
+  <div id="fatal-error-banner" class="hidden bg-rose-50 border-b border-rose-200 px-4 py-2 text-xs font-bold text-rose-800 text-center"></div>
+
   <!-- ======================================================================= -->
-  <!-- 1. HEADER: TITLE, RULES MODAL TRIGGER, LIVE CLOCK & SYNC BADGE          -->
+  <!-- 1. HEADER: MINIMALIST TITLE, RULES, LIVE CLOCK & SYNC STATUS            -->
   <!-- ======================================================================= -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900">今天趕進度 🧪</h1>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900">今天趕進度 🧪</h1>
         <button id="btn-open-rules" type="button" class="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition active:scale-95">
-          📖 遊戲說明
+          說明
         </button>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap tnum">
-        <button id="btn-cloud-status" type="button" title="點擊查看雲端連線狀態" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer">
+        <button id="btn-cloud-status" type="button" title="點擊查看連線狀態" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition">
           <span id="cloud-status-text">🟡 連線中</span>
         </button>
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200">
-          <span id="header-date-weekday" class="text-xs sm:text-sm font-bold text-teal-800">----/--/--（星期-）</span>
+          <span id="header-date-weekday" class="text-xs font-bold text-teal-800">----/--/--（星期-）</span>
           <span id="header-clock" class="font-mono text-sm font-extrabold text-slate-900">--:--:--</span>
-          <span id="header-phase" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">載入中</span>
+          <span id="header-phase" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">休盤中</span>
         </div>
       </div>
     </div>
@@ -161,17 +303,17 @@
   <!-- ======================================================================= -->
   <!-- 2. MAIN CONTENT                                                         -->
   <!-- ======================================================================= -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- LEFT PANEL (7 cols) -->
-      <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm">
+      <!-- LEFT PANEL (7 cols): IDLE / OPEN BETTING / LOCKED REPORTING -->
+      <div class="lg:col-span-7 fallback-card">
 
-        <!-- VIEW A: Idle / Off-Hours (visible by default so page is never blank) -->
-        <div id="view-idle" class="py-10 text-center space-y-3">
+        <!-- VIEW A: Idle / Off-Hours -->
+        <div id="view-idle" class="py-8 text-center space-y-3.5">
           <div class="text-4xl">🧪</div>
-          <h2 id="idle-title" class="text-lg font-black text-slate-900">正在同步台灣時間...</h2>
+          <h2 id="idle-title" class="text-lg font-black text-slate-900">目前非開盤時段</h2>
           <div id="idle-today-summary" class="hidden mx-auto max-w-sm rounded-xl bg-teal-50 border border-teal-200 px-4 py-2.5 text-xs font-bold text-teal-900 tnum">
             今日已開獎：到教室 <span id="idle-arr-time" class="font-mono">--:--</span> ｜ 開始上課 <span id="idle-cls-time" class="font-mono">--:--</span>
           </div>
@@ -179,109 +321,159 @@
             <span id="next-open-label" class="text-xs font-bold text-slate-500">距離下次開盤</span>
             <span id="next-open-countdown" class="font-mono text-xl font-black text-teal-700 mt-0.5">--:--:--</span>
           </div>
-          <p id="idle-sub-hint" class="text-xs text-slate-400">每週一、四、五 12:00～12:50 準時開盤，點左上角「📖 遊戲說明」查看規則</p>
+          <p class="text-xs text-slate-400">每週一、四、五 12:00～12:50 準時開盤</p>
+          <div class="pt-1">
+            <button id="btn-enter-practice" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold border border-slate-200 transition active:scale-95">
+              🎛️ 預覽下注滑桿與按鈕（練習模式）
+            </button>
+          </div>
         </div>
 
-        <!-- VIEW B: Open Betting Form -->
+        <!-- VIEW B: Open Betting Form (Also used in Local Practice Mode) -->
         <div id="view-open" class="hidden space-y-4">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
               <h2 class="text-base font-black text-slate-900">預測老師時間</h2>
-              <span id="open-test-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">最終測試場</span>
+              <span id="practice-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">練習模式・不送出</span>
             </div>
-            <div class="flex items-center gap-2.5 text-xs font-mono font-bold text-slate-500 tnum">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-500 tnum">
+              <button id="btn-exit-practice" type="button" class="hidden font-sans px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold">
+                ← 返回倒數
+              </button>
               <span id="open-lock-countdown" class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 border border-rose-200">封盤倒數 --:--</span>
-              <span>已下注 <span id="open-bet-count" class="text-teal-700">0</span> / 38</span>
+              <span id="open-bet-count-wrap">已下注 <span id="open-bet-count" class="text-teal-700">0</span> / 38</span>
             </div>
           </div>
 
+          <!-- Submitted Bet Card -->
           <div id="my-bet-card" class="hidden rounded-2xl bg-teal-50/90 border border-teal-200 p-4 space-y-2.5 tnum">
             <div class="flex items-center justify-between gap-2">
               <span class="text-sm font-black text-teal-900">✅ 已完成下注</span>
-              <span id="my-bet-seat-label" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white text-teal-800 border border-teal-200">--</span>
+              <div class="flex items-center gap-1.5">
+                <span id="my-bet-seat-label" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white text-teal-800 border border-teal-200">--</span>
+                <button id="btn-edit-bet" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white hover:bg-teal-100 text-teal-800 border border-teal-200 transition active:scale-95">
+                  ✏️ 修改
+                </button>
+              </div>
             </div>
             <div class="text-sm font-bold text-slate-700 bg-white rounded-xl px-3.5 py-2.5 border border-teal-100 flex flex-wrap items-center justify-between gap-2">
               <span>🚪 到教室 <b id="my-bet-arrival" class="font-mono text-base text-teal-700">13:05</b></span>
               <span class="text-slate-300">｜</span>
               <span>📖 開始上課 <b id="my-bet-class" class="font-mono text-base text-amber-700">13:15</b></span>
             </div>
-            <p id="my-bet-lock-hint" class="text-[11px] text-teal-800/80 font-medium">每人每場限下注一次，封盤後自動顯示即時勝率與回報按鈕</p>
+            <p class="text-[11px] text-teal-800/80 font-medium">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與回報按鈕</p>
           </div>
 
+          <!-- Betting Form -->
           <form id="bet-form" class="space-y-4">
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label for="seat-select" class="block text-xs font-bold text-slate-600 mb-1">座號 (1–38)</label>
-                <select id="seat-select" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-base sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white cursor-pointer"></select>
+                <select id="seat-select" class="custom-select w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white cursor-pointer"></select>
               </div>
               <div>
                 <label for="nickname-input" class="block text-xs font-bold text-slate-600 mb-1">暱稱（選填）</label>
-                <input id="nickname-input" type="text" maxlength="20" placeholder="最多 20 字" autocomplete="off" class="clean-input w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-base sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white" />
+                <input id="nickname-input" type="text" maxlength="20" placeholder="最多 20 字" autocomplete="off" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white" />
               </div>
             </div>
 
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+            <!-- Arrival Time Control -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-bold text-slate-700">🚪 到教室時間</span>
                 <span id="readout-arrival" class="font-mono text-2xl font-black text-teal-700 tnum">13:05</span>
               </div>
-              <div class="flex items-center gap-2.5">
-                <button id="btn-arr-minus" type="button" aria-label="減少到教室 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">−</button>
-                <input id="slider-arrival" type="range" min="770" max="825" step="1" value="785" class="time-slider flex-1" />
-                <button id="btn-arr-plus" type="button" aria-label="增加到教室 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">+</button>
+
+              <div class="slider-wrap">
+                <div class="slider-track">
+                  <div id="fill-arrival" class="slider-fill slider-fill-teal" style="width: 27%;"></div>
+                </div>
+                <input id="slider-arrival" type="range" min="770" max="825" step="1" value="785" aria-label="到教室時間" class="clean-range range-teal" />
               </div>
-              <div class="flex justify-between text-[11px] font-mono text-slate-400 px-12 tnum">
-                <span id="arr-tick-min">12:50</span><span id="arr-tick-mid">13:15</span><span id="arr-tick-max">13:45</span>
+
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 tnum -mt-1">
+                <span>12:50</span><span>13:18</span><span>13:45</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 pt-1 tnum">
+                <button type="button" data-target="arr" data-delta="-5" class="step-btn">−5分</button>
+                <button type="button" data-target="arr" data-delta="-1" class="step-btn">−1分</button>
+                <button type="button" data-target="arr" data-delta="1" class="step-btn">+1分</button>
+                <button type="button" data-target="arr" data-delta="5" class="step-btn">+5分</button>
               </div>
             </div>
 
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold text-slate-700">📖 開始上課時間</span>
-                  <span id="constraint-hint" class="opacity-0 transition-opacity duration-200 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">
+            <!-- Class Start Time Control -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-sm font-bold text-slate-700 shrink-0">📖 開始上課時間</span>
+                  <span id="constraint-hint" class="opacity-0 transition-opacity duration-200 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 truncate">
                     不可早於到教室
                   </span>
                 </div>
-                <span id="readout-class" class="font-mono text-2xl font-black text-amber-600 tnum">13:15</span>
+                <span id="readout-class" class="font-mono text-2xl font-black text-amber-600 tnum shrink-0">13:15</span>
               </div>
-              <div class="flex items-center gap-2.5">
-                <button id="btn-cls-minus" type="button" aria-label="減少開始上課 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">−</button>
-                <input id="slider-class" type="range" min="770" max="825" step="1" value="795" class="time-slider time-slider-amber flex-1" />
-                <button id="btn-cls-plus" type="button" aria-label="增加開始上課 1 分鐘" class="w-10 h-10 shrink-0 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-black text-lg flex items-center justify-center active:scale-95 transition">+</button>
+
+              <div class="slider-wrap">
+                <div class="slider-track">
+                  <div id="fill-class" class="slider-fill slider-fill-amber" style="width: 45%;"></div>
+                </div>
+                <input id="slider-class" type="range" min="770" max="825" step="1" value="795" aria-label="開始上課時間" class="clean-range range-amber" />
               </div>
-              <div class="flex justify-between text-[11px] font-mono text-slate-400 px-12 tnum">
-                <span id="cls-tick-min">12:50</span><span id="cls-tick-mid">13:15</span><span id="cls-tick-max">13:45</span>
+
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 tnum -mt-1">
+                <span>12:50</span><span>13:18</span><span>13:45</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 pt-1 tnum">
+                <button type="button" data-target="cls" data-delta="-5" class="step-btn">−5分</button>
+                <button type="button" data-target="cls" data-delta="-1" class="step-btn">−1分</button>
+                <button type="button" data-target="cls" data-delta="1" class="step-btn">+1分</button>
+                <button type="button" data-target="cls" data-delta="5" class="step-btn">+5分</button>
               </div>
             </div>
 
-            <button id="btn-submit-bet" type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-600 disabled:bg-slate-300 text-white font-black text-sm shadow-sm transition active:scale-[0.99]">
-              送出預測
-            </button>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-submit-bet" type="submit" class="flex-1 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-600 disabled:bg-slate-300 disabled:text-slate-500 text-white font-black text-sm shadow-sm transition active:scale-[0.99]">
+                送出預測
+              </button>
+              <button id="btn-cancel-edit" type="button" class="hidden px-4 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition active:scale-95">
+                取消
+              </button>
+            </div>
           </form>
         </div>
 
-        <!-- VIEW C: Locked Phase — Sequential Report Buttons & Live Odds -->
+        <!-- VIEW C: Locked Phase — Sequential Real-Name Report & Live Odds -->
         <div id="view-locked" class="hidden space-y-4">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h2 class="text-base font-black text-slate-900">封盤・即時勝率與回報</h2>
             <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-bold">
-              <button id="tab-prob-arrival" type="button" class="px-2.5 py-1 rounded-md bg-teal-700 text-white transition">到教室勝率</button>
-              <button id="tab-prob-class" type="button" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課勝率</button>
+              <button id="tab-prob-arrival" type="button" class="px-2.5 py-1 rounded-md bg-teal-700 text-white transition">到教室</button>
+              <button id="tab-prob-class" type="button" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課</button>
             </div>
           </div>
 
           <div id="report-buttons-grid" class="grid grid-cols-1 gap-3">
-            <button id="btn-report-arrived" type="button" class="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 disabled:bg-teal-50 disabled:text-teal-800 disabled:border disabled:border-teal-200 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
+            <button id="btn-report-arrived" type="button" class="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
               <span id="label-report-arrived">🚪 老師來了 (0/3)</span>
             </button>
-            <button id="btn-report-class" type="button" class="hidden w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-amber-50 disabled:text-amber-800 disabled:border disabled:border-amber-200 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
+            <button id="btn-report-class" type="button" class="hidden w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum">
               <span id="label-report-class">📖 老師開始上課了 (0/3)</span>
             </button>
           </div>
-          <p id="report-step-hint" class="text-[11px] font-medium text-slate-400 text-center">
-            跨裝置同步：累計 3 位同學回報「老師來了」後，才會出現「老師開始上課了」按鈕
-          </p>
+
+          <div id="report-voters-bar" class="hidden rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px] font-medium text-slate-600 space-y-1 tnum"></div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p id="report-step-hint" class="text-[11px] font-medium text-slate-400">
+              實名回報・滿 3 人前誤按可再點一次撤回
+            </p>
+            <button id="btn-report-cancel" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition active:scale-95 tnum">
+              🚫 今日無課／流局 (0/3)
+            </button>
+          </div>
 
           <div id="confirmed-bar" class="hidden flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold tnum">
             <span class="text-teal-800">🚪 到教室：<span id="confirmed-arrival" class="font-mono text-sm font-black">--:--</span></span>
@@ -292,28 +484,45 @@
         </div>
       </div>
 
-      <!-- RIGHT PANEL (5 cols): Live Class Bets List -->
-      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col">
+      <!-- RIGHT PANEL (5 cols): LIVE CLASS BETS LIST & SENTIMENT -->
+      <div class="lg:col-span-5 fallback-card flex flex-col">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-base font-black text-slate-900">全班下注清單</h3>
           <span id="bets-list-count" class="text-xs font-mono font-bold text-slate-500 tnum">0 / 38 人</span>
         </div>
-        <div id="bets-list" class="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+
+        <div id="class-sentiment-bar" class="hidden mb-3 rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px] text-slate-600 space-y-1 tnum">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-500">全班平均猜</span>
+            <span class="font-mono font-bold">
+              🚪 <b id="sent-avg-arr" class="text-teal-700">--:--</b>
+              <span class="text-slate-300 mx-1">/</span>
+              📖 <b id="sent-avg-cls" class="text-amber-700">--:--</b>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-slate-500">
+            <span id="sent-earliest" class="truncate">最樂觀 --</span>
+            <span id="sent-latest" class="truncate text-right">最悲觀 --</span>
+          </div>
+        </div>
+
+        <div id="bets-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
           <div class="text-center py-10 text-xs text-slate-400">正在讀取下注資料...</div>
         </div>
       </div>
     </section>
 
-    <!-- Lower Grid: Leaderboards (6 cols) + Statistics Charts (6 cols) -->
+    <!-- LOWER GRID: LEADERBOARD (6 cols) + TIME STATS & HISTORY (6 cols) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-      <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <!-- LEADERBOARD -->
+      <div class="lg:col-span-6 fallback-card space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <h2 class="text-base font-black text-slate-900">🏆 神準排行榜</h2>
           <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-bold">
-            <button data-lb="all" class="lb-tab px-2.5 py-1 rounded-md bg-teal-700 text-white transition">全部</button>
-            <button data-lb="arrival" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">到教室</button>
-            <button data-lb="class" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課</button>
+            <button data-lb="all" type="button" class="lb-tab px-2.5 py-1 rounded-md bg-teal-700 text-white transition">全部</button>
+            <button data-lb="arrival" type="button" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">到教室</button>
+            <button data-lb="class" type="button" class="lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">開始上課</button>
           </div>
         </div>
 
@@ -324,49 +533,62 @@
                 <th class="pb-2 font-bold w-10 text-center">#</th>
                 <th class="pb-2 font-bold">同學</th>
                 <th class="pb-2 font-bold text-right">平均誤差</th>
-                <th class="pb-2 font-bold text-right">接近分數</th>
+                <th class="pb-2 font-bold text-right">分數</th>
                 <th class="pb-2 font-bold text-right">場次</th>
               </tr>
             </thead>
             <tbody id="leaderboard-body" class="divide-y divide-slate-100">
-              <tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">尚無開獎紀錄，收盤結算後自動更新排行榜</td></tr>
+              <tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">尚無開獎紀錄，收盤結算後自動更新</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="lg:col-span-6 bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm space-y-4">
+      <!-- STATISTICS & HISTORY -->
+      <div class="lg:col-span-6 fallback-card space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h2 class="text-base font-black text-slate-900">📊 時間統計圖表</h2>
+          <h2 class="text-base font-black text-slate-900">📊 時間統計</h2>
           <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-bold">
-            <button data-chart="ALL" class="chart-tab px-2.5 py-1 rounded-md bg-slate-800 text-white transition">全部時間</button>
-            <button data-chart="1" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期一</button>
-            <button data-chart="4" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期四</button>
-            <button data-chart="5" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">星期五</button>
+            <button data-chart="ALL" type="button" class="chart-tab px-2.5 py-1 rounded-md bg-slate-800 text-white transition">全部</button>
+            <button data-chart="1" type="button" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">週一</button>
+            <button data-chart="4" type="button" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">週四</button>
+            <button data-chart="5" type="button" class="chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition">週五</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 text-center tnum">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tnum">
           <div class="rounded-xl bg-teal-50/80 border border-teal-100 py-2 px-2">
             <div class="text-[11px] font-bold text-teal-800">平均到教室</div>
-            <div id="stat-avg-arrival" class="font-mono text-base sm:text-lg font-black text-teal-900">--:--</div>
+            <div id="stat-avg-arrival" class="font-mono text-base font-black text-teal-900">--:--</div>
           </div>
           <div class="rounded-xl bg-amber-50/80 border border-amber-100 py-2 px-2">
             <div class="text-[11px] font-bold text-amber-800">平均開始上課</div>
-            <div id="stat-avg-class" class="font-mono text-base sm:text-lg font-black text-amber-900">--:--</div>
+            <div id="stat-avg-class" class="font-mono text-base font-black text-amber-900">--:--</div>
           </div>
           <div class="rounded-xl bg-slate-100/90 border border-slate-200 py-2 px-2">
             <div class="text-[11px] font-bold text-slate-600">平均遲到</div>
-            <div id="stat-avg-late" class="font-mono text-base sm:text-lg font-black text-slate-900">-- 分</div>
+            <div id="stat-avg-late" class="font-mono text-base font-black text-slate-900">-- 分</div>
+          </div>
+          <div class="rounded-xl bg-slate-100/90 border border-slate-200 py-2 px-2">
+            <div class="text-[11px] font-bold text-slate-600">平均暖機</div>
+            <div id="stat-avg-warmup" class="font-mono text-base font-black text-slate-900">-- 分</div>
           </div>
         </div>
 
         <div class="relative w-full h-56">
-          <canvas id="statsChart"></canvas>
+          <canvas id="statsChart" class="w-full h-full block"></canvas>
           <div id="chart-empty-overlay" class="flex absolute inset-0 items-center justify-center bg-white/85 rounded-xl text-xs font-bold text-slate-400">
             尚無歷史統計紀錄
           </div>
         </div>
+
+        <details id="history-details" class="group rounded-xl border border-slate-200/80 bg-slate-50/70">
+          <summary class="cursor-pointer select-none px-3 py-2 text-xs font-bold text-slate-600 flex items-center justify-between list-none">
+            <span>📅 歷史開獎紀錄 <span id="history-count-badge" class="font-mono text-slate-400">(0 場)</span></span>
+            <span class="text-[10px] text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div id="history-list" class="px-3 pb-3 pt-1 space-y-1.5 max-h-48 overflow-y-auto text-xs tnum"></div>
+        </details>
       </div>
     </section>
   </main>
@@ -374,20 +596,20 @@
   <!-- ======================================================================= -->
   <!-- 3. GAME RULES MODAL                                                     -->
   <!-- ======================================================================= -->
-  <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-modal-spring">
+  <div id="rules-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
+    <div class="fallback-modal-card space-y-4 animate-modal-spring">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">📖 遊戲說明</h3>
         <button id="btn-close-rules" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
       </div>
       <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
-        <li><b>正式開盤：</b>每週一、週四、週五 <b>12:00～12:50</b> 開放下注，每人每場限選一個座號下注一次（開始上課時間不可早於到教室時間）。</li>
-        <li><b>封盤與勝率：</b><b>12:50</b> 準時封盤，系統依台灣時間與歷史趨勢即時計算各座號勝率。</li>
-        <li><b>兩段式回報：</b>封盤後先由 <b>3 位同學</b>按下「🚪 老師來了」確認到班時間並跳出排名；確認後才會出現「📖 老師開始上課了」按鈕，再滿 <b>3 位同學</b>回報即完成最終結算與排行榜更新。</li>
-        <li id="rules-test-note" class="text-amber-800"><b>最終測試場：</b>本週日（2026/11/29）<b>16:00～16:05</b> 加開一次獨立測試場，資料與正式週一／四／五排行榜隔離，不影響日後統計。</li>
+        <li><b>開盤時段：</b>每週一、週四、週五 <b>12:00～12:50</b> 開放下注，每人每場限選一個座號，封盤前可隨時點「✏️ 修改」調整預測時間。</li>
+        <li><b>封盤與勝率：</b><b>12:50</b> 準時封盤，系統自動對時台灣時間並即時計算各座號勝率。</li>
+        <li><b>實名兩段式回報：</b>封盤後先由 <b>3 位同學</b>回報「🚪 老師來了」，確認後再滿 <b>3 位同學</b>回報「📖 老師開始上課了」完成結算；滿 3 人前誤按可點一下撤回。</li>
+        <li><b>無課流局：</b>若遇調課、段考或請假，封盤後滿 3 人點「🚫 今日無課／流局」即可作廢當場，不影響排行榜與統計。</li>
       </ol>
       <button id="btn-close-rules-2" type="button" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm transition active:scale-95">
-        明白，開始玩
+        知道了
       </button>
     </div>
   </div>
@@ -395,7 +617,7 @@
   <!-- ======================================================================= -->
   <!-- 4. SETTLEMENT POPUP MODAL + CONFETTI                                    -->
   <!-- ======================================================================= -->
-  <div id="settlement-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+  <div id="settlement-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
     <div id="settlement-card" class="relative z-50 w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 text-center space-y-4">
       <div id="modal-title" class="text-lg font-black text-slate-900">🚪 老師到教室！</div>
@@ -409,8 +631,8 @@
   <!-- ======================================================================= -->
   <!-- 5. CLOUD DIAGNOSTICS MODAL                                              -->
   <!-- ======================================================================= -->
-  <div id="diag-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 animate-modal-spring">
+  <div id="diag-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
+    <div class="fallback-modal-card space-y-4 animate-modal-spring">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">📡 雲端連線狀態</h3>
         <button id="btn-close-diag" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
@@ -422,12 +644,12 @@
           <span id="diag-status" class="font-bold text-slate-900">連線中...</span>
         </div>
         <div class="flex justify-between gap-2">
-          <span class="text-slate-500 font-bold">網路傳輸模式</span>
-          <span id="diag-backend" class="font-mono text-teal-800 font-bold">相容長輪詢 (全網路通用)</span>
+          <span class="text-slate-500 font-bold">傳輸模式</span>
+          <span class="font-mono text-teal-800 font-bold">長輪詢相容模式（校園網路友善）</span>
         </div>
         <div class="flex justify-between gap-2">
-          <span class="text-slate-500 font-bold">裝置／Auth UID</span>
-          <span id="diag-uid" class="font-mono text-slate-800 truncate max-w-[220px]">--</span>
+          <span class="text-slate-500 font-bold">裝置 ID</span>
+          <span id="diag-uid" class="font-mono text-slate-800 truncate max-w-[200px]">--</span>
         </div>
         <div class="flex justify-between gap-2">
           <span class="text-slate-500 font-bold">今日場次</span>
@@ -436,6 +658,10 @@
         <div class="flex justify-between gap-2">
           <span class="text-slate-500 font-bold">最後同步</span>
           <span id="diag-lastsync" class="font-mono text-slate-800">--:--:--</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500 font-bold">伺服器對時</span>
+          <span id="diag-offset" class="font-mono text-slate-800">同步中...</span>
         </div>
       </div>
 
@@ -457,36 +683,50 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 6. RESILIENT ENGINE (ZERO STATIC CDN BLOCKING + LONG-POLLING FIRESTORE) -->
+  <!-- 6. INSTANT-BOOT UI ENGINE (ZERO NETWORK BLOCKING, ES5-SAFE CORE)        -->
   <!-- ======================================================================= -->
   <script>
     (function () {
       'use strict';
 
+      // Global error capture so no browser fails silently to a blank page
+      window.addEventListener('error', function (ev) {
+        var msg = (ev && ev.message) ? ev.message : '未知腳本錯誤';
+        var b = document.getElementById('fatal-error-banner');
+        if (b && msg.indexOf('ResizeObserver') === -1) {
+          b.textContent = '提示：' + msg + '（可重新整理或點右上角重連）';
+          b.classList.remove('hidden');
+        }
+      });
+
       // =======================================================================
-      // CONSTANTS & SCHEDULE CONFIG (TAIPEI UTC+8)
+      // CONSTANTS & REGULAR SCHEDULE (MON / THU / FRI 12:00–12:50 TAIPEI UTC+8)
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
-      var FINAL_TEST_DATE = '2026-11-29'; // 單次最終測試：本週日 16:00 開盤 / 16:05 封盤
       var MAX_HISTORY_KEEP = 360;
-      var FIREBASE_SDK_VER = '11.6.1';
-
-      var FIREBASE_CONFIG = {
-        apiKey: 'AIzaSyBzf4_I0jP9qZ-ukJUNAdQqVY-LTmY3LN8',
-        authDomain: 'chemteacherlate.firebaseapp.com',
-        projectId: 'chemteacherlate',
-        storageBucket: 'chemteacherlate.firebasestorage.app',
-        messagingSenderId: '967489539000',
-        appId: '1:967489539000:web:7bddb02e45bf1108a7dd4d',
-        measurementId: 'G-17591JFCSM'
-      };
-
+      var BET_MIN = 12 * 60 + 50;      // 12:50 (770)
+      var BET_MAX = 13 * 60 + 45;      // 13:45 (825)
+      var BASELINE_MIN = 13 * 60;      // 13:00 (780)
+      var DEFAULT_ARR = 13 * 60 + 5;   // 13:05 (785)
+      var DEFAULT_CLS = 13 * 60 + 15;  // 13:15 (795)
+      var OPEN_SEC = 12 * 3600;        // 12:00:00
+      var CLOSE_SEC = 12 * 3600 + 50 * 60; // 12:50:00
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBzf4_I0jP9qZ-ukJUNAdQqVY-LTmY3LN8",
+        authDomain: "chemteacherlate.firebaseapp.com",
+        projectId: "chemteacherlate",
+        storageBucket: "chemteacherlate.firebasestorage.app",
+        messagingSenderId: "967489539000",
+        appId: "1:967489539000:web:7bddb02e45bf1108a7dd4d",
+        measurementId: "G-17591JFCSM"
+      };
+
       // =======================================================================
-      // RUNTIME STATE
+      // APPLICATION STATE (SINGLE SOURCE OF TRUTH FOR SLIDERS & SYNC)
       // =======================================================================
-      var fb = null;          // Dynamically loaded Firebase SDK references
+      var fb = null;
       var db = null;
       var authUnsub = null;
       var dataUnsubs = [];
@@ -494,20 +734,19 @@
       var constraintTimer = null;
       var confettiAnimId = null;
       var healTimer = null;
-      var watchdogTimer = null;
       var retryTimer = null;
-      var connectingPromise = null;
+      var watchdogTimer = null;
       var rafPending = false;
       var pendingDirty = { clock: false, bets: false, reports: false, probs: false, lb: false, chart: false, diag: false };
 
       var state = {
         userId: null,
         activeDateKey: null,
-        activeSessionId: null,
-        activeSummaryId: null,
         cloudStatus: 'connecting', // 'connecting' | 'connected' | 'slow' | 'error'
         retryCount: 0,
         lastSyncAt: null,
+        serverOffsetMs: 0,
+        serverTimeSynced: false,
         errors: [],
         diagTip: '',
         session: null,
@@ -517,30 +756,76 @@
         probTab: 'arrival',
         lbTab: 'all',
         chartTab: 'ALL',
+        practiceMode: false,
+        editingBet: false,
+        // Authoritative time picker state (prevents DOM/range fighting across browsers)
+        draftArrMin: DEFAULT_ARR,
+        draftClsMin: DEFAULT_CLS,
         lastPhase: '',
         lastSeatSig: '',
         lastBetsSig: '',
         lastProbSig: '',
         lastLbSig: '',
         lastChartSig: '',
-        lastSliderSchedKey: '',
         submittingBet: false,
         submittingReport: false
       };
 
       var tracker = {
         initDone: false,
-        sessionId: null,
+        dateKey: null,
         arrivedMin: null,
-        classMin: null
+        classMin: null,
+        cancelled: false
       };
 
       // =======================================================================
-      // PURE UTC+8 TAIPEI TIME HELPERS (ZERO INTL / SAFARI COMPATIBILITY TRAPS)
+      // PURE UTC+8 TAIPEI TIME (ZERO Intl.DateTimeFormat SAFARI BUGS)
       // =======================================================================
+      function getNowMs() {
+        return Date.now() + state.serverOffsetMs;
+      }
+
+      function withTimeout(promise, ms, label) {
+        return new Promise(function (resolve, reject) {
+          var timer = setTimeout(function () {
+            reject(new Error((label || '操作') + '逾時'));
+          }, ms);
+          Promise.resolve(promise).then(function (val) {
+            clearTimeout(timer);
+            resolve(val);
+          }, function (err) {
+            clearTimeout(timer);
+            reject(err);
+          });
+        });
+      }
+
+      function syncServerTime() {
+        if (typeof window.fetch !== 'function') return;
+        var t0 = Date.now();
+        withTimeout(window.fetch(window.location.href, {
+          method: 'HEAD',
+          cache: 'no-store'
+        }), 5000, '對時').then(function (res) {
+          var t1 = Date.now();
+          var hdr = res && res.headers ? res.headers.get('date') : null;
+          if (!hdr) return;
+          var serverMs = Date.parse(hdr);
+          if (!isFinite(serverMs)) return;
+          var rtt = Math.max(0, t1 - t0);
+          var offset = Math.round((serverMs + rtt / 2) - t1);
+          if (Math.abs(offset) <= 30 * 86400000) {
+            state.serverOffsetMs = Math.abs(offset) < 1500 ? 0 : offset;
+            state.serverTimeSynced = true;
+            scheduleRender({ clock: true, diag: true });
+          }
+        }).catch(function () {});
+      }
+
       function getTaipeiNow(date) {
-        var d = date || new Date();
-        var tDate = new Date(d.getTime() + 8 * 3600 * 1000);
+        var baseMs = date ? date.getTime() : getNowMs();
+        var tDate = new Date(baseMs + 8 * 3600 * 1000);
         var year = tDate.getUTCFullYear();
         var month = tDate.getUTCMonth() + 1;
         var day = tDate.getUTCDate();
@@ -548,8 +833,8 @@
         var minute = tDate.getUTCMinutes();
         var second = tDate.getUTCSeconds();
         var weekday = tDate.getUTCDay();
-        var mm = String(month).padStart(2, '0');
-        var dd = String(day).padStart(2, '0');
+        var mm = pad2(month);
+        var dd = pad2(day);
         return {
           year: year,
           month: month,
@@ -567,85 +852,25 @@
       }
 
       function taipeiMs(year, month, day, hour, minute) {
-        return Date.UTC(year, month - 1, day, hour - 8, minute, 0);
+        return Date.UTC(year, month - 1, day, hour - 8, minute, 0, 0);
       }
 
-      function getScheduleForDate(dateKey, weekday) {
-        if (dateKey === FINAL_TEST_DATE) {
-          return {
-            key: 'final_test_1600',
-            sessionId: '2026-11-29_1600',
-            isOpenDay: true,
-            isFinalTest: true,
-            openHour: 16, openMin: 0,
-            closeHour: 16, closeMin: 5,
-            openSec: 16 * 3600,
-            closeSec: 16 * 3600 + 5 * 60,
-            openLabel: '16:00',
-            closeLabel: '16:05',
-            betMin: 16 * 60 + 5,       // 16:05
-            betMax: 17 * 60,           // 17:00
-            baselineMin: 16 * 60 + 15, // 16:15
-            defaultArr: 16 * 60 + 10,  // 16:10
-            defaultCls: 16 * 60 + 15,  // 16:15
-            summaryId: 'test_2026_11_29_1600'
-          };
-        }
-        if (weekday === 1 || weekday === 4 || weekday === 5) {
-          return {
-            key: 'regular',
-            sessionId: dateKey,
-            isOpenDay: true,
-            isFinalTest: false,
-            openHour: 12, openMin: 0,
-            closeHour: 12, closeMin: 50,
-            openSec: 12 * 3600,
-            closeSec: 12 * 3600 + 50 * 60,
-            openLabel: '12:00',
-            closeLabel: '12:50',
-            betMin: 12 * 60 + 50,
-            betMax: 13 * 60 + 45,
-            baselineMin: 13 * 60,
-            defaultArr: 13 * 60 + 5,
-            defaultCls: 13 * 60 + 15,
-            summaryId: 'summary'
-          };
-        }
-        return {
-          key: 'off',
-          sessionId: dateKey,
-          isOpenDay: false,
-          isFinalTest: false,
-          openHour: 12, openMin: 0,
-          closeHour: 12, closeMin: 50,
-          openSec: 12 * 3600,
-          closeSec: 12 * 3600 + 50 * 60,
-          openLabel: '12:00',
-          closeLabel: '12:50',
-          betMin: 12 * 60 + 50,
-          betMax: 13 * 60 + 45,
-          baselineMin: 13 * 60,
-          defaultArr: 13 * 60 + 5,
-          defaultCls: 13 * 60 + 15,
-          summaryId: 'summary'
-        };
+      function isOpenWeekday(w) {
+        return w === 1 || w === 4 || w === 5;
       }
 
-      function getNextOpenInfo(nowDate) {
-        var d = nowDate || new Date();
-        var nowMs = d.getTime();
-        var base = getTaipeiNow(d);
+      function getNextOpenInfo() {
+        var nowMs = getNowMs();
+        var base = getTaipeiNow(new Date(nowMs));
         var baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
         for (var i = 0; i <= 7; i++) {
           var cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
-          var sched = getScheduleForDate(cand.dateKey, cand.weekday);
-          if (!sched.isOpenDay) continue;
-          var openMs = taipeiMs(cand.year, cand.month, cand.day, sched.openHour, sched.openMin);
+          if (!isOpenWeekday(cand.weekday)) continue;
+          var openMs = taipeiMs(cand.year, cand.month, cand.day, 12, 0);
           if (openMs > nowMs) {
             var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
-            var tag = sched.isFinalTest ? '（最終測試）' : '';
             return {
-              label: prefix + WEEKDAY_ZH[cand.weekday] + ' ' + sched.openLabel + tag,
+              label: prefix + WEEKDAY_ZH[cand.weekday] + ' 12:00',
               diffMs: openMs - nowMs
             };
           }
@@ -653,29 +878,35 @@
         return { label: '星期一 12:00', diffMs: 0 };
       }
 
+      // =======================================================================
+      // FORMATTING, STORAGE & UI UTILITIES
+      // =======================================================================
+      function pad2(n) {
+        var s = String(Math.floor(Math.abs(Number(n) || 0)));
+        return s.length < 2 ? ('0' + s) : s;
+      }
+
       function fmtMin(m) {
         if (m === null || m === undefined || isNaN(Number(m))) return '--:--';
         var norm = ((Math.round(Number(m)) % 1440) + 1440) % 1440;
-        return String(Math.floor(norm / 60)).padStart(2, '0') + ':' + String(norm % 60).padStart(2, '0');
+        return pad2(Math.floor(norm / 60)) + ':' + pad2(norm % 60);
       }
 
       function fmtClock(sec) {
         var s = Math.max(0, Math.floor(sec));
-        return String(Math.floor(s / 3600) % 24).padStart(2, '0') + ':' +
-          String(Math.floor((s % 3600) / 60)).padStart(2, '0') + ':' +
-          String(s % 60).padStart(2, '0');
+        return pad2(Math.floor(s / 3600) % 24) + ':' + pad2(Math.floor((s % 3600) / 60)) + ':' + pad2(s % 60);
       }
 
       function fmtMMSS(sec) {
         var s = Math.max(0, Math.floor(sec));
-        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
       }
 
       function fmtCountdown(ms) {
         var sec = Math.max(0, Math.floor(ms / 1000));
-        var days = Math.floor(sec / 86400);
+        var d = Math.floor(sec / 86400);
         var hms = fmtClock(sec % 86400);
-        return days > 0 ? (days + '天 ' + hms) : hms;
+        return d > 0 ? (d + '天 ' + hms) : hms;
       }
 
       function accuracyPct(errMin) {
@@ -691,91 +922,58 @@
       function toast(msg, tone) {
         var box = document.getElementById('toast-container');
         if (!box) return;
-        var cls = {
-          success: 'bg-teal-700 text-white',
-          warn: 'bg-rose-600 text-white',
-          info: 'bg-slate-800 text-white'
-        }[tone || 'info'] || 'bg-slate-800 text-white';
-
+        var cls = tone === 'success' ? 'bg-teal-700 text-white'
+          : (tone === 'warn' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white');
         var el = document.createElement('div');
         el.className = 'pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-lg ' + cls + ' transition-all duration-200';
         el.textContent = msg;
         box.appendChild(el);
         setTimeout(function () {
           el.style.opacity = '0';
-          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 200);
-        }, 2400);
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 2200);
+      }
+
+      function safeGetLS(key) {
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
+      }
+
+      function safeSetLS(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (_) {}
       }
 
       function getDeviceFallbackId() {
-        var randId = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
-        try {
-          var id = window.localStorage.getItem('chem_device_id');
-          if (!id) {
-            id = randId;
-            window.localStorage.setItem('chem_device_id', id);
-          }
-          return id;
-        } catch (_) {
-          return randId;
+        var id = safeGetLS('chem_device_id');
+        if (!id) {
+          id = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+          safeSetLS('chem_device_id', id);
         }
+        return id;
       }
 
-      function withTimeout(promise, ms, label) {
-        return new Promise(function (resolve, reject) {
-          var done = false;
-          var t = setTimeout(function () {
-            if (done) return;
-            done = true;
-            var e = new Error(label + ' 逾時（超過 ' + Math.round(ms / 1000) + ' 秒）');
-            e.code = 'timeout';
-            reject(e);
-          }, ms);
-          promise.then(function (val) {
-            if (done) return;
-            done = true;
-            clearTimeout(t);
-            resolve(val);
-          }, function (err) {
-            if (done) return;
-            done = true;
-            clearTimeout(t);
-            reject(err);
-          });
-        });
+      function loadSavedProfile() {
+        var seat = safeGetLS('chem_last_seat');
+        var nick = safeGetLS('chem_last_nick');
+        return {
+          seat: seat ? Number(seat) : null,
+          nickname: nick || ''
+        };
       }
 
-      // =======================================================================
-      // FIRESTORE PATHS & TRANSACTION RETRY
-      // =======================================================================
-      function sessionDocRef(sessionId) {
-        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sessionId);
-      }
-      function betsColRef(sessionId) {
-        return fb.collection(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sessionId, 'bets');
-      }
-      function betSeatRef(sessionId, seat) {
-        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sessionId, 'bets', 'seat_' + seat);
-      }
-      function summaryDocRef(summaryId) {
-        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', summaryId);
+      function saveProfile(seat, nickname) {
+        if (seat) safeSetLS('chem_last_seat', String(seat));
+        var clean = String(nickname || '').trim();
+        if (clean && clean !== (seat + '號')) safeSetLS('chem_last_nick', clean);
       }
 
-      async function runTxWithRetry(txFn, maxAttempts) {
-        var attempts = maxAttempts || 4;
-        var lastErr = null;
-        for (var i = 0; i < attempts; i++) {
-          try {
-            return await withTimeout(fb.runTransaction(db, txFn), 15000, '雲端寫入');
-          } catch (err) {
-            lastErr = err;
-            var code = (err && err.code) || '';
-            var retryable = code === 'aborted' || code === 'failed-precondition' || code === 'unavailable' || code === 'timeout';
-            if (!retryable || i === attempts - 1) throw err;
-            await new Promise(function (r) { setTimeout(r, 150 + Math.random() * 280 * (i + 1)); });
-          }
+      function detectInAppBrowser() {
+        var ua = navigator.userAgent || '';
+        if (/Line\/|Instagram|FBAN|FBAV|MicroMessenger/i.test(ua)) {
+          var b = document.getElementById('inapp-browser-banner');
+          if (b) b.classList.remove('hidden');
         }
-        throw lastErr;
       }
 
       // =======================================================================
@@ -792,12 +990,11 @@
       }
 
       function getPhase(now) {
-        var t = now || getTaipeiNow();
-        var sched = getScheduleForDate(t.dateKey, t.weekday);
-        if (!sched.isOpenDay) return 'idle';
+        var n = now || getTaipeiNow();
+        if (!isOpenWeekday(n.weekday)) return 'idle';
         if (state.session && state.session.settled) return 'idle';
-        if (t.totalSec < sched.openSec) return 'idle';
-        if (t.totalSec < sched.closeSec && !isArrivedConfirmed()) return 'open';
+        if (n.totalSec < OPEN_SEC) return 'idle';
+        if (n.totalSec < CLOSE_SEC && !isArrivedConfirmed()) return 'open';
         return 'locked';
       }
 
@@ -809,45 +1006,98 @@
         return null;
       }
 
+      function getReportMap(type) {
+        if (!state.session) return null;
+        if (type === 'arrived') return state.session.arrReports || null;
+        if (type === 'classStart') return state.session.clsReports || null;
+        if (type === 'cancel') return state.session.cancelReports || null;
+        return null;
+      }
+
       function getReportCount(type) {
-        var map = state.session ? (type === 'arrived' ? state.session.arrReports : state.session.clsReports) : null;
+        var map = getReportMap(type);
         return map ? Object.keys(map).length : 0;
       }
 
+      function getReportLabels(type) {
+        var map = getReportMap(type);
+        if (!map) return [];
+        return Object.keys(map).map(function (uid) {
+          var item = map[uid];
+          return (item && item.label) ? item.label : '已回報同學';
+        });
+      }
+
       function hasVotedReport(type) {
-        if (!state.userId || !state.session) return false;
-        var map = type === 'arrived' ? state.session.arrReports : state.session.clsReports;
+        if (!state.userId) return false;
+        var map = getReportMap(type);
         return Boolean(map && map[state.userId]);
       }
 
-      function markSynced() {
-        clearTimeout(watchdogTimer);
-        state.retryCount = 0;
-        state.lastSyncAt = new Date();
-        state.cloudStatus = 'connected';
-        state.diagTip = '';
-        scheduleRender({ diag: true });
+      // =======================================================================
+      // ULTRA-STABLE TIME PICKER CONTROLLER (SLIDERS + STEPPER BUTTONS)
+      // Single source of truth in JS; never fights native browser drag gestures
+      // =======================================================================
+      function showConstraintHint() {
+        var hint = document.getElementById('constraint-hint');
+        if (!hint) return;
+        hint.style.opacity = '1';
+        clearTimeout(constraintTimer);
+        constraintTimer = setTimeout(function () {
+          hint.style.opacity = '0';
+        }, 1200);
       }
 
-      function logCloudError(src, err) {
-        var code = (err && err.code) || 'error';
-        var msg = (err && err.message) ? err.message : String(err);
-        if (window.console && console.error) console.error('[' + src + ']', err);
-        var tNow = getTaipeiNow();
-        state.errors.unshift('[' + fmtClock(tNow.totalSec) + '] ' + src + ' (' + code + '): ' + msg);
-        if (state.errors.length > 20) state.errors.pop();
+      function updateTimePickerUI(syncNativeArr, syncNativeCls) {
+        var arr = state.draftArrMin;
+        var cls = state.draftClsMin;
+        var span = BET_MAX - BET_MIN;
+        var arrPct = ((arr - BET_MIN) / span) * 100;
+        var clsPct = ((cls - BET_MIN) / span) * 100;
 
-        if (code === 'permission-denied') {
-          state.diagTip = '權限不足或 Firebase Rules 已過期，請檢查 Firestore Database → Rules 設定。';
-        } else if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
-          state.diagTip = '已自動切換裝置識別碼模式；如需 Firebase 匿名帳號，請在 Firebase Console 啟用 Anonymous 登入。';
-        } else if (code === 'resource-exhausted') {
-          state.diagTip = '今日 Firebase 免費額度已達上限，將於隔日自動重置。';
-        } else if (code === 'timeout' || code === 'unavailable' || code === 'sdk-load-failed') {
-          state.diagTip = '目前網路（例如校園 Wi-Fi 防火牆或訊號不穩）暫時無法連上 Google 雲端服務，系統會自動重試，也可點下方「重新連線」或先確認 Wi-Fi 認證頁是否登入。';
+        document.getElementById('readout-arrival').textContent = fmtMin(arr);
+        document.getElementById('readout-class').textContent = fmtMin(cls);
+        document.getElementById('fill-arrival').style.width = arrPct.toFixed(2) + '%';
+        document.getElementById('fill-class').style.width = clsPct.toFixed(2) + '%';
+
+        var sArr = document.getElementById('slider-arrival');
+        var sCls = document.getElementById('slider-class');
+        if (syncNativeArr && Number(sArr.value) !== arr) {
+          sArr.value = String(arr);
         }
-        state.cloudStatus = 'error';
-        scheduleRender({ diag: true });
+        if (syncNativeCls && Number(sCls.value) !== cls) {
+          sCls.value = String(cls);
+        }
+      }
+
+      function setArrivalMin(rawVal, fromSliderDrag) {
+        var next = Math.max(BET_MIN, Math.min(BET_MAX, Math.round(Number(rawVal) || DEFAULT_ARR)));
+        state.draftArrMin = next;
+        if (state.draftClsMin < next) {
+          state.draftClsMin = next;
+        }
+        // During native arrival slider drag, don't overwrite sArr.value mid-drag, DO sync sCls
+        updateTimePickerUI(!fromSliderDrag, true);
+      }
+
+      function setClassMin(rawVal, fromSliderDrag) {
+        var requested = Math.max(BET_MIN, Math.min(BET_MAX, Math.round(Number(rawVal) || DEFAULT_CLS)));
+        if (requested < state.draftArrMin) {
+          state.draftClsMin = state.draftArrMin;
+          showConstraintHint();
+        } else {
+          state.draftClsMin = requested;
+        }
+        // Never yank sCls.value backwards mid-drag on iOS/Android; snap cleanly on release/button
+        updateTimePickerUI(false, !fromSliderDrag);
+      }
+
+      function adjustTime(target, delta) {
+        if (target === 'arr') {
+          setArrivalMin(state.draftArrMin + delta, false);
+        } else {
+          setClassMin(state.draftClsMin + delta, false);
+        }
       }
 
       // =======================================================================
@@ -855,7 +1105,7 @@
       // =======================================================================
       function scheduleRender(flags) {
         for (var k in flags) {
-          if (Object.prototype.hasOwnProperty.call(flags, k)) pendingDirty[k] = flags[k];
+          if (Object.prototype.hasOwnProperty.call(flags, k)) pendingDirty[k] = Boolean(pendingDirty[k] || flags[k]);
         }
         if (rafPending) return;
         rafPending = true;
@@ -884,42 +1134,19 @@
       }
 
       // =======================================================================
-      // DYNAMIC FIREBASE LOADER & ALL-NETWORK CONNECTION ENGINE
+      // FIREBASE CONNECTION (CALLED ASYNCHRONOUSLY BY MODULE LOADER)
       // =======================================================================
-      async function loadFirebaseSDK() {
-        if (fb) return fb;
-        var base = 'https://www.gstatic.com/firebasejs/' + FIREBASE_SDK_VER + '/';
-        var lastErr = null;
-        for (var attempt = 0; attempt < 2; attempt++) {
-          try {
-            var mods = await withTimeout(Promise.all([
-              import(base + 'firebase-app.js'),
-              import(base + 'firebase-auth.js'),
-              import(base + 'firebase-firestore.js')
-            ]), 12000, '載入雲端元件');
-            fb = {
-              initializeApp: mods[0].initializeApp,
-              getApps: mods[0].getApps,
-              getAuth: mods[1].getAuth,
-              signInAnonymously: mods[1].signInAnonymously,
-              onAuthStateChanged: mods[1].onAuthStateChanged,
-              initializeFirestore: mods[2].initializeFirestore,
-              getFirestore: mods[2].getFirestore,
-              doc: mods[2].doc,
-              collection: mods[2].collection,
-              updateDoc: mods[2].updateDoc,
-              onSnapshot: mods[2].onSnapshot,
-              runTransaction: mods[2].runTransaction
-            };
-            return fb;
-          } catch (err) {
-            lastErr = err;
-            await new Promise(function (r) { setTimeout(r, 800); });
-          }
-        }
-        var wrapped = new Error((lastErr && lastErr.message) || '無法載入 Firebase SDK');
-        wrapped.code = 'sdk-load-failed';
-        throw wrapped;
+      function sessionDocRef(dateKey) {
+        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey);
+      }
+      function betsColRef(dateKey) {
+        return fb.collection(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey, 'bets');
+      }
+      function betSeatRef(dateKey, seat) {
+        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dateKey, 'bets', 'seat_' + seat);
+      }
+      function summaryDocRef() {
+        return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', 'summary');
       }
 
       function clearDataListeners() {
@@ -931,169 +1158,186 @@
         }
       }
 
+      function markSynced() {
+        clearTimeout(watchdogTimer);
+        state.retryCount = 0;
+        state.lastSyncAt = new Date(getNowMs());
+        state.cloudStatus = 'connected';
+        state.diagTip = '';
+        var banner = document.getElementById('fatal-error-banner');
+        if (banner && !banner.classList.contains('hidden')) banner.classList.add('hidden');
+        scheduleRender({ diag: true });
+      }
+
+      function logCloudError(src, err) {
+        var code = (err && err.code) ? err.code : 'error';
+        var msg = (err && err.message) ? err.message : String(err);
+        state.errors.unshift('[' + fmtClock(getTaipeiNow().totalSec) + '] ' + src + ' (' + code + '): ' + msg);
+        if (state.errors.length > 20) state.errors.pop();
+
+        if (code === 'permission-denied') {
+          state.diagTip = '權限不足：請確認 Firebase Firestore Rules 允許讀寫。';
+        } else if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
+          state.diagTip = '已改用本機裝置識別碼連線（無須匿名登入）。';
+        } else if (code === 'unavailable' || msg.indexOf('逾時') !== -1 || msg.indexOf('Failed to fetch') !== -1) {
+          state.diagTip = '目前網路（如學校 Wi-Fi）較慢或限制連線，系統將自動重試，也可嘗試切換行動網路。';
+        }
+        state.cloudStatus = 'error';
+        scheduleRender({ diag: true });
+      }
+
       function scheduleAutoRetry() {
         clearTimeout(retryTimer);
-        if (state.cloudStatus === 'connected') return;
+        if (state.retryCount >= 6) return;
+        var delay = Math.min(20000, 2500 * Math.pow(1.6, state.retryCount));
         state.retryCount += 1;
-        var delay = Math.min(30000, 4000 * state.retryCount);
         retryTimer = setTimeout(function () {
           if (state.cloudStatus !== 'connected') {
-            connectCloud();
+            if (fb) connectCloud();
+            else if (typeof window.__chemLoadFirebase === 'function') window.__chemLoadFirebase();
           }
         }, delay);
       }
 
-      async function connectCloud() {
-        if (connectingPromise) return connectingPromise;
-        connectingPromise = (async function () {
-          clearDataListeners();
-          clearTimeout(retryTimer);
-          if (authUnsub) { try { authUnsub(); } catch (_) {} authUnsub = null; }
-          state.diagTip = '';
-          state.cloudStatus = 'connecting';
-          scheduleRender({ diag: true });
-
-          try {
-            await loadFirebaseSDK();
-          } catch (err) {
-            logCloudError('SDK', err);
-            scheduleAutoRetry();
-            return;
-          }
-
-          var app, auth;
-          try {
-            var existing = fb.getApps();
-            app = null;
-            for (var i = 0; i < existing.length; i++) {
-              if (existing[i].name === 'chemteacherlate-v3') app = existing[i];
-            }
-            if (!app) app = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v3');
-            auth = fb.getAuth(app);
-
-            // Force standard HTTPS long-polling so campus Wi-Fi, strict proxies, 4G/5G & Safari ALL connect reliably
-            try {
-              db = fb.initializeFirestore(app, {
-                experimentalForceLongPolling: true,
-                useFetchStreams: false
-              });
-            } catch (_) {
-              db = fb.getFirestore(app);
-            }
-          } catch (err) {
-            logCloudError('Init', err);
-            scheduleAutoRetry();
-            return;
-          }
-
-          // Sign in anonymously with timeout; gracefully fall back to device ID if blocked/disabled
-          try {
-            var cred = await withTimeout(fb.signInAnonymously(auth), 10000, '匿名登入');
-            if (cred && cred.user && cred.user.uid) {
-              state.userId = cred.user.uid;
-              bindTodayListeners(true);
-            }
-          } catch (err) {
-            var code = (err && err.code) || '';
-            if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found' || code === 'timeout' || code === 'auth/network-request-failed') {
-              // Still bind Firestore using local device ID so campus networks blocking IdentityToolkit can still sync if rules allow
-              state.userId = getDeviceFallbackId();
-              if (code !== 'auth/operation-not-allowed' && code !== 'auth/configuration-not-found') {
-                logCloudError('AuthFallback', err);
-              }
-              bindTodayListeners(true);
-            } else {
-              logCloudError('Auth', err);
-              scheduleAutoRetry();
-              return;
-            }
-          }
-
-          authUnsub = fb.onAuthStateChanged(auth, function (user) {
-            if (!user) return;
-            if (state.userId !== user.uid) {
-              state.userId = user.uid;
-              bindTodayListeners(true);
-            }
-          }, function (err) {
-            logCloudError('AuthState', err);
+      function runTxWithRetry(txFn, maxAttempts) {
+        var tries = maxAttempts || 4;
+        var attempt = 0;
+        function step() {
+          return withTimeout(fb.runTransaction(db, txFn), 10000, '雲端同步').catch(function (err) {
+            var code = (err && err.code) ? err.code : '';
+            var retryable = code === 'aborted' || code === 'failed-precondition' || code === 'unavailable';
+            if (!retryable || attempt >= tries - 1) throw err;
+            attempt += 1;
+            var wait = 150 + Math.random() * 250 * attempt;
+            return new Promise(function (res) { setTimeout(res, wait); }).then(step);
           });
-        })();
-
-        try {
-          await connectingPromise;
-        } finally {
-          connectingPromise = null;
         }
+        return step();
+      }
+
+      function connectCloud() {
+        if (!fb) {
+          if (typeof window.__chemLoadFirebase === 'function') {
+            state.cloudStatus = 'connecting';
+            scheduleRender({ diag: true });
+            window.__chemLoadFirebase();
+          }
+          return;
+        }
+
+        clearDataListeners();
+        clearTimeout(retryTimer);
+        if (authUnsub) { try { authUnsub(); } catch (_) {} authUnsub = null; }
+        state.cloudStatus = 'connecting';
+        scheduleRender({ diag: true });
+
+        var app, auth;
+        try {
+          var existing = fb.getApps();
+          app = null;
+          for (var i = 0; i < existing.length; i++) {
+            if (existing[i].name === 'chemteacherlate-v3') { app = existing[i]; break; }
+          }
+          if (!app) app = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v3');
+
+          // Use browserLocal + inMemory persistence to avoid iOS Private Mode IndexedDB hangs
+          try {
+            auth = fb.initializeAuth(app, {
+              persistence: [fb.browserLocalPersistence, fb.inMemoryPersistence]
+            });
+          } catch (_) {
+            auth = fb.getAuth(app);
+          }
+
+          // Force Long Polling to bypass school Wi-Fi WebSocket blocks
+          try {
+            db = fb.initializeFirestore(app, {
+              experimentalForceLongPolling: true,
+              useFetchStreams: false
+            });
+          } catch (_) {
+            db = fb.getFirestore(app);
+          }
+        } catch (err) {
+          logCloudError('Init', err);
+          scheduleAutoRetry();
+          return;
+        }
+
+        withTimeout(fb.signInAnonymously(auth), 8000, '匿名驗證').then(function (cred) {
+          state.userId = (cred && cred.user && cred.user.uid) ? cred.user.uid : getDeviceFallbackId();
+          bindTodayListeners(true);
+        }).catch(function (err) {
+          var code = (err && err.code) ? err.code : '';
+          // Graceful fallback so restricted WebViews / disabled Anonymous Auth still work
+          state.userId = getDeviceFallbackId();
+          if (code !== 'auth/operation-not-allowed' && code !== 'auth/configuration-not-found') {
+            logCloudError('AuthFallback', err);
+          }
+          bindTodayListeners(true);
+        });
       }
 
       function bindTodayListeners(force) {
         if (!fb || !db || !state.userId) return;
         var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
-
-        if (!force && state.activeSessionId === sched.sessionId && state.activeSummaryId === sched.summaryId && dataUnsubs.length) {
-          return;
-        }
+        if (!force && state.activeDateKey === now.dateKey && dataUnsubs.length) return;
 
         clearDataListeners();
         state.activeDateKey = now.dateKey;
-        state.activeSessionId = sched.sessionId;
-        state.activeSummaryId = sched.summaryId;
         state.session = null;
         state.betsToday = [];
         state.lastSeatSig = '';
         state.lastBetsSig = '';
         state.lastProbSig = '';
 
-        applyScheduleToSliders(sched);
-        scheduleRender({ clock: true, bets: true, reports: true, probs: true, diag: true });
-
-        // Watchdog: if no initial snapshot arrives within 12s, mark as slow so user can retry or inspect
-        clearTimeout(watchdogTimer);
-        var syncBefore = state.lastSyncAt ? state.lastSyncAt.getTime() : 0;
         watchdogTimer = setTimeout(function () {
-          var syncAfter = state.lastSyncAt ? state.lastSyncAt.getTime() : 0;
-          if (syncAfter === syncBefore && state.cloudStatus !== 'connected') {
+          if (state.cloudStatus === 'connecting') {
             state.cloudStatus = 'slow';
-            state.diagTip = '連線回應較慢，可能受限於目前 Wi-Fi（如學校網路需先登入網頁認證或封鎖部分連線），請點「重新連線」或改用行動網路。';
+            state.diagTip = '網路回應較慢（常見於學校 Wi-Fi），正在維持背景重試。';
             scheduleRender({ diag: true });
           }
-        }, 12000);
+        }, 7000);
 
+        scheduleRender({ clock: true, bets: true, reports: true, probs: true, diag: true });
         var todayKey = now.dateKey;
-        var sessionId = sched.sessionId;
-        var summaryId = sched.summaryId;
 
         // 1. Today's session doc
-        dataUnsubs.push(fb.onSnapshot(sessionDocRef(sessionId), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(sessionDocRef(todayKey), function (snap) {
           var incoming = snap.exists() ? snap.data() : null;
           state.session = incoming;
 
           var nowArr = (incoming && incoming.arrivalConfirmedMin !== undefined) ? incoming.arrivalConfirmedMin : null;
           var nowCls = (incoming && incoming.classConfirmedMin !== undefined) ? incoming.classConfirmedMin : null;
+          var nowCancelled = Boolean(incoming && incoming.cancelled);
 
-          if (!tracker.initDone || tracker.sessionId !== sessionId) {
+          if (!tracker.initDone || tracker.dateKey !== todayKey) {
             tracker.initDone = true;
-            tracker.sessionId = sessionId;
+            tracker.dateKey = todayKey;
             tracker.arrivedMin = nowArr;
             tracker.classMin = nowCls;
+            tracker.cancelled = nowCancelled;
           } else {
-            if (tracker.classMin === null && nowCls !== null) {
-              openSettlementModal('classStart', incoming);
-            } else if (tracker.arrivedMin === null && nowArr !== null) {
-              state.probTab = 'class';
-              openSettlementModal('arrived', incoming);
+            if (!tracker.cancelled && nowCancelled) {
+              toast('🚫 已滿 3 人確認今日無課／流局', 'info');
+            } else if (!nowCancelled) {
+              if (tracker.classMin === null && nowCls !== null) {
+                openSettlementModal('classStart', incoming);
+              } else if (tracker.arrivedMin === null && nowArr !== null) {
+                state.probTab = 'class';
+                openSettlementModal('arrived', incoming);
+              }
             }
             tracker.arrivedMin = nowArr;
             tracker.classMin = nowCls;
+            tracker.cancelled = nowCancelled;
           }
 
-          if (incoming && incoming.settled && !incoming.summarySynced) {
+          if (incoming && incoming.settled && !incoming.cancelled && !incoming.summarySynced) {
             clearTimeout(healTimer);
             healTimer = setTimeout(function () {
-              if (state.session && state.session.settled && !state.session.summarySynced) {
-                syncSummaryAfterSettlement(sessionId, todayKey, summaryId, state.session);
+              if (state.session && state.session.settled && !state.session.cancelled && !state.session.summarySynced) {
+                syncSummaryAfterSettlement(todayKey, state.session);
               }
             }, 1500 + Math.random() * 2500);
           }
@@ -1105,8 +1349,8 @@
           scheduleAutoRetry();
         }));
 
-        // 2. Today's bets subcollection
-        dataUnsubs.push(fb.onSnapshot(betsColRef(sessionId), function (snap) {
+        // 2. Today's bets subcollection (max 38 docs)
+        dataUnsubs.push(fb.onSnapshot(betsColRef(todayKey), function (snap) {
           var list = [];
           snap.forEach(function (d) {
             var v = d.data();
@@ -1118,10 +1362,11 @@
           scheduleRender({ bets: true, probs: true, lb: true });
         }, function (err) {
           logCloudError('BetsSnap', err);
+          scheduleAutoRetry();
         }));
 
-        // 3. Compact summary doc
-        dataUnsubs.push(fb.onSnapshot(summaryDocRef(summaryId), function (snap) {
+        // 3. Single compact summary doc
+        dataUnsubs.push(fb.onSnapshot(summaryDocRef(), function (snap) {
           var data = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
           state.summary = {
             leaderboard: data.leaderboard || {},
@@ -1132,64 +1377,107 @@
           scheduleRender({ lb: true, chart: true, probs: true });
         }, function (err) {
           logCloudError('SummarySnap', err);
+          scheduleAutoRetry();
         }));
       }
 
+      // Bridge called when <script type="module"> finishes loading Firebase SDK
+      window.__chemOnFirebaseReady = function (api) {
+        fb = api;
+        connectCloud();
+      };
+      window.__chemOnFirebaseFail = function (err) {
+        logCloudError('SDKLoad', err);
+        scheduleAutoRetry();
+      };
+
       // =======================================================================
-      // ATOMIC ACTIONS
+      // ATOMIC CLOUD ACTIONS (BET / EDIT / REAL-NAME REPORT / WITHDRAW / CANCEL)
       // =======================================================================
-      async function submitBet(seat, nickname, arrivalMin, classMin) {
+      function submitBet(seat, nickname, arrivalMin, classMin, isEdit) {
+        if (state.practiceMode) {
+          toast('目前為練習模式，週一／四／五 12:00 開盤後才可正式送出', 'info');
+          return;
+        }
         if (!fb || !db || !state.userId) {
           toast('尚未完成雲端連線，正在嘗試重連...', 'warn');
           connectCloud();
           return;
         }
         var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
         if (state.submittingBet || getPhase(now) !== 'open') {
           toast('目前已非開盤下注時段', 'warn');
           return;
         }
-        if (getMyBet()) {
-          toast('每人每場限下注一次', 'warn');
+        var existingMine = getMyBet();
+        if (!isEdit && existingMine) {
+          toast('每人每場限下注一次，可點「修改」調整時間', 'warn');
+          return;
+        }
+        if (isEdit && (!existingMine || Number(existingMine.seat) !== Number(seat))) {
+          toast('無法修改其他座號的預測', 'warn');
           return;
         }
 
         state.submittingBet = true;
         var btn = document.getElementById('btn-submit-bet');
         btn.disabled = true;
-        btn.textContent = '送出中...';
+        btn.textContent = isEdit ? '儲存中...' : '送出中...';
 
-        try {
-          var ref = betSeatRef(sched.sessionId, seat);
-          await runTxWithRetry(async function (tx) {
-            var snap = await tx.get(ref);
-            if (snap.exists()) throw new Error('SEAT_TAKEN');
-            tx.set(ref, {
-              seat: Number(seat),
-              nickname: nickname,
-              arrivalMin: Number(arrivalMin),
-              classMin: Math.max(Number(arrivalMin), Number(classMin)),
-              actorId: state.userId,
-              createdAt: Date.now()
-            });
+        var targetSeat = isEdit ? Number(existingMine.seat) : Number(seat);
+        var ref = betSeatRef(now.dateKey, targetSeat);
+        var safeArr = Math.max(BET_MIN, Math.min(BET_MAX, Number(arrivalMin)));
+        var safeCls = Math.max(safeArr, Math.min(BET_MAX, Number(classMin)));
+
+        runTxWithRetry(function (tx) {
+          return tx.get(ref).then(function (snap) {
+            if (isEdit) {
+              if (!snap.exists() || snap.data().actorId !== state.userId) {
+                throw new Error('EDIT_DENIED');
+              }
+              var prev = snap.data();
+              tx.set(ref, Object.assign({}, prev, {
+                nickname: nickname,
+                arrivalMin: safeArr,
+                classMin: safeCls,
+                updatedAt: getNowMs()
+              }));
+            } else {
+              if (snap.exists()) throw new Error('SEAT_TAKEN');
+              tx.set(ref, {
+                seat: targetSeat,
+                nickname: nickname,
+                arrivalMin: safeArr,
+                classMin: safeCls,
+                actorId: state.userId,
+                createdAt: getNowMs()
+              });
+            }
           });
-          toast('✅ ' + seat + '號 ' + nickname + ' 下注完成', 'success');
-        } catch (err) {
+        }).then(function () {
+          saveProfile(targetSeat, nickname);
+          state.editingBet = false;
+          toast(isEdit
+            ? ('✏️ ' + targetSeat + '號 預測時間已更新')
+            : ('✅ ' + targetSeat + '號 ' + nickname + ' 下注完成'), 'success');
+          scheduleRender({ bets: true });
+        }).catch(function (err) {
           if (err && err.message === 'SEAT_TAKEN') {
             toast(seat + ' 號已被其他同學下注，請換座號', 'warn');
+          } else if (err && err.message === 'EDIT_DENIED') {
+            toast('無法驗證原下注裝置，修改失敗', 'warn');
           } else {
             logCloudError('SubmitBet', err);
-            toast('下注失敗，請檢查網路後再試', 'warn');
+            toast('送出失敗，請檢查網路後再試', 'warn');
           }
-        } finally {
+        }).finally(function () {
           state.submittingBet = false;
           btn.disabled = false;
-          btn.textContent = '送出預測';
-        }
+          btn.textContent = state.editingBet ? '儲存修改' : '送出預測';
+        });
       }
 
-      async function submitReport(type) {
+      function submitReport(type) {
         if (!fb || !db || !state.userId || state.submittingReport) {
           if (!db) {
             toast('尚未完成雲端連線，正在重連...', 'warn');
@@ -1198,10 +1486,8 @@
           return;
         }
         var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
-
         if (getPhase(now) !== 'locked') {
-          toast(sched.closeLabel + ' 封盤後才可回報', 'warn');
+          toast('12:50 封盤後才可回報', 'warn');
           return;
         }
         if (type === 'classStart' && !isArrivedConfirmed()) {
@@ -1209,46 +1495,73 @@
           return;
         }
         if ((type === 'arrived' && isArrivedConfirmed()) || (type === 'classStart' && isClassConfirmed())) return;
-        if (hasVotedReport(type)) {
-          toast('你已經回報過囉', 'warn');
+
+        var myBet = getMyBet();
+        if (!myBet && state.betsToday.length >= 3) {
+          toast('為防惡搞，僅限本場已下注同學回報', 'warn');
           return;
         }
+        var voterLabel = myBet ? (myBet.seat + '號 ' + myBet.nickname) : '未下注同學';
 
         state.submittingReport = true;
-        try {
-          var sessionId = sched.sessionId;
-          var dateKey = now.dateKey;
-          var currentMin = Math.max(sched.betMin, now.totalMin);
-          var sRef = sessionDocRef(sessionId);
+        var dateKey = now.dateKey;
+        var currentMin = Math.max(BET_MIN, now.totalMin);
+        var sRef = sessionDocRef(dateKey);
 
-          var outcome = await runTxWithRetry(async function (tx) {
-            var snap = await tx.get(sRef);
+        runTxWithRetry(function (tx) {
+          return tx.get(sRef).then(function (snap) {
             var base = snap.exists() ? snap.data() : {
-              sessionId: sessionId,
               dateKey: dateKey,
               weekday: now.weekday,
-              isFinalTest: sched.isFinalTest,
               arrReports: {},
               clsReports: {},
+              cancelReports: {},
               arrivalConfirmedMin: null,
               classConfirmedMin: null,
               settled: false,
+              cancelled: false,
               summarySynced: false
             };
+
+            if (base.settled || base.cancelled) return { status: 'already_settled' };
+
+            if (type === 'cancel') {
+              var cancelReports = Object.assign({}, base.cancelReports || {});
+              if (cancelReports[state.userId]) {
+                delete cancelReports[state.userId];
+                tx.set(sRef, Object.assign({}, base, { cancelReports: cancelReports, updatedAt: getNowMs() }));
+                return { status: 'withdrawn', count: Object.keys(cancelReports).length };
+              }
+              cancelReports[state.userId] = { at: getNowMs(), label: voterLabel };
+              var canCount = Object.keys(cancelReports).length;
+              var isCan = canCount >= 3;
+              tx.set(sRef, Object.assign({}, base, {
+                cancelReports: cancelReports,
+                cancelled: isCan,
+                settled: isCan,
+                summarySynced: isCan ? true : Boolean(base.summarySynced),
+                updatedAt: getNowMs()
+              }));
+              return { status: isCan ? 'confirmed_cancel' : 'voted', count: canCount };
+            }
 
             if (type === 'arrived') {
               if (base.arrivalConfirmedMin !== null && base.arrivalConfirmedMin !== undefined) {
                 return { status: 'already_confirmed' };
               }
               var arrReports = Object.assign({}, base.arrReports || {});
-              if (arrReports[state.userId]) return { status: 'already_voted' };
-              arrReports[state.userId] = { clockMin: currentMin, at: Date.now() };
+              if (arrReports[state.userId]) {
+                delete arrReports[state.userId];
+                tx.set(sRef, Object.assign({}, base, { arrReports: arrReports, updatedAt: getNowMs() }));
+                return { status: 'withdrawn', count: Object.keys(arrReports).length };
+              }
+              arrReports[state.userId] = { clockMin: currentMin, at: getNowMs(), label: voterLabel };
               var count = Object.keys(arrReports).length;
               var confirmed = count >= 3 ? currentMin : null;
               tx.set(sRef, Object.assign({}, base, {
                 arrReports: arrReports,
                 arrivalConfirmedMin: confirmed,
-                updatedAt: Date.now()
+                updatedAt: getNowMs()
               }));
               return { status: confirmed !== null ? 'confirmed_arrived' : 'voted', count: count };
             } else {
@@ -1259,8 +1572,12 @@
                 return { status: 'already_confirmed' };
               }
               var clsReports = Object.assign({}, base.clsReports || {});
-              if (clsReports[state.userId]) return { status: 'already_voted' };
-              clsReports[state.userId] = { clockMin: currentMin, at: Date.now() };
+              if (clsReports[state.userId]) {
+                delete clsReports[state.userId];
+                tx.set(sRef, Object.assign({}, base, { clsReports: clsReports, updatedAt: getNowMs() }));
+                return { status: 'withdrawn', count: Object.keys(clsReports).length };
+              }
+              clsReports[state.userId] = { clockMin: currentMin, at: getNowMs(), label: voterLabel };
               var cCount = Object.keys(clsReports).length;
               var effArr = Number(base.arrivalConfirmedMin);
               var cConfirmed = cCount >= 3 ? Math.max(effArr, currentMin) : null;
@@ -1269,57 +1586,70 @@
                 arrivalConfirmedMin: effArr,
                 classConfirmedMin: cConfirmed,
                 settled: cConfirmed !== null,
+                cancelled: false,
                 summarySynced: false,
-                updatedAt: Date.now()
+                updatedAt: getNowMs()
               });
               tx.set(sRef, updated);
               return { status: cConfirmed !== null ? 'confirmed_class' : 'voted', count: cCount, settledDoc: cConfirmed !== null ? updated : null };
             }
           });
-
-          if (outcome.status === 'already_confirmed') {
+        }).then(function (outcome) {
+          if (outcome.status === 'already_settled') {
+            toast('本場已結算完成', 'info');
+          } else if (outcome.status === 'already_confirmed') {
             toast('已滿 3 人確認完成', 'info');
-          } else if (outcome.status === 'already_voted') {
-            toast('你已經回報過囉', 'warn');
+          } else if (outcome.status === 'withdrawn') {
+            toast('已撤回回報 (' + outcome.count + '/3)', 'info');
           } else if (outcome.status === 'need_arrival') {
             toast('請先完成「老師來了」3 人確認', 'warn');
+          } else if (outcome.status === 'confirmed_cancel') {
+            toast('🚫 已滿 3 人確認今日無課／流局', 'info');
           } else if (outcome.status === 'confirmed_arrived') {
             toast('🚪 滿 3 人確認！已鎖定到教室時間', 'success');
           } else if (outcome.status === 'confirmed_class') {
             toast('📖 滿 3 人確認！本場已完成最終結算', 'success');
-            if (outcome.settledDoc) {
-              await syncSummaryAfterSettlement(sessionId, dateKey, sched.summaryId, outcome.settledDoc);
-            }
+            if (outcome.settledDoc) syncSummaryAfterSettlement(dateKey, outcome.settledDoc);
           } else {
-            toast(type === 'arrived'
-              ? ('🚪 已回報「老師來了」(' + outcome.count + '/3)')
-              : ('📖 已回報「老師開始上課了」(' + outcome.count + '/3)'), 'success');
+            var lbl = type === 'arrived' ? '🚪 已回報「老師來了」'
+              : (type === 'classStart' ? '📖 已回報「老師開始上課了」' : '🚫 已回報「今日無課／流局」');
+            toast(lbl + ' (' + outcome.count + '/3)', 'success');
           }
-        } catch (err) {
+        }).catch(function (err) {
           logCloudError('SubmitReport', err);
           toast('回報失敗，請檢查連線狀態', 'warn');
-        } finally {
+        }).finally(function () {
           state.submittingReport = false;
-        }
+        });
       }
 
-      async function syncSummaryAfterSettlement(sessionId, dateKey, summaryId, settledDoc) {
-        if (!fb || !db || !settledDoc || !settledDoc.settled) return;
-        try {
-          var sumRef = summaryDocRef(summaryId);
-          var arrMin = Number(settledDoc.arrivalConfirmedMin);
-          var clsMin = Number(settledDoc.classConfirmedMin);
-          var shortLabel = dateKey.slice(5, 7) + '/' + dateKey.slice(8, 10);
-          var weekday = Number(settledDoc.weekday !== undefined ? settledDoc.weekday : getTaipeiNow().weekday);
-          var betsSnapshot = state.betsToday.slice();
+      function syncSummaryAfterSettlement(dateKey, settledDoc) {
+        if (!fb || !db || !settledDoc || !settledDoc.settled || settledDoc.cancelled) return;
+        var sumRef = summaryDocRef();
+        var arrMin = Number(settledDoc.arrivalConfirmedMin);
+        var clsMin = Number(settledDoc.classConfirmedMin);
+        var shortLabel = dateKey.slice(5, 7) + '/' + dateKey.slice(8, 10);
+        var weekday = Number(settledDoc.weekday !== undefined ? settledDoc.weekday : getTaipeiNow().weekday);
+        var betsSnapshot = state.betsToday.slice();
 
-          await runTxWithRetry(async function (tx) {
-            var snap = await tx.get(sumRef);
+        var rankedToday = betsSnapshot.map(function (b) {
+          var arrErr = Math.abs(Number(b.arrivalMin) - arrMin);
+          var clsErr = Math.abs(Number(b.classMin) - clsMin);
+          return { seat: Number(b.seat), nickname: b.nickname || (b.seat + '號'), avgErr: (arrErr + clsErr) / 2 };
+        }).sort(function (a, b) { return a.avgErr - b.avgErr || a.seat - b.seat; });
+
+        var top5Seats = {};
+        for (var ri = 0; ri < Math.min(5, rankedToday.length); ri++) {
+          top5Seats[String(rankedToday[ri].seat)] = true;
+        }
+        var topWinnerLabel = rankedToday.length ? (rankedToday[0].seat + '號 ' + rankedToday[0].nickname) : '';
+
+        runTxWithRetry(function (tx) {
+          return tx.get(sumRef).then(function (snap) {
             var cur = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
             var history = Array.isArray(cur.history) ? cur.history.slice() : [];
-
             for (var hi = 0; hi < history.length; hi++) {
-              if (history[hi].d === sessionId) return;
+              if (history[hi].d === dateKey) return;
             }
 
             var leaderboard = Object.assign({}, cur.leaderboard || {});
@@ -1336,7 +1666,9 @@
                 clsErr: 0,
                 arrScore: 0,
                 clsScore: 0,
-                allScore: 0
+                allScore: 0,
+                exactHits: 0,
+                top5Streak: 0
               };
               leaderboard[seatKey] = {
                 seat: Number(b.seat),
@@ -1346,80 +1678,45 @@
                 clsErr: prev.clsErr + clsErr,
                 arrScore: prev.arrScore + accuracyPct(arrErr),
                 clsScore: prev.clsScore + accuracyPct(clsErr),
-                allScore: prev.allScore + accuracyPct((arrErr + clsErr) / 2)
+                allScore: prev.allScore + accuracyPct((arrErr + clsErr) / 2),
+                exactHits: (prev.exactHits || 0) + ((arrErr === 0 || clsErr === 0) ? 1 : 0),
+                top5Streak: top5Seats[seatKey] ? ((prev.top5Streak || 0) + 1) : 0
               };
             }
 
-            history.push({ d: sessionId, l: shortLabel, w: weekday, a: arrMin, c: clsMin });
+            history.push({ d: dateKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: topWinnerLabel });
             var trimmed = history.length > MAX_HISTORY_KEEP ? history.slice(-MAX_HISTORY_KEEP) : history;
-            tx.set(sumRef, { leaderboard: leaderboard, history: trimmed, updatedAt: Date.now() });
+            tx.set(sumRef, { leaderboard: leaderboard, history: trimmed, updatedAt: getNowMs() });
           });
-
-          fb.updateDoc(sessionDocRef(sessionId), { summarySynced: true }).catch(function () {});
-        } catch (err) {
+        }).then(function () {
+          fb.updateDoc(sessionDocRef(dateKey), { summarySynced: true }).catch(function () {});
+        }).catch(function (err) {
           logCloudError('SyncSummary', err);
-        }
+        });
       }
 
       // =======================================================================
-      // FORM & SLIDERS
+      // FORM INITIALIZATION & EDIT MODE
       // =======================================================================
-      function paintSlider(el, color) {
-        var span = Number(el.max) - Number(el.min);
-        var pct = span > 0 ? ((Number(el.value) - Number(el.min)) / span) * 100 : 0;
-        el.style.background = 'linear-gradient(to right, ' + color + ' 0%, ' + color + ' ' + pct + '%, #e2e8f0 ' + pct + '%, #e2e8f0 100%)';
+      function enterEditBetMode() {
+        var myBet = getMyBet();
+        if (!myBet || getPhase() !== 'open') return;
+        state.editingBet = true;
+        document.getElementById('seat-select').value = String(myBet.seat);
+        document.getElementById('nickname-input').value = myBet.nickname === (myBet.seat + '號') ? '' : myBet.nickname;
+        state.draftArrMin = Math.max(BET_MIN, Math.min(BET_MAX, Number(myBet.arrivalMin)));
+        state.draftClsMin = Math.max(state.draftArrMin, Math.min(BET_MAX, Number(myBet.classMin)));
+        updateTimePickerUI(true, true);
+        scheduleRender({ bets: true });
       }
 
-      function syncSlidersUI() {
-        var sArr = document.getElementById('slider-arrival');
-        var sCls = document.getElementById('slider-class');
-        var arr = Number(sArr.value);
-        var cls = Number(sCls.value);
-        if (cls < arr) {
-          cls = arr;
-          sCls.value = String(cls);
-        }
-        document.getElementById('readout-arrival').textContent = fmtMin(arr);
-        document.getElementById('readout-class').textContent = fmtMin(cls);
-        paintSlider(sArr, '#0f766e');
-        paintSlider(sCls, '#d97706');
-      }
-
-      function applyScheduleToSliders(sched) {
-        if (state.lastSliderSchedKey === sched.key) return;
-        state.lastSliderSchedKey = sched.key;
-
-        var sArr = document.getElementById('slider-arrival');
-        var sCls = document.getElementById('slider-class');
-        var mid = Math.round((sched.betMin + sched.betMax) / 2);
-
-        sArr.min = String(sched.betMin);
-        sArr.max = String(sched.betMax);
-        sArr.value = String(sched.defaultArr);
-
-        sCls.min = String(sched.betMin);
-        sCls.max = String(sched.betMax);
-        sCls.value = String(sched.defaultCls);
-
-        document.getElementById('arr-tick-min').textContent = fmtMin(sched.betMin);
-        document.getElementById('arr-tick-mid').textContent = fmtMin(mid);
-        document.getElementById('arr-tick-max').textContent = fmtMin(sched.betMax);
-        document.getElementById('cls-tick-min').textContent = fmtMin(sched.betMin);
-        document.getElementById('cls-tick-mid').textContent = fmtMin(mid);
-        document.getElementById('cls-tick-max').textContent = fmtMin(sched.betMax);
-
-        document.getElementById('open-test-badge').classList.toggle('hidden', !sched.isFinalTest);
-        document.getElementById('my-bet-lock-hint').textContent = '每人每場限下注一次，' + sched.closeLabel + ' 封盤後自動顯示即時勝率與回報按鈕';
-
-        syncSlidersUI();
+      function exitEditBetMode() {
+        state.editingBet = false;
+        scheduleRender({ bets: true });
       }
 
       function initForm() {
         var seatSel = document.getElementById('seat-select');
-        var sArr = document.getElementById('slider-arrival');
-        var sCls = document.getElementById('slider-class');
-        var hint = document.getElementById('constraint-hint');
-
         seatSel.innerHTML = '';
         for (var i = 1; i <= 38; i++) {
           var opt = document.createElement('option');
@@ -1428,73 +1725,86 @@
           seatSel.appendChild(opt);
         }
 
-        function showHint() {
-          hint.style.opacity = '1';
-          clearTimeout(constraintTimer);
-          constraintTimer = setTimeout(function () { hint.style.opacity = '0'; }, 1200);
+        var saved = loadSavedProfile();
+        if (saved.seat && saved.seat >= 1 && saved.seat <= 38) seatSel.value = String(saved.seat);
+        if (saved.nickname) document.getElementById('nickname-input').value = saved.nickname;
+
+        var sArr = document.getElementById('slider-arrival');
+        var sCls = document.getElementById('slider-class');
+
+        // Smooth native slider events: never fight active finger drag on iOS/Android
+        sArr.addEventListener('input', function () { setArrivalMin(sArr.value, true); });
+        sArr.addEventListener('change', function () { setArrivalMin(sArr.value, false); });
+
+        sCls.addEventListener('input', function () { setClassMin(sCls.value, true); });
+        sCls.addEventListener('change', function () { setClassMin(sCls.value, false); });
+        // Ensure visual thumb snaps back to clamped value immediately on finger lift
+        sCls.addEventListener('touchend', function () { updateTimePickerUI(false, true); }, { passive: true });
+        sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true); });
+
+        // Crisp stepper buttons (−5, −1, +1, +5) using click + touch-action:manipulation
+        var stepBtns = document.querySelectorAll('.step-btn');
+        for (var j = 0; j < stepBtns.length; j++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var target = btn.getAttribute('data-target');
+              var delta = Number(btn.getAttribute('data-delta'));
+              adjustTime(target, delta);
+            });
+          })(stepBtns[j]);
         }
-
-        sArr.addEventListener('input', syncSlidersUI);
-        sArr.addEventListener('change', syncSlidersUI);
-        sCls.addEventListener('input', function () {
-          if (Number(sCls.value) < Number(sArr.value)) showHint();
-          syncSlidersUI();
-        });
-        sCls.addEventListener('change', syncSlidersUI);
-
-        document.getElementById('btn-arr-minus').addEventListener('click', function () {
-          sArr.value = String(Math.max(Number(sArr.min), Number(sArr.value) - 1));
-          syncSlidersUI();
-        });
-        document.getElementById('btn-arr-plus').addEventListener('click', function () {
-          sArr.value = String(Math.min(Number(sArr.max), Number(sArr.value) + 1));
-          syncSlidersUI();
-        });
-        document.getElementById('btn-cls-minus').addEventListener('click', function () {
-          if (Number(sCls.value) <= Number(sArr.value)) { showHint(); return; }
-          sCls.value = String(Number(sCls.value) - 1);
-          syncSlidersUI();
-        });
-        document.getElementById('btn-cls-plus').addEventListener('click', function () {
-          sCls.value = String(Math.min(Number(sCls.max), Number(sCls.value) + 1));
-          syncSlidersUI();
-        });
 
         document.getElementById('bet-form').addEventListener('submit', function (e) {
           e.preventDefault();
           var seat = Number(seatSel.value);
           var nick = document.getElementById('nickname-input').value.trim() || (seat + '號');
-          submitBet(seat, nick, Number(sArr.value), Math.max(Number(sArr.value), Number(sCls.value)));
+          submitBet(seat, nick, state.draftArrMin, state.draftClsMin, state.editingBet);
         });
 
-        var now = getTaipeiNow();
-        applyScheduleToSliders(getScheduleForDate(now.dateKey, now.weekday));
+        document.getElementById('btn-edit-bet').addEventListener('click', enterEditBetMode);
+        document.getElementById('btn-cancel-edit').addEventListener('click', exitEditBetMode);
+
+        updateTimePickerUI(true, true);
       }
 
       function syncSeats() {
         var taken = state.betsToday.map(function (b) { return Number(b.seat); });
-        var sig = (state.activeSessionId || '') + ':' + taken.join(',');
+        var myBet = getMyBet();
+        var sig = (state.activeDateKey || '') + ':' + taken.join(',') + ':' + (state.editingBet ? '1' : '0') + ':' + (myBet ? myBet.seat : '');
         if (sig === state.lastSeatSig) return;
         state.lastSeatSig = sig;
 
         var takenSet = {};
         for (var t = 0; t < taken.length; t++) takenSet[taken[t]] = true;
         var sel = document.getElementById('seat-select');
+        var saved = loadSavedProfile();
         var firstFree = null;
 
         for (var i = 0; i < sel.options.length; i++) {
           var opt = sel.options[i];
           var s = Number(opt.value);
-          var busy = Boolean(takenSet[s]);
+          var isMySeat = Boolean(myBet && Number(myBet.seat) === s);
+          var busy = !state.practiceMode && Boolean(takenSet[s]) && !(state.editingBet && isMySeat);
           opt.disabled = busy;
           opt.textContent = busy ? (s + ' 號（已下注）') : (s + ' 號');
           if (!busy && firstFree === null) firstFree = String(s);
         }
-        if (takenSet[Number(sel.value)] && firstFree !== null) sel.value = firstFree;
+
+        if (state.editingBet && myBet) {
+          sel.value = String(myBet.seat);
+          sel.disabled = true;
+        } else {
+          sel.disabled = false;
+          if (saved.seat && !takenSet[saved.seat] && !myBet) {
+            sel.value = String(saved.seat);
+          } else if (!state.practiceMode && takenSet[Number(sel.value)] && firstFree !== null) {
+            sel.value = firstFree;
+          }
+        }
       }
 
       // =======================================================================
-      // SETTLEMENT MODAL & CONFETTI
+      // SETTLEMENT POPUP & CONFETTI
       // =======================================================================
       function launchConfetti() {
         var canvas = document.getElementById('confetti-canvas');
@@ -1506,9 +1816,9 @@
 
         var colors = ['#0f766e', '#d97706', '#0ea5e9', '#10b981', '#f43f5e'];
         var list = [];
-        for (var i = 0; i < 48; i++) {
+        for (var i = 0; i < 42; i++) {
           var a = Math.random() * Math.PI * 2;
-          var v = 3 + Math.random() * 7;
+          var v = 3 + Math.random() * 6.5;
           list.push({
             x: canvas.width / 2,
             y: canvas.height * 0.4,
@@ -1572,19 +1882,20 @@
           var err = isArr
             ? Math.abs(Number(b.arrivalMin) - arrMin)
             : (Math.abs(Number(b.arrivalMin) - arrMin) + Math.abs(Number(b.classMin) - clsMin)) / 2;
-          return Object.assign({}, b, { err: err, acc: accuracyPct(err) });
+          return { seat: b.seat, nickname: b.nickname, err: err, acc: accuracyPct(err) };
         }).sort(function (a, b) { return a.err - b.err || a.seat - b.seat; });
 
         var meHtml = '<div class="rounded-xl bg-slate-50 border border-slate-200 py-2.5 px-3 text-xs font-bold text-slate-500">本裝置本場未下注</div>';
         if (myBet) {
           var idx = -1;
-          for (var k = 0; k < ranked.length; k++) {
-            if (ranked[k].seat === myBet.seat) { idx = k; break; }
+          for (var i = 0; i < ranked.length; i++) {
+            if (Number(ranked[i].seat) === Number(myBet.seat)) { idx = i; break; }
           }
           if (idx >= 0) {
             var me = ranked[idx];
-            var beaten = ranked.filter(function (r) { return r.err > me.err; }).length;
-            var beat = bets.length > 1 ? Math.round((beaten / (bets.length - 1)) * 100) : 100;
+            var worse = 0;
+            for (var j = 0; j < ranked.length; j++) { if (ranked[j].err > me.err) worse++; }
+            var beat = bets.length > 1 ? Math.round((worse / (bets.length - 1)) * 100) : 100;
             meHtml = '<div class="rounded-2xl bg-teal-50 border border-teal-200 p-4 space-y-2 tnum">' +
               '<div class="text-xs font-bold text-teal-800">' + me.seat + '號 ' + esc(me.nickname) + '</div>' +
               '<div class="text-3xl font-black text-teal-900">第 ' + (idx + 1) + ' 名 <span class="text-sm font-bold text-teal-700/70">/ ' + bets.length + ' 人</span></div>' +
@@ -1599,9 +1910,9 @@
         var top3Html = '';
         if (ranked.length) {
           top3Html = '<div class="space-y-1.5 text-left tnum"><div class="text-[11px] font-bold text-slate-400 px-1">神算前三名</div>' +
-            ranked.slice(0, 3).map(function (r, i) {
+            ranked.slice(0, 3).map(function (r, k) {
               return '<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs">' +
-                '<span class="font-bold text-slate-800">' + medals[i] + ' <span class="font-mono text-slate-400">' + r.seat + '號</span> ' + esc(r.nickname) + '</span>' +
+                '<span class="font-bold text-slate-800">' + medals[k] + ' <span class="font-mono text-slate-400">' + r.seat + '號</span> ' + esc(r.nickname) + '</span>' +
                 '<span class="font-mono font-bold text-teal-700">' + (isArr ? r.err : r.err.toFixed(1)) + '分・' + r.acc + '%</span>' +
               '</div>';
             }).join('') + '</div>';
@@ -1624,31 +1935,41 @@
       }
 
       // =======================================================================
-      // RENDERERS (WITH NATIVE CANVAS CHART FALLBACK IF CHART.JS CDN IS BLOCKED)
+      // RENDERERS
       // =======================================================================
       function renderDiag() {
         var btn = document.getElementById('btn-cloud-status');
         var txt = document.getElementById('cloud-status-text');
         if (state.cloudStatus === 'connected') {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800 cursor-pointer';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-800';
           txt.textContent = '🟢 已同步';
-        } else if (state.cloudStatus === 'error') {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 cursor-pointer';
-          txt.textContent = '🔴 異常・重連';
         } else if (state.cloudStatus === 'slow') {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer';
-          txt.textContent = '🟠 連線較慢';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800';
+          txt.textContent = '🟠 網路較慢';
+        } else if (state.cloudStatus === 'error') {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700';
+          txt.textContent = '🔴 重試中';
         } else {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer';
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600';
           txt.textContent = '🟡 連線中';
         }
 
-        var statusLabel = state.cloudStatus === 'connected' ? '🟢 已連線同步'
-          : (state.cloudStatus === 'error' ? '🔴 連線異常' : (state.cloudStatus === 'slow' ? '🟠 連線緩慢' : '🟡 連線中'));
-        document.getElementById('diag-status').textContent = statusLabel;
+        document.getElementById('diag-status').textContent = state.cloudStatus === 'connected' ? '🟢 已連線同步'
+          : (state.cloudStatus === 'slow' ? '🟠 網路較慢（背景重試中）'
+            : (state.cloudStatus === 'error' ? '🔴 連線異常（自動重試中）' : '🟡 連線中'));
         document.getElementById('diag-uid').textContent = state.userId || '--';
-        document.getElementById('diag-session').textContent = (state.activeSessionId || getTaipeiNow().dateKey) + ' (' + (state.activeSummaryId || 'summary') + ')';
+        document.getElementById('diag-session').textContent = state.activeDateKey || getTaipeiNow().dateKey;
         document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
+
+        var offEl = document.getElementById('diag-offset');
+        if (!state.serverTimeSynced) {
+          offEl.textContent = '使用本機時間';
+        } else if (state.serverOffsetMs === 0) {
+          offEl.textContent = '已校正（準確）';
+        } else {
+          var secDiff = (state.serverOffsetMs / 1000).toFixed(1);
+          offEl.textContent = '已校正 (' + (state.serverOffsetMs > 0 ? '+' : '') + secDiff + ' 秒)';
+        }
 
         var tip = document.getElementById('diag-tip');
         tip.textContent = state.diagTip;
@@ -1663,11 +1984,12 @@
 
       function renderClockAndViews() {
         var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
         var phase = getPhase(now);
 
-        applyScheduleToSliders(sched);
-        document.getElementById('rules-test-note').classList.toggle('hidden', now.dateKey > FINAL_TEST_DATE);
+        // Auto-exit practice mode if real betting opens
+        if (phase !== 'idle' && state.practiceMode) {
+          state.practiceMode = false;
+        }
 
         document.getElementById('header-date-weekday').textContent = now.fullDateWeekday;
         document.getElementById('header-clock').textContent = fmtClock(now.totalSec);
@@ -1677,17 +1999,23 @@
         var vOpen = document.getElementById('view-open');
         var vLocked = document.getElementById('view-locked');
 
-        if (phase === 'idle') {
+        var practiceBadge = document.getElementById('practice-badge');
+        var btnExitPractice = document.getElementById('btn-exit-practice');
+        var lockCountdown = document.getElementById('open-lock-countdown');
+        var betCountWrap = document.getElementById('open-bet-count-wrap');
+
+        if (phase === 'idle' && !state.practiceMode) {
           var settled = Boolean(state.session && state.session.settled);
-          pill.textContent = settled ? '今日已收盤' : '休盤中';
+          var cancelled = Boolean(state.session && state.session.cancelled);
+          pill.textContent = cancelled ? '今日流局' : (settled ? '今日已收盤' : '休盤中');
           pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600';
 
-          document.getElementById('idle-title').textContent = settled
-            ? (sched.isFinalTest ? '週日最終測試已開獎' : '今日化學課賭盤已開獎')
-            : '目前非開盤時段';
+          document.getElementById('idle-title').textContent = cancelled
+            ? '今日已流局（無課／調課）'
+            : (settled ? '今日化學課賭盤已開獎' : '目前非開盤時段');
 
           var sum = document.getElementById('idle-today-summary');
-          if (settled) {
+          if (settled && !cancelled) {
             sum.classList.remove('hidden');
             document.getElementById('idle-arr-time').textContent = fmtMin(state.session.arrivalConfirmedMin);
             document.getElementById('idle-cls-time').textContent = fmtMin(state.session.classConfirmedMin);
@@ -1702,15 +2030,28 @@
           vIdle.classList.remove('hidden');
           vOpen.classList.add('hidden');
           vLocked.classList.add('hidden');
-        } else if (phase === 'open') {
-          pill.textContent = sched.isFinalTest ? '最終測試開盤' : '開盤下注中';
-          pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800';
-          document.getElementById('open-lock-countdown').textContent = '封盤倒數 ' + fmtMMSS(sched.closeSec - now.totalSec);
+        } else if (phase === 'open' || state.practiceMode) {
+          if (state.practiceMode) {
+            pill.textContent = '練習預覽';
+            pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700';
+            practiceBadge.classList.remove('hidden');
+            btnExitPractice.classList.remove('hidden');
+            lockCountdown.classList.add('hidden');
+            betCountWrap.classList.add('hidden');
+          } else {
+            pill.textContent = '開盤下注中';
+            pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800';
+            practiceBadge.classList.add('hidden');
+            btnExitPractice.classList.add('hidden');
+            lockCountdown.classList.remove('hidden');
+            betCountWrap.classList.remove('hidden');
+            lockCountdown.textContent = '封盤倒數 ' + fmtMMSS(CLOSE_SEC - now.totalSec);
+          }
           vIdle.classList.add('hidden');
           vOpen.classList.remove('hidden');
           vLocked.classList.add('hidden');
         } else {
-          pill.textContent = sched.isFinalTest ? '最終測試封盤' : '已封盤';
+          pill.textContent = '已封盤';
           pill.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
           vIdle.classList.add('hidden');
           vOpen.classList.add('hidden');
@@ -1719,6 +2060,10 @@
 
         if (phase !== state.lastPhase) {
           state.lastPhase = phase;
+          if (phase !== 'open' && state.editingBet) {
+            state.editingBet = false;
+            scheduleRender({ bets: true });
+          }
           if (phase === 'locked') {
             renderReports();
             renderProbs();
@@ -1730,7 +2075,7 @@
         var bets = state.betsToday;
         var myBet = getMyBet();
         var mySeat = myBet ? myBet.seat : '';
-        var sig = mySeat + '|' + bets.map(function (b) { return b.seat + ':' + b.nickname + ':' + b.arrivalMin + ':' + b.classMin; }).join(',');
+        var sig = mySeat + '|' + (state.editingBet ? '1' : '0') + '|' + (state.practiceMode ? '1' : '0') + '|' + bets.map(function (b) { return b.seat + ':' + b.nickname + ':' + b.arrivalMin + ':' + b.classMin; }).join(',');
         if (sig === state.lastBetsSig) return;
         state.lastBetsSig = sig;
 
@@ -1739,7 +2084,10 @@
 
         var card = document.getElementById('my-bet-card');
         var form = document.getElementById('bet-form');
-        if (myBet) {
+        var btnSubmit = document.getElementById('btn-submit-bet');
+        var btnCancelEdit = document.getElementById('btn-cancel-edit');
+
+        if (!state.practiceMode && myBet && !state.editingBet) {
           card.classList.remove('hidden');
           form.classList.add('hidden');
           document.getElementById('my-bet-seat-label').textContent = myBet.seat + '號 ' + myBet.nickname;
@@ -1748,6 +2096,37 @@
         } else {
           card.classList.add('hidden');
           form.classList.remove('hidden');
+          if (!state.submittingBet) {
+            if (state.practiceMode) {
+              btnSubmit.disabled = true;
+              btnSubmit.textContent = '練習模式（開盤後才能送出）';
+            } else {
+              btnSubmit.disabled = false;
+              btnSubmit.textContent = state.editingBet ? '儲存修改' : '送出預測';
+            }
+          }
+          btnCancelEdit.classList.toggle('hidden', !state.editingBet || state.practiceMode);
+        }
+
+        // Class sentiment summary
+        var sentBar = document.getElementById('class-sentiment-bar');
+        if (bets.length > 0) {
+          var sumArr = 0, sumCls = 0;
+          var earliest = bets[0], latest = bets[0];
+          for (var si = 0; si < bets.length; si++) {
+            var cur = bets[si];
+            sumArr += Number(cur.arrivalMin);
+            sumCls += Number(cur.classMin);
+            if (Number(cur.arrivalMin) < Number(earliest.arrivalMin)) earliest = cur;
+            if (Number(cur.arrivalMin) > Number(latest.arrivalMin)) latest = cur;
+          }
+          document.getElementById('sent-avg-arr').textContent = fmtMin(sumArr / bets.length);
+          document.getElementById('sent-avg-cls').textContent = fmtMin(sumCls / bets.length);
+          document.getElementById('sent-earliest').textContent = '最樂觀 ' + earliest.seat + '號 (' + fmtMin(earliest.arrivalMin) + ')';
+          document.getElementById('sent-latest').textContent = '最悲觀 ' + latest.seat + '號 (' + fmtMin(latest.arrivalMin) + ')';
+          sentBar.classList.remove('hidden');
+        } else {
+          sentBar.classList.add('hidden');
         }
 
         var list = document.getElementById('bets-list');
@@ -1758,8 +2137,7 @@
 
         list.innerHTML = bets.map(function (b) {
           var isMe = myBet && Number(b.seat) === Number(myBet.seat);
-          return '<div class="flex items-center justify-between px-3 py-2 rounded-xl border ' +
-            (isMe ? 'bg-teal-50/90 border-teal-200' : 'bg-slate-50 border-slate-100') + ' text-xs tnum">' +
+          return '<div class="flex items-center justify-between px-3 py-2 rounded-xl border ' + (isMe ? 'bg-teal-50/90 border-teal-200' : 'bg-slate-50 border-slate-100') + ' text-xs tnum">' +
             '<div class="flex items-center gap-2 font-bold text-slate-800 truncate">' +
               '<span class="font-mono w-7 text-slate-400">' + b.seat + '號</span>' +
               '<span class="truncate">' + esc(b.nickname) + '</span>' +
@@ -1778,36 +2156,73 @@
         var clsConfirmed = isClassConfirmed();
         var arrCount = getReportCount('arrived');
         var clsCount = getReportCount('classStart');
+        var canCount = getReportCount('cancel');
         var votedArr = hasVotedReport('arrived');
         var votedCls = hasVotedReport('classStart');
+        var votedCan = hasVotedReport('cancel');
 
         var btnArr = document.getElementById('btn-report-arrived');
         var lblArr = document.getElementById('label-report-arrived');
         var btnCls = document.getElementById('btn-report-class');
         var lblCls = document.getElementById('label-report-class');
+        var btnCan = document.getElementById('btn-report-cancel');
         var grid = document.getElementById('report-buttons-grid');
         var hint = document.getElementById('report-step-hint');
+        var votersBar = document.getElementById('report-voters-bar');
 
         if (arrConfirmed) {
           btnArr.disabled = true;
+          btnArr.className = 'w-full py-3.5 px-4 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 font-black text-sm flex items-center justify-center gap-2 tnum';
           lblArr.textContent = '✅ ' + fmtMin(state.session.arrivalConfirmedMin) + ' 已到教室';
           btnCls.classList.remove('hidden');
           grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-          hint.textContent = '老師已確認到教室，請再由 3 位同學回報「老師開始上課了」進行最終結算';
+          hint.textContent = '老師已到教室，滿 3 位同學回報「開始上課」即結算';
         } else {
-          btnArr.disabled = votedArr;
-          lblArr.textContent = votedArr ? ('已回報 ✓ (' + arrCount + '/3)') : ('🚪 老師來了 (' + arrCount + '/3)');
+          btnArr.disabled = false;
+          btnArr.className = votedArr
+            ? 'w-full py-3.5 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border-2 border-teal-500 font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum'
+            : 'w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum';
+          lblArr.textContent = votedArr ? ('✓ 已回報・點此撤回 (' + arrCount + '/3)') : ('🚪 老師來了 (' + arrCount + '/3)');
           btnCls.classList.add('hidden');
           grid.className = 'grid grid-cols-1 gap-3';
-          hint.textContent = '跨裝置同步：累計 3 位同學回報「老師來了」後，才會出現「老師開始上課了」按鈕';
+          hint.textContent = '實名回報・滿 3 人前誤按可再點一次撤回';
         }
 
         if (clsConfirmed) {
           btnCls.disabled = true;
+          btnCls.className = 'w-full py-3.5 px-4 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-black text-sm flex items-center justify-center gap-2 tnum';
           lblCls.textContent = '✅ ' + fmtMin(state.session.classConfirmedMin) + ' 已開始上課';
+        } else if (arrConfirmed) {
+          btnCls.disabled = false;
+          btnCls.className = votedCls
+            ? 'w-full py-3.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-500 font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum'
+            : 'w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-2 tnum';
+          lblCls.textContent = votedCls ? ('✓ 已回報・點此撤回 (' + clsCount + '/3)') : ('📖 老師開始上課了 (' + clsCount + '/3)');
+        }
+
+        btnCan.textContent = votedCan ? ('✓ 已回報流局・撤回 (' + canCount + '/3)') : ('🚫 今日無課／流局 (' + canCount + '/3)');
+        btnCan.className = votedCan
+          ? 'text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition active:scale-95 tnum'
+          : 'text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 transition active:scale-95 tnum';
+
+        var voterLines = [];
+        var arrNames = getReportLabels('arrived');
+        var clsNames = getReportLabels('classStart');
+        var canNames = getReportLabels('cancel');
+        if (!arrConfirmed && arrNames.length) {
+          voterLines.push('<div><span class="font-bold text-teal-800">🚪 老師來了：</span>' + arrNames.map(esc).join('、') + '</div>');
+        }
+        if (arrConfirmed && !clsConfirmed && clsNames.length) {
+          voterLines.push('<div><span class="font-bold text-amber-800">📖 開始上課：</span>' + clsNames.map(esc).join('、') + '</div>');
+        }
+        if (canNames.length) {
+          voterLines.push('<div><span class="font-bold text-rose-700">🚫 無課流局：</span>' + canNames.map(esc).join('、') + '</div>');
+        }
+        if (voterLines.length) {
+          votersBar.innerHTML = voterLines.join('');
+          votersBar.classList.remove('hidden');
         } else {
-          btnCls.disabled = votedCls;
-          lblCls.textContent = votedCls ? ('已回報 ✓ (' + clsCount + '/3)') : ('📖 老師開始上課了 (' + clsCount + '/3)');
+          votersBar.classList.add('hidden');
         }
 
         var bar = document.getElementById('confirmed-bar');
@@ -1829,7 +2244,6 @@
 
       function renderProbs() {
         var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
         var isArrTab = state.probTab === 'arrival';
         var confirmedVal = state.session ? (isArrTab ? state.session.arrivalConfirmedMin : state.session.classConfirmedMin) : null;
         var myBet = getMyBet();
@@ -1852,22 +2266,27 @@
           var scored = bets.map(function (b) {
             var pred = Number(isArrTab ? b.arrivalMin : b.classMin);
             var err = Math.abs(pred - Number(confirmedVal));
-            return Object.assign({}, b, { pred: pred, err: err, pct: accuracyPct(err) });
+            return { seat: b.seat, nickname: b.nickname, pred: pred, err: err, pct: accuracyPct(err) };
           }).sort(function (a, b) { return a.err - b.err || a.seat - b.seat; });
           var bestErr = scored[0].err;
           rows = scored.map(function (r) {
-            return Object.assign({}, r, { win: r.err === bestErr, meta: '誤差 ' + r.err + '分', pctTxt: r.pct + '%' });
+            return { seat: r.seat, nickname: r.nickname, pct: r.pct, win: r.err === bestErr, meta: '誤差 ' + r.err + '分', pctTxt: r.pct + '%' };
           });
         } else {
-          var nowMin = Math.max(sched.betMin, now.totalMin);
-          var endMin = Math.max(sched.betMax + 10, nowMin + 20);
+          var nowMin = Math.max(BET_MIN, now.totalMin);
+          var endMin = Math.max(BET_MAX + 10, nowMin + 20);
           var hist = state.summary.history;
-          var meanM = hist.length
-            ? hist.reduce(function (s, h) { return s + Number(isArrTab ? h.a : h.c); }, 0) / hist.length
-            : (isArrTab ? sched.defaultArr : sched.defaultCls);
+          var meanM = isArrTab ? DEFAULT_ARR : DEFAULT_CLS;
+          if (hist.length) {
+            var sumM = 0;
+            for (var hi = 0; hi < hist.length; hi++) sumM += Number(isArrTab ? hist[hi].a : hist[hi].c);
+            meanM = sumM / hist.length;
+          }
 
-          var mass = new Array(bets.length).fill(0);
+          var mass = new Array(bets.length);
+          for (var mi = 0; mi < bets.length; mi++) mass[mi] = 0;
           var total = 0;
+
           for (var m = nowMin; m <= endMin; m++) {
             var z = (m - meanM) / 8;
             var prior = Math.exp(-0.5 * z * z) + 0.015;
@@ -1875,21 +2294,23 @@
             var minD = Infinity;
             var diffs = [];
             for (var bi = 0; bi < bets.length; bi++) {
-              var df = Math.abs(Number(isArrTab ? bets[bi].arrivalMin : bets[bi].classMin) - m);
-              diffs.push(df);
-              if (df < minD) minD = df;
+              var d = Math.abs(Number(isArrTab ? bets[bi].arrivalMin : bets[bi].classMin) - m);
+              diffs.push(d);
+              if (d < minD) minD = d;
             }
-            var winners = [];
+            var winIdx = [];
             for (var wi = 0; wi < diffs.length; wi++) {
-              if (diffs[wi] === minD) winners.push(wi);
+              if (diffs[wi] === minD) winIdx.push(wi);
             }
-            for (var k = 0; k < winners.length; k++) mass[winners[k]] += prior / winners.length;
+            for (var wk = 0; wk < winIdx.length; wk++) {
+              mass[winIdx[wk]] += prior / winIdx.length;
+            }
           }
 
-          rows = bets.map(function (b, i) {
+          rows = bets.map(function (b, idx) {
             var pred = Number(isArrTab ? b.arrivalMin : b.classMin);
-            var pct = total > 0 ? Math.round((mass[i] / total) * 100) : Math.round(100 / bets.length);
-            return Object.assign({}, b, { pred: pred, pct: pct, win: false, meta: fmtMin(pred), pctTxt: pct + '%' });
+            var pct = total > 0 ? Math.round((mass[idx] / total) * 100) : Math.round(100 / bets.length);
+            return { seat: b.seat, nickname: b.nickname, pct: pct, win: false, meta: fmtMin(pred), pctTxt: pct + '%' };
           }).sort(function (a, b) { return b.pct - a.pct || a.seat - b.seat; });
         }
 
@@ -1906,8 +2327,7 @@
               '<div class="flex items-center gap-2 font-mono shrink-0">' +
                 '<span class="text-slate-500">' + r.meta + '</span>' +
                 '<span class="font-black text-slate-900 w-9 text-right">' + r.pctTxt + '</span>' +
-              '</div>' +
-            '</div>' +
+              '</div></div>' +
             '<div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">' +
               '<div class="h-full ' + barColor + ' rounded-full transition-all duration-300" style="width:' + r.pct + '%"></div>' +
             '</div></div>';
@@ -1923,28 +2343,42 @@
 
         var tbody = document.getElementById('leaderboard-body');
         var lbObj = state.summary.leaderboard || {};
-        var entries = Object.keys(lbObj).map(function (k) { return lbObj[k]; }).filter(function (x) { return x && x.games > 0; });
+        var entries = [];
+        for (var k in lbObj) {
+          if (Object.prototype.hasOwnProperty.call(lbObj, k) && lbObj[k] && lbObj[k].games > 0) {
+            entries.push(lbObj[k]);
+          }
+        }
 
         if (!entries.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">尚無開獎紀錄，收盤結算後自動更新排行榜</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-xs text-slate-400">尚無開獎紀錄，收盤結算後自動更新</td></tr>';
           return;
         }
 
         var rows = entries.map(function (x) {
           var avgErr = state.lbTab === 'arrival'
             ? (x.arrErr / x.games)
-            : state.lbTab === 'class'
-              ? (x.clsErr / x.games)
-              : ((x.arrErr + x.clsErr) / (2 * x.games));
-          var score = Math.round((state.lbTab === 'arrival' ? x.arrScore : state.lbTab === 'class' ? x.clsScore : x.allScore) / x.games);
-          return Object.assign({}, x, { avgErr: avgErr, score: score });
+            : (state.lbTab === 'class' ? (x.clsErr / x.games) : ((x.arrErr + x.clsErr) / (2 * x.games)));
+          var score = Math.round((state.lbTab === 'arrival' ? x.arrScore : (state.lbTab === 'class' ? x.clsScore : x.allScore)) / x.games);
+          return {
+            seat: x.seat,
+            nickname: x.nickname,
+            games: x.games,
+            exactHits: x.exactHits || 0,
+            top5Streak: x.top5Streak || 0,
+            avgErr: avgErr,
+            score: score
+          };
         }).sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr || a.seat - b.seat; });
 
         var medals = ['🥇', '🥈', '🥉'];
         tbody.innerHTML = rows.slice(0, 15).map(function (r, i) {
+          var badges = '';
+          if (r.exactHits > 0) badges += '<span title="曾精準命中誤差 0 分" class="ml-1">🎯</span>';
+          if (r.top5Streak >= 3) badges += '<span title="連續 ' + r.top5Streak + ' 場前五名" class="ml-0.5">🔥</span>';
           return '<tr class="' + (myBet && Number(r.seat) === Number(myBet.seat) ? 'bg-teal-50/75' : '') + '">' +
             '<td class="py-2.5 text-center font-mono font-bold text-slate-500">' + (medals[i] || (i + 1)) + '</td>' +
-            '<td class="py-2.5 font-bold text-slate-800"><span class="font-mono text-xs text-slate-400 mr-1">' + r.seat + '號</span>' + esc(r.nickname) + '</td>' +
+            '<td class="py-2.5 font-bold text-slate-800"><span class="font-mono text-xs text-slate-400 mr-1">' + r.seat + '號</span>' + esc(r.nickname) + badges + '</td>' +
             '<td class="py-2.5 text-right font-mono text-xs text-slate-600">±' + r.avgErr.toFixed(1) + '分</td>' +
             '<td class="py-2.5 text-right font-mono font-black text-teal-700">' + r.score + '分</td>' +
             '<td class="py-2.5 text-right font-mono text-xs text-slate-400">' + r.games + '場</td>' +
@@ -1952,36 +2386,35 @@
         }).join('');
       }
 
-      // Lightweight native Canvas fallback chart if Chart.js CDN is blocked on school Wi-Fi
-      function drawNativeFallbackChart(canvas, labels, arrData, clsData, yMin, yMax) {
+      // Native Canvas fallback chart when Chart.js CDN is blocked
+      function drawFallbackChart(canvas, labels, arrData, clsData, yMin, yMax) {
         if (!canvas || !canvas.getContext) return;
-        var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 320, height: 220 };
+        var rect = canvas.parentNode.getBoundingClientRect();
+        var w = Math.max(240, Math.floor(rect.width));
+        var h = Math.max(160, Math.floor(rect.height));
         var dpr = window.devicePixelRatio || 1;
-        var w = Math.max(260, Math.floor(rect.width || 320));
-        var h = Math.max(180, Math.floor(rect.height || 220));
         canvas.width = w * dpr;
         canvas.height = h * dpr;
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-
         var ctx = canvas.getContext('2d');
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
-
         if (!arrData.length) return;
-        var padL = 44, padR = 14, padT = 18, padB = 26;
-        var cw = w - padL - padR;
-        var ch = h - padT - padB;
-        var ySpan = Math.max(1, yMax - yMin);
 
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1;
-        ctx.font = '10px ui-monospace, monospace';
+        var padL = 44, padR = 14, padT = 18, padB = 26;
+        var plotW = w - padL - padR;
+        var plotH = h - padT - padB;
+        var span = Math.max(1, yMax - yMin);
+
+        ctx.strokeStyle = '#f1f5f9';
         ctx.fillStyle = '#64748b';
-        for (var g = 0; g <= 4; g++) {
-          var v = yMin + (ySpan * g) / 4;
-          var y = padT + ch - (ch * g) / 4;
-          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.font = '10px monospace';
+        for (var t = 0; t <= 4; t++) {
+          var v = yMin + (span * t) / 4;
+          var y = padT + plotH - (plotH * t) / 4;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
           ctx.fillText(fmtMin(v), 4, y + 3);
         }
 
@@ -1991,55 +2424,79 @@
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           for (var i = 0; i < data.length; i++) {
-            var x = data.length === 1 ? (padL + cw / 2) : (padL + (cw * i) / (data.length - 1));
-            var y = padT + ch - ((data[i] - yMin) / ySpan) * ch;
-            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            var x = data.length === 1 ? (padL + plotW / 2) : (padL + (plotW * i) / (data.length - 1));
+            var y = padT + plotH - ((data[i] - yMin) / span) * plotH;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
           }
           ctx.stroke();
           for (var j = 0; j < data.length; j++) {
-            var px = data.length === 1 ? (padL + cw / 2) : (padL + (cw * j) / (data.length - 1));
-            var py = padT + ch - ((data[j] - yMin) / ySpan) * ch;
-            ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+            var px = data.length === 1 ? (padL + plotW / 2) : (padL + (plotW * j) / (data.length - 1));
+            var py = padT + plotH - ((data[j] - yMin) / span) * plotH;
+            ctx.beginPath();
+            ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
+
         drawSeries(arrData, '#0f766e');
         drawSeries(clsData, '#d97706');
-
-        ctx.fillStyle = '#64748b';
-        var step = Math.max(1, Math.ceil(labels.length / 6));
-        for (var li = 0; li < labels.length; li += step) {
-          var lx = labels.length === 1 ? (padL + cw / 2) : (padL + (cw * li) / (labels.length - 1));
-          ctx.fillText(labels[li], Math.max(padL, Math.min(w - 36, lx - 14)), h - 6);
-        }
       }
 
-      function renderChart(force) {
-        var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
+      function renderChart() {
         var allHist = state.summary.history || [];
         var list = state.chartTab === 'ALL'
           ? allHist
           : allHist.filter(function (h) { return String(h.w) === String(state.chartTab); });
 
-        var hasChartJs = typeof window.Chart !== 'undefined';
-        var sig = state.chartTab + '|' + sched.key + '|' + state.summaryVersion + '|' + list.length + '|' + (hasChartJs ? '1' : '0');
-        if (!force && sig === state.lastChartSig) return;
+        var sig = state.chartTab + '|' + state.summaryVersion + '|' + list.length + '|' + (typeof window.Chart !== 'undefined' ? '1' : '0');
+        if (sig === state.lastChartSig) return;
         state.lastChartSig = sig;
 
         var empty = document.getElementById('chart-empty-overlay');
         if (list.length) {
-          var avgA = list.reduce(function (s, h) { return s + Number(h.a); }, 0) / list.length;
-          var avgC = list.reduce(function (s, h) { return s + Number(h.c); }, 0) / list.length;
-          var late = Math.round(avgA - sched.baselineMin);
+          var sumA = 0, sumC = 0;
+          for (var i = 0; i < list.length; i++) {
+            sumA += Number(list[i].a);
+            sumC += Number(list[i].c);
+          }
+          var avgA = sumA / list.length;
+          var avgC = sumC / list.length;
+          var late = Math.round(avgA - BASELINE_MIN);
+          var warmup = Math.max(0, Math.round(avgC - avgA));
           document.getElementById('stat-avg-arrival').textContent = fmtMin(avgA);
           document.getElementById('stat-avg-class').textContent = fmtMin(avgC);
           document.getElementById('stat-avg-late').textContent = late >= 0 ? ('+' + late + ' 分') : (late + ' 分');
+          document.getElementById('stat-avg-warmup').textContent = warmup + ' 分';
           empty.classList.add('hidden');
         } else {
           document.getElementById('stat-avg-arrival').textContent = '--:--';
           document.getElementById('stat-avg-class').textContent = '--:--';
           document.getElementById('stat-avg-late').textContent = '-- 分';
+          document.getElementById('stat-avg-warmup').textContent = '-- 分';
           empty.classList.remove('hidden');
+        }
+
+        // Collapsible history list (newest first)
+        document.getElementById('history-count-badge').textContent = '(' + list.length + ' 場)';
+        var histBox = document.getElementById('history-list');
+        if (list.length) {
+          var rev = list.slice().reverse().slice(0, 30);
+          histBox.innerHTML = rev.map(function (h) {
+            var wu = Math.max(0, Math.round(Number(h.c) - Number(h.a)));
+            var wk = WEEKDAY_ZH[Number(h.w)] ? WEEKDAY_ZH[Number(h.w)].replace('星期', '') : '';
+            var winTag = h.t ? ('<span class="text-teal-700 font-bold truncate max-w-[110px]">👑 ' + esc(h.t) + '</span>') : '';
+            return '<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200/70">' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<span class="font-mono font-bold text-slate-700">' + esc(h.l || '') + (wk ? ('(' + wk + ')') : '') + '</span>' +
+                '<span class="font-mono text-teal-700">' + fmtMin(h.a) + '</span>' +
+                '<span class="text-slate-300">→</span>' +
+                '<span class="font-mono text-amber-700">' + fmtMin(h.c) + '</span>' +
+                '<span class="text-[10px] text-slate-400">暖機' + wu + '分</span>' +
+              '</div>' + winTag + '</div>';
+          }).join('');
+        } else {
+          histBox.innerHTML = '<div class="text-center py-3 text-slate-400">尚無開獎紀錄</div>';
         }
 
         var viewList = list.slice(-30);
@@ -2047,14 +2504,18 @@
         var arrData = viewList.map(function (h) { return Number(h.a); });
         var clsData = viewList.map(function (h) { return Number(h.c); });
 
-        var minVal = viewList.length ? Math.min.apply(null, [sched.betMin].concat(arrData)) : sched.betMin;
-        var maxVal = viewList.length ? Math.max.apply(null, [sched.betMax].concat(clsData)) + 5 : sched.betMax;
+        var minVal = BET_MIN;
+        var maxVal = BET_MAX;
+        for (var vi = 0; vi < arrData.length; vi++) {
+          if (arrData[vi] < minVal) minVal = arrData[vi];
+          if (clsData[vi] + 5 > maxVal) maxVal = clsData[vi] + 5;
+        }
         var yMin = Math.floor(minVal / 5) * 5;
         var yMax = Math.ceil(maxVal / 5) * 5;
 
         var canvas = document.getElementById('statsChart');
-        if (!hasChartJs) {
-          drawNativeFallbackChart(canvas, labels, arrData, clsData, yMin, yMax);
+        if (typeof window.Chart === 'undefined') {
+          drawFallbackChart(canvas, labels, arrData, clsData, yMin, yMax);
           return;
         }
 
@@ -2068,8 +2529,7 @@
           return;
         }
 
-        var ctx = canvas.getContext('2d');
-        statsChart = new window.Chart(ctx, {
+        statsChart = new window.Chart(canvas.getContext('2d'), {
           type: 'line',
           data: {
             labels: labels,
@@ -2110,7 +2570,7 @@
                 min: yMin,
                 max: yMax,
                 grid: { color: '#f1f5f9' },
-                ticks: { stepSize: 10, font: { family: '"JetBrains Mono"', size: 10 }, callback: function (v) { return fmtMin(v); } }
+                ticks: { stepSize: 10, font: { size: 10 }, callback: function (v) { return fmtMin(v); } }
               },
               x: { grid: { display: false }, ticks: { font: { size: 11 } } }
             }
@@ -2119,11 +2579,26 @@
       }
 
       // =======================================================================
-      // UI EVENTS & LIFECYCLE
+      // UI BINDING & LIFECYCLE
       // =======================================================================
       function bindUI() {
+        document.getElementById('btn-dismiss-inapp').addEventListener('click', function () {
+          document.getElementById('inapp-browser-banner').classList.add('hidden');
+        });
+
+        document.getElementById('btn-enter-practice').addEventListener('click', function () {
+          state.practiceMode = true;
+          updateTimePickerUI(true, true);
+          scheduleRender({ clock: true, bets: true });
+        });
+        document.getElementById('btn-exit-practice').addEventListener('click', function () {
+          state.practiceMode = false;
+          scheduleRender({ clock: true, bets: true });
+        });
+
         document.getElementById('btn-report-arrived').addEventListener('click', function () { submitReport('arrived'); });
         document.getElementById('btn-report-class').addEventListener('click', function () { submitReport('classStart'); });
+        document.getElementById('btn-report-cancel').addEventListener('click', function () { submitReport('cancel'); });
 
         document.getElementById('tab-prob-arrival').addEventListener('click', function () {
           state.probTab = 'arrival';
@@ -2134,34 +2609,34 @@
           scheduleRender({ reports: true, probs: true });
         });
 
-        var lbBtns = document.querySelectorAll('.lb-tab');
-        for (var i = 0; i < lbBtns.length; i++) {
+        var lbTabs = document.querySelectorAll('.lb-tab');
+        for (var i = 0; i < lbTabs.length; i++) {
           (function (btn) {
             btn.addEventListener('click', function () {
-              state.lbTab = btn.dataset.lb;
-              for (var j = 0; j < lbBtns.length; j++) {
-                lbBtns[j].className = lbBtns[j].dataset.lb === state.lbTab
+              state.lbTab = btn.getAttribute('data-lb');
+              for (var j = 0; j < lbTabs.length; j++) {
+                lbTabs[j].className = lbTabs[j].getAttribute('data-lb') === state.lbTab
                   ? 'lb-tab px-2.5 py-1 rounded-md bg-teal-700 text-white transition'
                   : 'lb-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
               }
               scheduleRender({ lb: true });
             });
-          })(lbBtns[i]);
+          })(lbTabs[i]);
         }
 
-        var chartBtns = document.querySelectorAll('.chart-tab');
-        for (var c = 0; c < chartBtns.length; c++) {
+        var chartTabs = document.querySelectorAll('.chart-tab');
+        for (var ci = 0; ci < chartTabs.length; ci++) {
           (function (btn) {
             btn.addEventListener('click', function () {
-              state.chartTab = btn.dataset.chart;
-              for (var k = 0; k < chartBtns.length; k++) {
-                chartBtns[k].className = chartBtns[k].dataset.chart === state.chartTab
+              state.chartTab = btn.getAttribute('data-chart');
+              for (var cj = 0; cj < chartTabs.length; cj++) {
+                chartTabs[cj].className = chartTabs[cj].getAttribute('data-chart') === state.chartTab
                   ? 'chart-tab px-2.5 py-1 rounded-md bg-slate-800 text-white transition'
                   : 'chart-tab px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
               }
               scheduleRender({ chart: true });
             });
-          })(chartBtns[c]);
+          })(chartTabs[ci]);
         }
 
         var rulesModal = document.getElementById('rules-modal');
@@ -2170,7 +2645,7 @@
         document.getElementById('btn-open-rules').addEventListener('click', openRules);
         document.getElementById('btn-close-rules').addEventListener('click', closeRules);
         document.getElementById('btn-close-rules-2').addEventListener('click', closeRules);
-        rulesModal.addEventListener('click', function (e) { if (e.target.id === 'rules-modal') closeRules(); });
+        rulesModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'rules-modal') closeRules(); });
 
         var diagModal = document.getElementById('diag-modal');
         function openDiag() { renderDiag(); diagModal.classList.remove('hidden'); diagModal.classList.add('flex'); }
@@ -2178,20 +2653,22 @@
         document.getElementById('btn-cloud-status').addEventListener('click', openDiag);
         document.getElementById('btn-close-diag').addEventListener('click', closeDiag);
         document.getElementById('btn-close-diag-2').addEventListener('click', closeDiag);
-        diagModal.addEventListener('click', function (e) { if (e.target.id === 'diag-modal') closeDiag(); });
+        diagModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'diag-modal') closeDiag(); });
         document.getElementById('btn-reconnect').addEventListener('click', function () {
           toast('🔄 正在重新連線...', 'info');
+          state.retryCount = 0;
+          syncServerTime();
           connectCloud();
         });
 
         document.getElementById('btn-close-modal').addEventListener('click', closeSettlementModal);
         document.getElementById('settlement-modal').addEventListener('click', function (e) {
-          if (e.target.id === 'settlement-modal') closeSettlementModal();
+          if (e.target && e.target.id === 'settlement-modal') closeSettlementModal();
         });
 
-        // Auto-heal when switching between school Wi-Fi and mobile 4G/5G or waking up phone
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden) {
+            syncServerTime();
             if (state.cloudStatus !== 'connected') connectCloud();
             else bindTodayListeners(false);
             scheduleRender({ clock: true, reports: true, probs: true });
@@ -2199,19 +2676,14 @@
         });
         window.addEventListener('online', function () {
           toast('📶 網路已恢復，正在同步...', 'info');
+          syncServerTime();
           connectCloud();
         });
-        window.addEventListener('offline', function () {
-          state.cloudStatus = 'error';
-          state.diagTip = '目前裝置離線，請確認 Wi-Fi 或行動網路連線。';
-          scheduleRender({ diag: true });
-        });
-        window.addEventListener('load', function () {
-          if (!window.tailwind && window.__injectFallbackCSS) window.__injectFallbackCSS();
-          renderChart(true);
-        });
         window.addEventListener('resize', function () {
-          if (typeof window.Chart === 'undefined') renderChart(true);
+          if (typeof window.Chart === 'undefined') {
+            state.lastChartSig = '';
+            scheduleRender({ chart: true });
+          }
         });
       }
 
@@ -2221,26 +2693,16 @@
           bindTodayListeners(true);
         }
         renderClockAndViews();
-        if (getPhase(now) === 'locked') {
-          renderProbs();
-        }
+        if (getPhase(now) === 'locked') renderProbs();
       }, 1000);
 
       function start() {
-        try {
-          initForm();
-          bindUI();
-          renderClockAndViews();
-          scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, chart: true, diag: true });
-        } catch (err) {
-          logCloudError('StartUI', err);
-          var banner = document.getElementById('fatal-error-banner');
-          if (banner) {
-            banner.textContent = '介面初始化失敗：' + ((err && err.message) ? err.message : String(err));
-            banner.classList.remove('hidden');
-          }
-        }
-        connectCloud();
+        detectInAppBrowser();
+        initForm();
+        bindUI();
+        renderClockAndViews();
+        scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, chart: true, diag: true });
+        syncServerTime();
       }
 
       if (document.readyState === 'loading') {
@@ -2249,6 +2711,47 @@
         start();
       }
     })();
+  </script>
+
+  <!-- ======================================================================= -->
+  <!-- 7. DECOUPLED FIREBASE v11.6.1 MODULE LOADER                             -->
+  <!-- Runs independently so UI boots in 0ms even if gstatic.com is slow       -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    async function loadFirebaseSDK() {
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+        const api = {
+          initializeApp: appMod.initializeApp,
+          getApps: appMod.getApps,
+          getAuth: authMod.getAuth,
+          initializeAuth: authMod.initializeAuth,
+          browserLocalPersistence: authMod.browserLocalPersistence,
+          inMemoryPersistence: authMod.inMemoryPersistence,
+          signInAnonymously: authMod.signInAnonymously,
+          getFirestore: fsMod.getFirestore,
+          initializeFirestore: fsMod.initializeFirestore,
+          doc: fsMod.doc,
+          collection: fsMod.collection,
+          updateDoc: fsMod.updateDoc,
+          onSnapshot: fsMod.onSnapshot,
+          runTransaction: fsMod.runTransaction
+        };
+        if (typeof window.__chemOnFirebaseReady === 'function') {
+          window.__chemOnFirebaseReady(api);
+        }
+      } catch (err) {
+        if (typeof window.__chemOnFirebaseFail === 'function') {
+          window.__chemOnFirebaseFail(err);
+        }
+      }
+    }
+    window.__chemLoadFirebase = loadFirebaseSDK;
+    loadFirebaseSDK();
   </script>
 </body>
 </html>

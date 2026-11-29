@@ -619,6 +619,7 @@
       box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2);
     }
     .btn-amber:active { transform: scale(0.98); }
+    .btn-amber:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; }
 
     .btn-voted-teal {
       width: 100%;
@@ -872,7 +873,120 @@
       gap: 14px;
       animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-/* ... existing code ... -->
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-3);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .inst-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+    }
+    .inst-tab {
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-3);
+      text-align: center;
+    }
+    .inst-tab.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .guide-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+    .diag-log {
+      background: #0f172a;
+      color: #2dd4bf;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 11px;
+      max-height: 130px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diag-log.has-err { color: #fda4af; }
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 52;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <!-- In-App Browser Notice -->
+  <div id="inapp-browser-banner" class="banner-warn hidden">
+    <span>⚠️ 建議點右下角改用 Safari / Chrome 開啟，避免內建瀏覽器清除下注紀錄。</span>
+    <button id="btn-dismiss-inapp" type="button" style="font-size:14px;font-weight:900;padding:2px 6px;">✕</button>
+  </div>
+
+  <!-- Script Error Fallback Notice -->
+  <div id="fatal-error-banner" class="banner-err hidden"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. HEADER                                                               -->
+  <!-- ======================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">今天趕進度 🧪</h1>
+        <button id="btn-open-rules" type="button" class="chip-rules">📖 說明</button>
+        <button id="btn-open-install" type="button" class="chip-install">📲 加到主畫面</button>
+      </div>
+
+      <div class="header-right tnum">
+        <button id="btn-cloud-status" type="button" class="status-pill" title="查看連線狀態">
+          <span id="cloud-status-text">🟡 連線中</span>
+        </button>
+        <div class="clock-box">
+          <span id="header-date-weekday" class="clock-date">----/--/--</span>
+          <span id="header-clock" class="clock-time">--:--:--</span>
+          <span id="header-phase" class="phase-badge">休盤中</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
   <!-- ======================================================================= -->
   <!-- 2. MAIN CONTENT                                                         -->
   <!-- ======================================================================= -->
@@ -933,7 +1047,7 @@
               <span style="color:#cbd5e1;">｜</span>
               <span>📖 開始上課 <b id="my-bet-class" class="mono" style="font-size:16px;color:var(--amber);">13:15</b></span>
             </div>
-            <p style="margin:0;font-size:11px;color:var(--teal-dark);opacity:0.85;">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與回報按鈕</p>
+            <p style="margin:0;font-size:11px;color:var(--teal-dark);opacity:0.85;">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與通報按鈕</p>
           </div>
 
           <!-- Betting Form -->
@@ -973,7 +1087,7 @@
               <div class="picker-head">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
                   <span class="picker-lbl shrink-0">📖 開始上課時間</span>
-                  <span id="warmup-gap-badge" class="gap-hint tnum shrink-0">+10分開課</span>
+                  <span id="warmup-gap-badge" class="gap-hint tnum shrink-0">進門 +10分開課</span>
                   <span id="constraint-hint" class="constraint-pill truncate">不可早於到教室</span>
                 </div>
                 <span id="readout-class" class="picker-val-amber tnum shrink-0">13:15</span>
@@ -1001,7 +1115,7 @@
         <!-- VIEW C: Locked Phase -->
         <div id="view-locked" class="stack-14 hidden">
           <div class="section-head" style="margin-bottom:0;">
-            <h2 class="section-title">封盤・即時勝率與回報</h2>
+            <h2 class="section-title">封盤・即時勝率與通報</h2>
             <div class="seg-group">
               <button id="tab-prob-arrival" type="button" class="seg-btn active-teal">到教室</button>
               <button id="tab-prob-class" type="button" class="seg-btn">開始上課</button>
@@ -1020,7 +1134,7 @@
           <div id="report-voters-bar" class="info-box hidden tnum" style="line-height:1.6;"></div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <p id="report-step-hint" class="muted-hint" style="font-size:11px;">實名回報・滿 3 人前誤按可再點一次撤回</p>
+            <p id="report-step-hint" class="muted-hint" style="font-size:11px;">實名通報・滿 3 人前誤按可再點一次撤回</p>
             <button id="btn-report-cancel" type="button" class="btn-subtle tnum" style="padding:5px 10px;font-size:11px;">
               🚫 今日無課／流局 (0/3)
             </button>
@@ -1242,6 +1356,34 @@
         }
       });
 
+      function mergeObj() {
+        var out = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var src = arguments[i];
+          if (!src || typeof src !== 'object') continue;
+          for (var k in src) {
+            if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k];
+          }
+        }
+        return out;
+      }
+
+      function toast(msg, tone) {
+        var box = document.getElementById('toast-container');
+        if (!box) return;
+        var cls = tone === 'success' ? 'toast-success' : (tone === 'warn' ? 'toast-warn' : 'toast-info');
+        var el = document.createElement('div');
+        el.className = 'toast-item ' + cls;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 2200);
+      }
+
       // Inject PNG Apple Touch Icon & Web Manifest cleanly after initial paint
       function injectPwaAssets() {
         try {
@@ -1366,7 +1508,7 @@
       };
 
       // =======================================================================
-      // STATE
+      // RUNTIME STATE
       // =======================================================================
       var fb = null;
       var db = null;
@@ -1443,7 +1585,6 @@
         var isCriOS = /CriOS/i.test(ua);
         var isFirefox = /Firefox/i.test(ua) && !isIOS;
         var isSamsung = /SamsungBrowser/i.test(ua);
-        var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
         return {
           isIPad: isIPad,
           isIOS: isIOS,
@@ -1452,7 +1593,6 @@
           isCriOS: isCriOS,
           isFirefox: isFirefox,
           isSamsung: isSamsung,
-          isSafari: isSafari,
           platformTab: isIOS ? 'ios' : (isAndroid ? 'android' : 'desktop')
         };
       }
@@ -1516,6 +1656,28 @@
         }
       }
 
+      function syncBodyModalLock() {
+        var ids = ['install-modal', 'rules-modal', 'diag-modal', 'settlement-modal'];
+        var anyOpen = false;
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el && !el.classList.contains('hidden')) { anyOpen = true; break; }
+        }
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
+
+      function openInstallModal() {
+        renderInstallGuide(getDeviceEnv().platformTab);
+        updateInstallUI();
+        document.getElementById('install-modal').classList.remove('hidden');
+        syncBodyModalLock();
+      }
+
+      function closeInstallModal() {
+        document.getElementById('install-modal').classList.add('hidden');
+        syncBodyModalLock();
+      }
+
       function triggerNativeInstall() {
         if (!deferredInstallPrompt) return;
         var evt = deferredInstallPrompt;
@@ -1536,38 +1698,12 @@
         }
       }
 
-      function openInstallModal() {
-        renderInstallGuide(getDeviceEnv().platformTab);
-        updateInstallUI();
-        document.getElementById('install-modal').classList.remove('hidden');
-        syncBodyModalLock();
-      }
-
-      function closeInstallModal() {
-        document.getElementById('install-modal').classList.add('hidden');
-        syncBodyModalLock();
-      }
-
-      function syncBodyModalLock() {
-        var ids = ['install-modal', 'rules-modal', 'diag-modal', 'settlement-modal'];
-        var anyOpen = false;
-        for (var i = 0; i < ids.length; i++) {
-          var el = document.getElementById(ids[i]);
-          if (el && !el.classList.contains('hidden')) { anyOpen = true; break; }
-        }
-        document.body.classList.toggle('modal-open', anyOpen);
-      }
-
       function closeAllModals() {
         closeInstallModal();
         document.getElementById('rules-modal').classList.add('hidden');
         document.getElementById('diag-modal').classList.add('hidden');
         closeSettlementModal();
         syncBodyModalLock();
-      }
-
-      function closeInstallModal() {
-        document.getElementById('install-modal').classList.add('hidden');
       }
 
       window.addEventListener('beforeinstallprompt', function (e) {
@@ -1692,7 +1828,7 @@
         });
       }
 
-      // Strict input sanitization & numeric bounds to prevent spam or malformed data
+      // Strict input sanitization & numeric bounds
       function clampSeat(v) {
         var n = Math.floor(Number(v));
         return (isFinite(n) && n >= 1 && n <= 38) ? n : null;
@@ -1710,6 +1846,9 @@
           .slice(0, 20);
         return cleaned || (seat + '號');
       }
+
+      function safeGetLS(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
+      function safeSetLS(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
 
       function loadCachedData() {
         try {
@@ -1741,8 +1880,6 @@
         try { safeSetLS(CACHE_KEY_BETS, JSON.stringify({ dateKey: dateKey, list: list })); } catch (_) {}
       }
 
-      function safeGetLS(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
-      function safeSetLS(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
       function getDeviceFallbackId() {
         var id = safeGetLS('chem_device_id');
         if (!id) {
@@ -1801,7 +1938,7 @@
       function getReportLabels(type) {
         var m = getReportMap(type);
         if (!m) return [];
-        return Object.keys(m).map(function (uid) { return (m[uid] && m[uid].label) ? m[uid].label : '已回報同學'; });
+        return Object.keys(m).map(function (uid) { return (m[uid] && m[uid].label) ? m[uid].label : '已通報同學'; });
       }
       function hasVotedReport(type) {
         if (!state.userId) return false;
@@ -1991,10 +2128,18 @@
           } catch (_) {
             auth = fb.getAuth(app);
           }
+
           try {
             db = fb.initializeFirestore(app, { experimentalForceLongPolling: true, useFetchStreams: false });
           } catch (_) {
             db = fb.getFirestore(app);
+          }
+        } catch (err) {
+          logCloudError('Init', err);
+          scheduleAutoRetry();
+          return;
+        }
+
         // Reuse existing persisted anonymous session to cut auth latency on repeat visits
         if (auth && auth.currentUser && auth.currentUser.uid) {
           state.userId = auth.currentUser.uid;
@@ -2023,7 +2168,6 @@
         clearDataListeners();
         state.activeDateKey = now.dateKey;
         state.session = null;
-        state.betsToday = [];
         state.lastSeatSig = '';
         state.lastBetsSig = '';
         state.lastProbSig = '';
@@ -2152,13 +2296,18 @@
         var ref = betSeatRef(now.dateKey, targetSeat);
         var safeArr = clampMin(arrivalMin, DEFAULT_ARR);
         var safeCls = Math.max(safeArr, clampMin(classMin, DEFAULT_CLS));
+
+        function finishBet() {
+          state.submittingBet = false;
+          btn.disabled = false;
+          btn.textContent = state.editingBet ? '儲存修改' : '送出預測';
         }
 
         runTxWithRetry(function (tx) {
           return tx.get(ref).then(function (snap) {
             if (isEdit) {
               if (!snap.exists() || snap.data().actorId !== state.userId) throw new Error('EDIT_DENIED');
-              tx.set(ref, Object.assign({}, snap.data(), {
+              tx.set(ref, mergeObj(snap.data(), {
                 nickname: cleanNick, arrivalMin: safeArr, classMin: safeCls, updatedAt: getNowMs()
               }));
             } else {
@@ -2176,7 +2325,7 @@
           finishBet();
           scheduleRender({ bets: true });
         }, function (err) {
-          if (err && err.message === 'SEAT_TAKEN') toast(seat + ' 號已被其他同學下注，請換座號', 'warn');
+          if (err && err.message === 'SEAT_TAKEN') toast(targetSeat + ' 號已被其他同學下注，請換座號', 'warn');
           else if (err && err.message === 'EDIT_DENIED') toast('無法驗證原下注裝置，修改失敗', 'warn');
           else { logCloudError('SubmitBet', err); toast('送出失敗，請檢查網路後再試', 'warn'); }
           finishBet();
@@ -2215,16 +2364,16 @@
             if (base.settled || base.cancelled) return { status: 'already_settled' };
 
             if (type === 'cancel') {
-              var cancelReports = Object.assign({}, base.cancelReports || {});
+              var cancelReports = mergeObj(base.cancelReports || {});
               if (cancelReports[state.userId]) {
                 delete cancelReports[state.userId];
-                tx.set(sRef, Object.assign({}, base, { cancelReports: cancelReports, updatedAt: getNowMs() }));
+                tx.set(sRef, mergeObj(base, { cancelReports: cancelReports, updatedAt: getNowMs() }));
                 return { status: 'withdrawn', count: Object.keys(cancelReports).length };
               }
               cancelReports[state.userId] = { at: getNowMs(), label: voterLabel };
               var canCount = Object.keys(cancelReports).length;
               var isCan = canCount >= 3;
-              tx.set(sRef, Object.assign({}, base, {
+              tx.set(sRef, mergeObj(base, {
                 cancelReports: cancelReports, cancelled: isCan, settled: isCan,
                 summarySynced: isCan ? true : Boolean(base.summarySynced), updatedAt: getNowMs()
               }));
@@ -2233,31 +2382,31 @@
 
             if (type === 'arrived') {
               if (base.arrivalConfirmedMin !== null && base.arrivalConfirmedMin !== undefined) return { status: 'already_confirmed' };
-              var arrReports = Object.assign({}, base.arrReports || {});
+              var arrReports = mergeObj(base.arrReports || {});
               if (arrReports[state.userId]) {
                 delete arrReports[state.userId];
-                tx.set(sRef, Object.assign({}, base, { arrReports: arrReports, updatedAt: getNowMs() }));
+                tx.set(sRef, mergeObj(base, { arrReports: arrReports, updatedAt: getNowMs() }));
                 return { status: 'withdrawn', count: Object.keys(arrReports).length };
               }
               arrReports[state.userId] = { clockMin: currentMin, at: getNowMs(), label: voterLabel };
               var count = Object.keys(arrReports).length;
               var confirmed = count >= 3 ? currentMin : null;
-              tx.set(sRef, Object.assign({}, base, { arrReports: arrReports, arrivalConfirmedMin: confirmed, updatedAt: getNowMs() }));
+              tx.set(sRef, mergeObj(base, { arrReports: arrReports, arrivalConfirmedMin: confirmed, updatedAt: getNowMs() }));
               return { status: confirmed !== null ? 'confirmed_arrived' : 'voted', count: count };
             } else {
               if (base.arrivalConfirmedMin === null || base.arrivalConfirmedMin === undefined) return { status: 'need_arrival' };
               if (base.classConfirmedMin !== null && base.classConfirmedMin !== undefined) return { status: 'already_confirmed' };
-              var clsReports = Object.assign({}, base.clsReports || {});
+              var clsReports = mergeObj(base.clsReports || {});
               if (clsReports[state.userId]) {
                 delete clsReports[state.userId];
-                tx.set(sRef, Object.assign({}, base, { clsReports: clsReports, updatedAt: getNowMs() }));
+                tx.set(sRef, mergeObj(base, { clsReports: clsReports, updatedAt: getNowMs() }));
                 return { status: 'withdrawn', count: Object.keys(clsReports).length };
               }
               clsReports[state.userId] = { clockMin: currentMin, at: getNowMs(), label: voterLabel };
               var cCount = Object.keys(clsReports).length;
               var effArr = Number(base.arrivalConfirmedMin);
               var cConfirmed = cCount >= 3 ? Math.max(effArr, currentMin) : null;
-              var updated = Object.assign({}, base, {
+              var updated = mergeObj(base, {
                 clsReports: clsReports, arrivalConfirmedMin: effArr, classConfirmedMin: cConfirmed,
                 settled: cConfirmed !== null, cancelled: false, summarySynced: false, updatedAt: getNowMs()
               });
@@ -2315,7 +2464,7 @@
             var history = Array.isArray(cur.history) ? cur.history.slice() : [];
             for (var hi = 0; hi < history.length; hi++) if (history[hi].d === dateKey) return;
 
-            var lb = Object.assign({}, cur.leaderboard || {});
+            var lb = mergeObj(cur.leaderboard || {});
             for (var i = 0; i < betsSnap.length; i++) {
               var b = betsSnap[i];
               var sk = String(b.seat);
@@ -2581,6 +2730,10 @@
           : (state.cloudStatus === 'offline' ? '📡 裝置已離線（恢復網路將自動重連）'
             : (state.cloudStatus === 'slow' ? '🟠 網路較慢（背景重試中）'
               : (state.cloudStatus === 'error' ? '🔴 連線異常（自動重試中）' : '🟡 連線中')));
+        document.getElementById('diag-uid').textContent = state.userId || '--';
+        document.getElementById('diag-session').textContent = state.activeDateKey || getTaipeiNow().dateKey;
+        document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
+
         var offEl = document.getElementById('diag-offset');
         if (!state.serverTimeSynced) offEl.textContent = '使用本機時間';
         else if (state.serverOffsetMs === 0) offEl.textContent = '已校正（準確）';
@@ -2600,7 +2753,6 @@
         var phase = getPhase(now);
         if (phase !== 'idle' && state.practiceMode) state.practiceMode = false;
 
-        // Lightweight per-second text updates (only mutate DOM when text actually changes)
         if (state.lastDateText !== now.fullDateWeekday) {
           state.lastDateText = now.fullDateWeekday;
           document.getElementById('header-date-weekday').textContent = now.fullDateWeekday;
@@ -2616,7 +2768,6 @@
         var arrDoneVal = state.session ? state.session.arrivalConfirmedMin : '';
         var clsDoneVal = state.session ? state.session.classConfirmedMin : '';
 
-        // Dynamic countdown updates
         if (phase === 'idle' && !state.practiceMode) {
           var next = getNextOpenInfo();
           var nextTxt = fmtCountdown(next.diffMs);
@@ -2633,7 +2784,6 @@
           }
         }
 
-        // Structural view switches only when view state actually changes
         var viewSig = phase + '|' + (state.practiceMode ? '1' : '0') + '|' + (settled ? '1' : '0') + '|' + (cancelled ? '1' : '0') + '|' + arrDoneVal + '|' + clsDoneVal;
         if (viewSig !== state.lastViewSig) {
           state.lastViewSig = viewSig;
@@ -3032,7 +3182,6 @@
         ctx.textAlign = 'left';
 
         function drawSeries(data, stroke, fill) {
-          // Area Fill
           ctx.beginPath();
           for (var i = 0; i < data.length; i++) {
             var x = xAt(i), y = yAt(data[i]);
@@ -3047,7 +3196,6 @@
             ctx.fill();
           }
 
-          // Line
           ctx.beginPath();
           for (var k = 0; k < data.length; k++) {
             var lx = xAt(k), ly = yAt(data[k]);
@@ -3058,7 +3206,6 @@
           ctx.lineWidth = 2.5;
           ctx.stroke();
 
-          // Dots
           for (var j = 0; j < data.length; j++) {
             ctx.beginPath();
             ctx.arc(xAt(j), yAt(data[j]), 3.5, 0, Math.PI * 2);
@@ -3234,12 +3381,10 @@
           if (e.target && e.target.id === 'settlement-modal') closeSettlementModal();
         });
 
-        // Escape key closes any open modal
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') closeAllModals();
         });
 
-        // Battery-smart pause in background & stale-socket healing on iOS Safari wake-up
         document.addEventListener('visibilitychange', function () {
           if (document.hidden) {
             lastBackgroundAt = Date.now();
@@ -3255,7 +3400,6 @@
             } else if (state.cloudStatus !== 'connected') {
               connectCloud();
             } else if (awayMs > 90000) {
-              // Refresh Firestore long-polling after >90s sleep to clear zombie iOS sockets
               bindTodayListeners(true);
             } else {
               bindTodayListeners(false);
@@ -3310,7 +3454,6 @@
           document.getElementById('inapp-browser-banner').classList.remove('hidden');
         }
         if (navigator.onLine === false) state.cloudStatus = 'offline';
-        // Instant 0ms first render from local cache before Firestore responds
         loadCachedData();
         updateInstallUI();
         initForm();

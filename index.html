@@ -507,6 +507,31 @@
       padding-right: 34px;
     }
     .field-input:focus, .field-select:focus {
+      border-color: var(--teal);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .picker-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .picker-lbl {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-2);
+    }
     .picker-val-teal { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--teal); display: inline-block; transform-origin: right center; }
     .picker-val-amber { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--amber); display: inline-block; transform-origin: right center; }
 
@@ -1249,7 +1274,7 @@
 
     <!-- Always-Visible Concise Rule Strip -->
     <div class="rule-strip" role="note">
-      <span>每週一、四、五 <b>12:00～12:50</b> 開放下注；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。</span>
+      <span id="rule-strip-text">每週一、四、五 <b>12:00～12:50</b> 開放下注；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。</span>
     </div>
 
     <section class="grid-top">
@@ -1277,8 +1302,9 @@
         <!-- VIEW B: Open Betting (or Local Practice) -->
         <div id="view-open" class="stack-14 hidden">
           <div class="section-head" style="margin-bottom:0;">
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <h2 class="section-title">預測老師時間</h2>
+              <span id="open-test-badge" class="phase-badge is-locked hidden">今晚測試場 20:10–20:15</span>
               <span id="practice-badge" class="phase-badge hidden">練習模式・不送出</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--text-3);" class="mono tnum">
@@ -1302,7 +1328,7 @@
               <span style="color:#cbd5e1;">｜</span>
               <span>開始上課 <b id="my-bet-class" class="mono" style="font-size:16px;color:var(--amber);">13:15</b></span>
             </div>
-            <p style="margin:0;font-size:11px;color:var(--teal-dark);opacity:0.85;">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與通報按鈕</p>
+            <p id="my-bet-lock-hint" style="margin:0;font-size:11px;color:var(--teal-dark);opacity:0.85;">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與通報按鈕</p>
           </div>
 
           <!-- Betting Form -->
@@ -1328,7 +1354,7 @@
                 <div class="slider-track"><div id="fill-arrival" class="slider-fill fill-teal" style="width:27%;"></div></div>
                 <input id="slider-arrival" type="range" min="770" max="825" step="1" value="785" aria-label="到教室時間" class="clean-range range-teal" />
               </div>
-              <div class="tick-row tnum"><span>12:50</span><span>13:18</span><span>13:45</span></div>
+              <div class="tick-row tnum"><span id="arr-tick-min">12:50</span><span id="arr-tick-mid">13:18</span><span id="arr-tick-max">13:45</span></div>
               <div class="step-grid tnum">
                 <button type="button" data-target="arr" data-delta="-5" class="step-btn">−5分</button>
                 <button type="button" data-target="arr" data-delta="-1" class="step-btn">−1分</button>
@@ -1351,7 +1377,7 @@
                 <div class="slider-track"><div id="fill-class" class="slider-fill fill-amber" style="width:45%;"></div></div>
                 <input id="slider-class" type="range" min="770" max="825" step="1" value="795" aria-label="開始上課時間" class="clean-range range-amber" />
               </div>
-              <div class="tick-row tnum"><span>12:50</span><span>13:18</span><span>13:45</span></div>
+              <div class="tick-row tnum"><span id="cls-tick-min">12:50</span><span id="cls-tick-mid">13:18</span><span id="cls-tick-max">13:45</span></div>
               <div class="step-grid tnum">
                 <button type="button" data-target="cls" data-delta="-5" class="step-btn">−5分</button>
                 <button type="button" data-target="cls" data-delta="-1" class="step-btn">−1分</button>
@@ -1811,19 +1837,13 @@
       }
 
       // =======================================================================
-      // CONSTANTS & REGULAR SCHEDULE (MON / THU / FRI 12:00–12:50 TAIPEI UTC+8)
+      // CONSTANTS & SCHEDULE (MON/THU/FRI 12:00–12:50 + TONIGHT 20:10–20:15 TEST)
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
+      var TEST_DATE = '2026-11-29';
       var MAX_HISTORY_KEEP = 360;
-      var CACHE_KEY_SUMMARY = 'chem_cache_summary_v1';
-      var CACHE_KEY_BETS = 'chem_cache_bets_v1';
-      var BET_MIN = 12 * 60 + 50;          // 12:50
-      var BET_MAX = 13 * 60 + 45;          // 13:45
-      var BASELINE_MIN = 13 * 60;          // 13:00
-      var DEFAULT_ARR = 13 * 60 + 5;       // 13:05
-      var DEFAULT_CLS = 13 * 60 + 15;      // 13:15
-      var OPEN_SEC = 12 * 3600;            // 12:00:00
-      var CLOSE_SEC = 12 * 3600 + 50 * 60; // 12:50:00
+      var CACHE_KEY_SUMMARY = 'chem_cache_summary_v2';
+      var CACHE_KEY_BETS = 'chem_cache_bets_v2';
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
       var FIREBASE_CONFIG = {
@@ -1858,6 +1878,8 @@
       var state = {
         userId: null,
         activeDateKey: null,
+        activeSessionKey: null,
+        activeSummaryId: null,
         cloudStatus: 'connecting',
         retryCount: 0,
         lastSyncAt: null,
@@ -1876,8 +1898,9 @@
         installTab: 'ios',
         practiceMode: false,
         editingBet: false,
-        draftArrMin: DEFAULT_ARR,
-        draftClsMin: DEFAULT_CLS,
+        draftArrMin: 785,
+        draftClsMin: 795,
+        lastSliderSchedKey: '',
         lastArrShown: null,
         lastClsShown: null,
         lastPhase: '',
@@ -1939,8 +1962,55 @@
         return Date.UTC(year, month - 1, day, hour - 8, minute, 0, 0);
       }
 
-      function isOpenWeekday(weekday) {
-        return weekday === 1 || weekday === 4 || weekday === 5;
+      function getScheduleForDate(dateKey, weekday) {
+        if (dateKey === TEST_DATE) {
+          return {
+            key: 'test_2026_11_29_2010',
+            isOpenDay: true,
+            isTest: true,
+            openHour: 20,
+            openMin: 10,
+            closeHour: 20,
+            closeMin: 15,
+            openSec: 20 * 3600 + 10 * 60,
+            closeSec: 20 * 3600 + 15 * 60,
+            openLabel: '20:10',
+            closeLabel: '20:15',
+            betMin: 20 * 60 + 15,
+            betMax: 21 * 60 + 10,
+            baselineMin: 20 * 60 + 25,
+            defaultArr: 20 * 60 + 20,
+            defaultCls: 20 * 60 + 30,
+            sessionKey: '2026-11-29_2010',
+            summaryId: 'test_2026_11_29_2010'
+          };
+        }
+        var isRegular = weekday === 1 || weekday === 4 || weekday === 5;
+        return {
+          key: isRegular ? 'regular' : 'off',
+          isOpenDay: isRegular,
+          isTest: false,
+          openHour: 12,
+          openMin: 0,
+          closeHour: 12,
+          closeMin: 50,
+          openSec: 12 * 3600,
+          closeSec: 12 * 3600 + 50 * 60,
+          openLabel: '12:00',
+          closeLabel: '12:50',
+          betMin: 12 * 60 + 50,
+          betMax: 13 * 60 + 45,
+          baselineMin: 13 * 60,
+          defaultArr: 13 * 60 + 5,
+          defaultCls: 13 * 60 + 15,
+          sessionKey: dateKey,
+          summaryId: 'summary'
+        };
+      }
+
+      function getCurrentSchedule(now) {
+        var t = now || getTaipeiNow();
+        return getScheduleForDate(t.dateKey, t.weekday);
       }
 
       function getNextOpenInfo() {
@@ -1949,11 +2019,13 @@
         var baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
         for (var i = 0; i <= 7; i++) {
           var cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
-          if (!isOpenWeekday(cand.weekday)) continue;
-          var openMs = taipeiMs(cand.year, cand.month, cand.day, 12, 0);
+          var sched = getScheduleForDate(cand.dateKey, cand.weekday);
+          if (!sched.isOpenDay) continue;
+          var openMs = taipeiMs(cand.year, cand.month, cand.day, sched.openHour, sched.openMin);
           if (openMs > nowMs) {
             var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
-            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' 12:00', diffMs: openMs - nowMs };
+            var tag = sched.isTest ? '（今晚測試場）' : '';
+            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' ' + sched.openLabel + tag, diffMs: openMs - nowMs };
           }
         }
         return { label: '星期一 12:00', diffMs: 0 };
@@ -2047,10 +2119,11 @@
         return n;
       }
 
-      function clampMin(v, fallback) {
+      function clampMin(v, fallback, sched) {
+        var s = sched || getCurrentSchedule();
         var n = Math.round(Number(v));
         if (isNaN(n)) return fallback;
-        return Math.max(BET_MIN, Math.min(BET_MAX, n));
+        return Math.max(s.betMin, Math.min(s.betMax, n));
       }
 
       function sanitizeNickname(nick, seat) {
@@ -2093,17 +2166,18 @@
         }
       }
 
-      function saveCachedSummary(summary) {
-        try { localStorage.setItem(CACHE_KEY_SUMMARY, JSON.stringify(summary)); } catch (_) {}
+      function saveCachedSummary(summaryId, summary) {
+        try { localStorage.setItem(CACHE_KEY_SUMMARY + '_' + summaryId, JSON.stringify(summary)); } catch (_) {}
       }
 
-      function saveCachedBets(dateKey, list) {
-        try { localStorage.setItem(CACHE_KEY_BETS, JSON.stringify({ dateKey: dateKey, list: list })); } catch (_) {}
+      function saveCachedBets(sessionKey, list) {
+        try { localStorage.setItem(CACHE_KEY_BETS, JSON.stringify({ sessionKey: sessionKey, list: list })); } catch (_) {}
       }
 
       function loadCachedData() {
         try {
-          var rawSum = localStorage.getItem(CACHE_KEY_SUMMARY);
+          var sched = getCurrentSchedule();
+          var rawSum = localStorage.getItem(CACHE_KEY_SUMMARY + '_' + sched.summaryId);
           if (rawSum) {
             var s = JSON.parse(rawSum);
             if (s && typeof s === 'object') {
@@ -2114,11 +2188,10 @@
               state.summaryVersion += 1;
             }
           }
-          var todayKey = getTaipeiNow().dateKey;
           var rawBets = localStorage.getItem(CACHE_KEY_BETS);
           if (rawBets) {
             var b = JSON.parse(rawBets);
-            if (b && b.dateKey === todayKey && Array.isArray(b.list)) {
+            if (b && b.sessionKey === sched.sessionKey && Array.isArray(b.list)) {
               state.betsToday = b.list;
             }
           }
@@ -2255,10 +2328,11 @@
 
       function getPhase(now) {
         var t = now || getTaipeiNow();
-        if (!isOpenWeekday(t.weekday)) return 'idle';
+        var sched = getScheduleForDate(t.dateKey, t.weekday);
+        if (!sched.isOpenDay) return 'idle';
         if (state.session && (state.session.settled || state.session.cancelled)) return 'idle';
-        if (t.totalSec < OPEN_SEC) return 'idle';
-        if (t.totalSec < CLOSE_SEC && !isArrivedConfirmed()) return 'open';
+        if (t.totalSec < sched.openSec) return 'idle';
+        if (t.totalSec < sched.closeSec && !isArrivedConfirmed()) return 'open';
         return 'locked';
       }
 
@@ -2311,15 +2385,56 @@
         haptic('warn');
       }
 
+      function applyScheduleToSliders(sched) {
+        if (!sched || state.lastSliderSchedKey === sched.key) return;
+        state.lastSliderSchedKey = sched.key;
+
+        var sArr = document.getElementById('slider-arrival');
+        var sCls = document.getElementById('slider-class');
+        var mid = Math.round((sched.betMin + sched.betMax) / 2);
+
+        sArr.min = String(sched.betMin);
+        sArr.max = String(sched.betMax);
+        sCls.min = String(sched.betMin);
+        sCls.max = String(sched.betMax);
+
+        if (!state.editingBet) {
+          state.draftArrMin = sched.defaultArr;
+          state.draftClsMin = sched.defaultCls;
+        }
+
+        document.getElementById('arr-tick-min').textContent = fmtMin(sched.betMin);
+        document.getElementById('arr-tick-mid').textContent = fmtMin(mid);
+        document.getElementById('arr-tick-max').textContent = fmtMin(sched.betMax);
+        document.getElementById('cls-tick-min').textContent = fmtMin(sched.betMin);
+        document.getElementById('cls-tick-mid').textContent = fmtMin(mid);
+        document.getElementById('cls-tick-max').textContent = fmtMin(sched.betMax);
+
+        var testBadge = document.getElementById('open-test-badge');
+        if (testBadge) testBadge.classList.toggle('hidden', !sched.isTest);
+        var lockHint = document.getElementById('my-bet-lock-hint');
+        if (lockHint) lockHint.textContent = sched.closeLabel + ' 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與通報按鈕';
+
+        var ruleEl = document.getElementById('rule-strip-text');
+        if (ruleEl) {
+          ruleEl.innerHTML = sched.isTest
+            ? '今晚加開測試場：<b>20:10～20:15</b> 開放下注（資料與正式場隔離）；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。'
+            : '每週一、四、五 <b>12:00～12:50</b> 開放下注；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。';
+        }
+
+        updateTimePickerUI(true, true, false);
+      }
+
       function updateTimePickerUI(syncArrInput, syncClsInput, animateTick) {
-        var arr = clampMin(state.draftArrMin, DEFAULT_ARR);
-        var cls = Math.max(arr, clampMin(state.draftClsMin, DEFAULT_CLS));
+        var sched = getCurrentSchedule();
+        var arr = clampMin(state.draftArrMin, sched.defaultArr, sched);
+        var cls = Math.max(arr, clampMin(state.draftClsMin, sched.defaultCls, sched));
         state.draftArrMin = arr;
         state.draftClsMin = cls;
 
-        var span = BET_MAX - BET_MIN;
-        var arrPct = Math.round(((arr - BET_MIN) / span) * 1000) / 10;
-        var clsPct = Math.round(((cls - BET_MIN) / span) * 1000) / 10;
+        var span = Math.max(1, sched.betMax - sched.betMin);
+        var arrPct = Math.round(((arr - sched.betMin) / span) * 1000) / 10;
+        var clsPct = Math.round(((cls - sched.betMin) / span) * 1000) / 10;
 
         var arrEl = document.getElementById('readout-arrival');
         var clsEl = document.getElementById('readout-class');
@@ -2348,7 +2463,8 @@
       }
 
       function setArrivalMin(val, isDrag) {
-        var next = clampMin(val, DEFAULT_ARR);
+        var sched = getCurrentSchedule();
+        var next = clampMin(val, sched.defaultArr, sched);
         state.draftArrMin = next;
         var pushedCls = false;
         if (state.draftClsMin < next) {
@@ -2359,7 +2475,8 @@
       }
 
       function setClassMin(val, isDrag) {
-        var next = clampMin(val, DEFAULT_CLS);
+        var sched = getCurrentSchedule();
+        var next = clampMin(val, sched.defaultCls, sched);
         if (next < state.draftArrMin) {
           next = state.draftArrMin;
           flashConstraintHint();
@@ -2417,10 +2534,10 @@
       // =======================================================================
       // FIREBASE CONNECTION & SCOPED LISTENERS
       // =======================================================================
-      function sessionDocRef(dk) { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk); }
-      function betsColRef(dk) { return fb.collection(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk, 'bets'); }
-      function betSeatRef(dk, seat) { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', dk, 'bets', 'seat_' + seat); }
-      function summaryDocRef() { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', 'summary'); }
+      function sessionDocRef(sk) { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sk); }
+      function betsColRef(sk) { return fb.collection(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sk, 'bets'); }
+      function betSeatRef(sk, seat) { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions', sk, 'bets', 'seat_' + seat); }
+      function summaryDocRef(sumId) { return fb.doc(db, 'artifacts', APP_ID, 'public', 'data', 'chem_meta', sumId || 'summary'); }
 
       function clearDataListeners() {
         clearTimeout(healTimer);
@@ -2548,14 +2665,20 @@
       function bindTodayListeners(force) {
         if (!fb || !db || !state.userId) return;
         var now = getTaipeiNow();
-        if (!force && state.activeDateKey === now.dateKey && dataUnsubs.length) return;
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
+        if (!force && state.activeSessionKey === sched.sessionKey && state.activeSummaryId === sched.summaryId && dataUnsubs.length) return;
 
         clearDataListeners();
         state.activeDateKey = now.dateKey;
+        state.activeSessionKey = sched.sessionKey;
+        state.activeSummaryId = sched.summaryId;
         state.session = null;
+        state.betsToday = [];
         state.lastSeatSig = '';
         state.lastBetsSig = '';
         state.lastProbSig = '';
+
+        applyScheduleToSliders(sched);
 
         watchdogTimer = setTimeout(function () {
           if (state.cloudStatus === 'connecting') {
@@ -2567,17 +2690,19 @@
 
         scheduleRender({ clock: true, bets: true, reports: true, probs: true, diag: true });
         var todayKey = now.dateKey;
+        var sessionKey = sched.sessionKey;
+        var summaryId = sched.summaryId;
 
-        dataUnsubs.push(fb.onSnapshot(sessionDocRef(todayKey), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(sessionDocRef(sessionKey), function (snap) {
           var incoming = snap.exists() ? snap.data() : null;
           state.session = incoming;
           var nowArr = (incoming && incoming.arrivalConfirmedMin !== undefined) ? incoming.arrivalConfirmedMin : null;
           var nowCls = (incoming && incoming.classConfirmedMin !== undefined) ? incoming.classConfirmedMin : null;
           var nowCan = Boolean(incoming && incoming.cancelled);
 
-          if (!tracker.initDone || tracker.dateKey !== todayKey) {
+          if (!tracker.initDone || tracker.dateKey !== sessionKey) {
             tracker.initDone = true;
-            tracker.dateKey = todayKey;
+            tracker.dateKey = sessionKey;
             tracker.arrivedMin = nowArr;
             tracker.classMin = nowCls;
             tracker.cancelled = nowCan;
@@ -2600,7 +2725,7 @@
             clearTimeout(healTimer);
             healTimer = setTimeout(function () {
               if (state.session && state.session.settled && !state.session.cancelled && !state.session.summarySynced) {
-                syncSummaryAfterSettlement(todayKey, state.session);
+                syncSummaryAfterSettlement(sessionKey, summaryId, todayKey, state.session);
               }
             }, 1500 + Math.random() * 2500);
           }
@@ -2609,14 +2734,14 @@
           scheduleRender({ clock: true, reports: true, probs: true });
         }, function (err) { logCloudError('SessionSnap', err); scheduleAutoRetry(); }));
 
-        dataUnsubs.push(fb.onSnapshot(betsColRef(todayKey), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(betsColRef(sessionKey), function (snap) {
           var list = [];
           snap.forEach(function (d) {
             var v = d.data();
             var seatNum = v ? clampSeat(v.seat) : null;
             if (!seatNum) return;
-            var arrM = clampMin(v.arrivalMin, DEFAULT_ARR);
-            var clsM = Math.max(arrM, clampMin(v.classMin, DEFAULT_CLS));
+            var arrM = clampMin(v.arrivalMin, sched.defaultArr, sched);
+            var clsM = Math.max(arrM, clampMin(v.classMin, sched.defaultCls, sched));
             list.push({
               seat: seatNum,
               nickname: sanitizeNickname(v.nickname, seatNum),
@@ -2627,16 +2752,16 @@
           });
           list.sort(function (a, b) { return a.seat - b.seat; });
           state.betsToday = list;
-          saveCachedBets(todayKey, list);
+          saveCachedBets(sessionKey, list);
           markSynced();
           scheduleRender({ bets: true, probs: true, lb: true });
         }, function (err) { logCloudError('BetsSnap', err); scheduleAutoRetry(); }));
 
-        dataUnsubs.push(fb.onSnapshot(summaryDocRef(), function (snap) {
+        dataUnsubs.push(fb.onSnapshot(summaryDocRef(summaryId), function (snap) {
           var data = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
           state.summary = { leaderboard: data.leaderboard || {}, history: Array.isArray(data.history) ? data.history : [] };
           state.summaryVersion += 1;
-          saveCachedSummary(state.summary);
+          saveCachedSummary(summaryId, state.summary);
           markSynced();
           scheduleRender({ lb: true, chart: true, probs: true });
         }, function (err) { logCloudError('SummarySnap', err); scheduleAutoRetry(); }));
@@ -2650,7 +2775,7 @@
       // =======================================================================
       function submitBet(seat, nickname, arrivalMin, classMin, isEdit) {
         if (state.practiceMode) {
-          toast('目前為練習模式，週一／四／五 12:00 開盤後才可送出', 'info');
+          toast('目前為練習模式，開盤後才可送出', 'info');
           return;
         }
         if (Date.now() < state.betCooldownUntil) return;
@@ -2662,6 +2787,7 @@
         var validSeat = clampSeat(seat);
         if (!validSeat) { toast('請選擇正確的座號 (1–38)', 'warn'); return; }
         var now = getTaipeiNow();
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
         if (state.submittingBet || getPhase(now) !== 'open') {
           toast('目前已非開盤下注時段', 'warn');
           return;
@@ -2678,10 +2804,9 @@
 
         var targetSeat = isEdit ? Number(mine.seat) : validSeat;
         var cleanNick = sanitizeNickname(nickname, targetSeat);
-        var ref = betSeatRef(now.dateKey, targetSeat);
-        var safeArr = clampMin(arrivalMin, DEFAULT_ARR);
-        var safeCls = Math.max(safeArr, clampMin(classMin, DEFAULT_CLS));
-
+        var ref = betSeatRef(sched.sessionKey, targetSeat);
+        var safeArr = clampMin(arrivalMin, sched.defaultArr, sched);
+        var safeCls = Math.max(safeArr, clampMin(classMin, sched.defaultCls, sched));
         function finishBet() {
           state.submittingBet = false;
           btn.disabled = false;
@@ -2727,7 +2852,8 @@
         }
         if (Date.now() < state.reportCooldownUntil) return;
         var now = getTaipeiNow();
-        if (getPhase(now) !== 'locked') { toast('12:50 封盤後才可通報', 'warn'); return; }
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
+        if (getPhase(now) !== 'locked') { toast(sched.closeLabel + ' 封盤後才可通報', 'warn'); return; }
         if (type === 'classStart' && !isArrivedConfirmed()) { toast('請先完成「老師來了」3 人通報確認', 'warn'); return; }
         if ((type === 'arrived' && isArrivedConfirmed()) || (type === 'classStart' && isClassConfirmed())) return;
 
@@ -2739,11 +2865,10 @@
         state.reportCooldownUntil = Date.now() + 1200;
         renderReports();
         var dateKey = now.dateKey;
-        var currentMin = Math.max(BET_MIN, now.totalMin);
-        var sRef = sessionDocRef(dateKey);
-
-        runTxWithRetry(function (tx) {
-          return tx.get(sRef).then(function (snap) {
+        var sessionKey = sched.sessionKey;
+        var summaryId = sched.summaryId;
+        var currentMin = Math.max(sched.betMin, now.totalMin);
+        var sRef = sessionDocRef(sessionKey);
             var base = snap.exists() ? snap.data() : {
               dateKey: dateKey, weekday: now.weekday, arrReports: {}, clsReports: {}, cancelReports: {},
               arrivalConfirmedMin: null, classConfirmedMin: null, settled: false, cancelled: false, summarySynced: false
@@ -2824,7 +2949,7 @@
             trackAnalytics('class_confirmed');
             haptic('success');
             toast('滿 3 人通報確認，本場已完成最終結算', 'success');
-            if (outcome.settledDoc) syncSummaryAfterSettlement(dateKey, outcome.settledDoc);
+            if (outcome.settledDoc) syncSummaryAfterSettlement(sessionKey, summaryId, dateKey, outcome.settledDoc);
           } else {
             trackAnalytics('report_voted', { type: type });
             haptic('medium');
@@ -2839,9 +2964,9 @@
         });
       }
 
-      function syncSummaryAfterSettlement(dateKey, settledDoc) {
+      function syncSummaryAfterSettlement(sessionKey, summaryId, dateKey, settledDoc) {
         if (!fb || !db || !settledDoc || !settledDoc.settled || settledDoc.cancelled) return;
-        var sumRef = summaryDocRef();
+        var sumRef = summaryDocRef(summaryId);
         var arrMin = Number(settledDoc.arrivalConfirmedMin);
         var clsMin = Number(settledDoc.classConfirmedMin);
         var shortLabel = dateKey.slice(5, 7) + '/' + dateKey.slice(8, 10);
@@ -2864,7 +2989,7 @@
           return tx.get(sumRef).then(function (snap) {
             var cur = snap.exists() ? snap.data() : { leaderboard: {}, history: [] };
             var history = Array.isArray(cur.history) ? cur.history.slice() : [];
-            for (var hi = 0; hi < history.length; hi++) if (history[hi].d === dateKey) return;
+            for (var hi = 0; hi < history.length; hi++) if (history[hi].d === sessionKey) return;
 
             var lb = mergeObj(cur.leaderboard || {});
             for (var i = 0; i < betsSnap.length; i++) {
@@ -2891,13 +3016,12 @@
                 bestErr: nextBest,
                 winCount: (Number(prev.winCount) || 0) + (sk === winSeat ? 1 : 0)
               };
-            }
-            history.push({ d: dateKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: winner });
+            history.push({ d: sessionKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: winner });
             var trimmed = history.length > MAX_HISTORY_KEEP ? history.slice(-MAX_HISTORY_KEEP) : history;
             tx.set(sumRef, { leaderboard: lb, history: trimmed, updatedAt: getNowMs() });
           });
         }).then(function () {
-          fb.updateDoc(sessionDocRef(dateKey), { summarySynced: true }).then(function () {}, function () {});
+          fb.updateDoc(sessionDocRef(sessionKey), { summarySynced: true }).then(function () {}, function () {});
         }, function (err) { logCloudError('SyncSummary', err); });
       }
 
@@ -2907,12 +3031,13 @@
       function enterEditBetMode() {
         var mine = getMyBet();
         if (!mine || getPhase() !== 'open') return;
+        var sched = getCurrentSchedule();
         state.editingBet = true;
         document.getElementById('seat-select').value = String(mine.seat);
         document.getElementById('nickname-input').value = mine.nickname === (mine.seat + '號') ? '' : mine.nickname;
-        state.draftArrMin = clampMin(mine.arrivalMin, DEFAULT_ARR);
-        state.draftClsMin = Math.max(state.draftArrMin, clampMin(mine.classMin, DEFAULT_CLS));
-        updateTimePickerUI(true, true);
+        state.draftArrMin = clampMin(mine.arrivalMin, sched.defaultArr, sched);
+        state.draftClsMin = Math.max(state.draftArrMin, clampMin(mine.classMin, sched.defaultCls, sched));
+        updateTimePickerUI(true, true, false);
         scheduleRender({ bets: true });
       }
 
@@ -2964,12 +3089,34 @@
         sCls.addEventListener('touchcancel', function () { updateTimePickerUI(false, true, false); }, { passive: true });
         sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true, false); });
         sCls.addEventListener('blur', function () { updateTimePickerUI(false, true, false); });
+
+        var stepBtns = document.querySelectorAll('.step-btn');
+        for (var k = 0; k < stepBtns.length; k++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var target = btn.getAttribute('data-target');
+              var delta = Number(btn.getAttribute('data-delta')) || 0;
+              adjustTime(target, delta);
+            });
+          })(stepBtns[k]);
+        }
+
+        document.getElementById('nickname-input').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            this.blur();
+          }
+        });
+
+        document.getElementById('bet-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var seat = Number(sel.value);
           var nick = document.getElementById('nickname-input').value.trim() || (seat + '號');
           submitBet(seat, nick, state.draftArrMin, state.draftClsMin, state.editingBet);
         });
         document.getElementById('btn-edit-bet').addEventListener('click', enterEditBetMode);
         document.getElementById('btn-cancel-edit').addEventListener('click', exitEditBetMode);
-        updateTimePickerUI(true, true);
+        applyScheduleToSliders(getCurrentSchedule());
       }
 
       function syncSeats() {
@@ -3145,7 +3292,7 @@
             : (state.cloudStatus === 'slow' ? '網路較慢（背景重試中）'
               : (state.cloudStatus === 'error' ? '連線異常（自動重試中）' : '連線中')));
         document.getElementById('diag-uid').textContent = state.userId || '--';
-        document.getElementById('diag-session').textContent = state.activeDateKey || getTaipeiNow().dateKey;
+        document.getElementById('diag-session').textContent = state.activeSessionKey || getCurrentSchedule().sessionKey;
         document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
 
         var offEl = document.getElementById('diag-offset');
@@ -3164,7 +3311,9 @@
 
       function renderClockAndViews() {
         var now = getTaipeiNow();
+        var sched = getScheduleForDate(now.dateKey, now.weekday);
         var phase = getPhase(now);
+        applyScheduleToSliders(sched);
         if (phase !== 'idle' && state.practiceMode) state.practiceMode = false;
 
         if (state.lastDateText !== now.fullDateWeekday) {
@@ -3191,14 +3340,14 @@
             document.getElementById('next-open-countdown').textContent = nextTxt;
           }
         } else if (phase === 'open' && !state.practiceMode) {
-          var lockTxt = '封盤倒數 ' + fmtMMSS(CLOSE_SEC - now.totalSec);
+          var lockTxt = '封盤倒數 ' + fmtMMSS(sched.closeSec - now.totalSec);
           if (state.lastCountdownText !== lockTxt) {
             state.lastCountdownText = lockTxt;
             document.getElementById('open-lock-countdown').textContent = lockTxt;
           }
         }
 
-        var viewSig = phase + '|' + (state.practiceMode ? '1' : '0') + '|' + (settled ? '1' : '0') + '|' + (cancelled ? '1' : '0') + '|' + arrDoneVal + '|' + clsDoneVal;
+        var viewSig = phase + '|' + sched.key + '|' + (state.practiceMode ? '1' : '0') + '|' + (settled ? '1' : '0') + '|' + (cancelled ? '1' : '0') + '|' + arrDoneVal + '|' + clsDoneVal;
         if (viewSig !== state.lastViewSig) {
           state.lastViewSig = viewSig;
           var pill = document.getElementById('header-phase');
@@ -3210,7 +3359,7 @@
             pill.textContent = cancelled ? '今日流局' : (settled ? '今日已收盤' : '休盤中');
             pill.className = 'phase-badge';
             document.getElementById('idle-title').textContent = cancelled ? '今日已流局（無課／調課）'
-              : (settled ? '今日化學課賭盤已開獎' : '目前非開盤時段');
+              : (settled ? (sched.isTest ? '今晚測試場已開獎' : '今日化學課賭盤已開獎') : '目前非開盤時段');
             var sum = document.getElementById('idle-today-summary');
             if (settled && !cancelled) {
               sum.classList.remove('hidden');
@@ -3232,7 +3381,7 @@
               document.getElementById('open-lock-countdown').classList.add('hidden');
               document.getElementById('open-bet-count-wrap').classList.add('hidden');
             } else {
-              pill.textContent = '開盤下注中';
+              pill.textContent = sched.isTest ? '測試場開盤中' : '開盤下注中';
               pill.className = 'phase-badge is-open';
               document.getElementById('practice-badge').classList.add('hidden');
               document.getElementById('btn-exit-practice').classList.add('hidden');
@@ -3244,7 +3393,7 @@
             vLocked.classList.add('hidden');
             triggerAnim(vOpen, 'panel-enter');
           } else {
-            pill.textContent = '已封盤';
+            pill.textContent = sched.isTest ? '測試場已封盤' : '已封盤';
             pill.className = 'phase-badge is-locked';
             vIdle.classList.add('hidden');
             vOpen.classList.add('hidden');
@@ -3257,7 +3406,7 @@
           var prevPhase = state.lastPhase;
           state.lastPhase = phase;
           if (prevPhase === 'open' && phase === 'locked') {
-            toast('12:50 已準時封盤', 'info');
+            toast(sched.closeLabel + ' 已準時封盤', 'info');
           }
           if (phase !== 'open' && state.editingBet) {
             state.editingBet = false;
@@ -3290,11 +3439,11 @@
           document.getElementById('my-bet-arrival').textContent = fmtMin(myBet.arrivalMin);
           document.getElementById('my-bet-class').textContent = fmtMin(myBet.classMin);
         } else {
-          card.classList.add('hidden');
-          form.classList.remove('hidden');
-          if (!state.submittingBet) {
-            if (state.practiceMode) {
-              btnSubmit.disabled = true;
+          var sched = getScheduleForDate(now.dateKey, now.weekday);
+          var nowMin = Math.max(sched.betMin, now.totalMin);
+          var endMin = Math.max(sched.betMax + 10, nowMin + 20);
+          var hist = state.summary.history;
+          var meanM = isArrTab ? sched.defaultArr : sched.defaultCls;
               btnSubmit.textContent = '練習模式（開盤後才能送出）';
             } else {
               btnSubmit.disabled = false;
@@ -3831,11 +3980,12 @@
       }
 
       function renderChart() {
+        var sched = getCurrentSchedule();
         var allHist = state.summary.history || [];
         var list = state.chartTab === 'ALL' ? allHist
           : allHist.filter(function (h) { return String(h.w) === String(state.chartTab); });
 
-        var sig = state.chartTab + '|' + state.chartMode + '|' + state.summaryVersion + '|' + list.length + '|' + allHist.length;
+        var sig = state.chartTab + '|' + state.chartMode + '|' + sched.key + '|' + state.summaryVersion + '|' + list.length + '|' + allHist.length;
         if (sig === state.lastChartSig) return;
         state.lastChartSig = sig;
 
@@ -3845,7 +3995,7 @@
           for (var i = 0; i < list.length; i++) { sumA += Number(list[i].a); sumC += Number(list[i].c); }
           var avgA = sumA / list.length;
           var avgC = sumC / list.length;
-          var late = Math.round(avgA - BASELINE_MIN);
+          var late = Math.round(avgA - sched.baselineMin);
           var warmup = Math.max(0, Math.round(avgC - avgA));
           document.getElementById('stat-avg-arrival').textContent = fmtMin(avgA);
           document.getElementById('stat-avg-class').textContent = fmtMin(avgC);
@@ -3874,7 +4024,7 @@
           var labels = viewList.map(function (h) { return h.l || ''; });
           var arrData = viewList.map(function (h) { return Number(h.a); });
           var clsData = viewList.map(function (h) { return Number(h.c); });
-          var minVal = BET_MIN, maxVal = BET_MAX;
+          var minVal = sched.betMin, maxVal = sched.betMax;
           for (var vi = 0; vi < arrData.length; vi++) {
             if (arrData[vi] < minVal) minVal = arrData[vi];
             if (clsData[vi] + 5 > maxVal) maxVal = clsData[vi] + 5;
@@ -3893,7 +4043,7 @@
             var sa = 0, sc = 0;
             for (var r = 0; r < c; r++) { sa += Number(rows[r].a); sc += Number(rows[r].c); }
             var aa = sa / c, ac = sc / c;
-            return { w: d.w, name: d.name, count: c, avgA: aa, avgC: ac, avgLate: aa - BASELINE_MIN, avgWarmup: Math.max(0, ac - aa) };
+            return { w: d.w, name: d.name, count: c, avgA: aa, avgC: ac, avgLate: aa - sched.baselineMin, avgWarmup: Math.max(0, ac - aa) };
           });
           empty.classList.toggle('hidden', allHist.length > 0);
           drawWeekdayChart(document.getElementById('statsChart'), wkStats);
@@ -3919,12 +4069,13 @@
           if (!list.length) {
             distWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動繪製遲到與暖機分布</div>';
           } else {
+            var bBase = sched.baselineMin;
             var lateBuckets = [
-              { label: '準時 (≤13:00)', count: 0, color: '#10b981' },
-              { label: '小遲 (13:01–13:05)', count: 0, color: '#0f766e' },
-              { label: '中遲 (13:06–13:10)', count: 0, color: '#f59e0b' },
-              { label: '大遲 (13:11–13:15)', count: 0, color: '#ea580c' },
-              { label: '超遲 (13:16+)', count: 0, color: '#e11d48' }
+              { label: '準時 (≤' + fmtMin(bBase) + ')', count: 0, color: '#10b981' },
+              { label: '小遲 (+1–5分)', count: 0, color: '#0f766e' },
+              { label: '中遲 (+6–10分)', count: 0, color: '#f59e0b' },
+              { label: '大遲 (+11–15分)', count: 0, color: '#ea580c' },
+              { label: '超遲 (+16分以上)', count: 0, color: '#e11d48' }
             ];
             var wuBuckets = [
               { label: '快速開課 (0–3分)', count: 0, color: '#0f766e' },
@@ -3933,7 +4084,7 @@
               { label: '重度拖延 (15分+)', count: 0, color: '#e11d48' }
             ];
             for (var di = 0; di < list.length; di++) {
-              var la = Number(list[di].a) - BASELINE_MIN;
+              var la = Number(list[di].a) - bBase;
               if (la <= 0) lateBuckets[0].count++;
               else if (la <= 5) lateBuckets[1].count++;
               else if (la <= 10) lateBuckets[2].count++;
@@ -3965,7 +4116,7 @@
             var onTimeCount = 0;
             for (var ri = 0; ri < list.length; ri++) {
               var item = list[ri];
-              if (Number(item.a) <= BASELINE_MIN) onTimeCount++;
+              if (Number(item.a) <= sched.baselineMin) onTimeCount++;
               if (Number(item.a) < Number(earliest.a)) earliest = item;
               if (Number(item.a) > Number(latest.a)) latest = item;
               if ((Number(item.c) - Number(item.a)) > (Number(longestWu.c) - Number(longestWu.a))) longestWu = item;
@@ -3975,7 +4126,7 @@
             recWrap.innerHTML =
               '<div class="record-grid">' +
                 '<div class="record-card" style="background:var(--teal-soft);border-color:var(--teal-border);"><div class="award-k">最早到教室</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--teal-dark);">' + fmtMin(earliest.a) + '</div><div class="award-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</div></div>' +
-                '<div class="record-card" style="background:var(--rose-soft);border-color:var(--rose-border);"><div class="award-k">最晚遲到紀錄</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--rose-dark);">' + fmtMin(latest.a) + '</div><div class="award-s">' + esc(latest.l || '') + '（遲到 ' + Math.max(0, Math.round(Number(latest.a) - BASELINE_MIN)) + ' 分）</div></div>' +
+                '<div class="record-card" style="background:var(--rose-soft);border-color:var(--rose-border);"><div class="award-k">最晚遲到紀錄</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--rose-dark);">' + fmtMin(latest.a) + '</div><div class="award-s">' + esc(latest.l || '') + '（遲到 ' + Math.max(0, Math.round(Number(latest.a) - sched.baselineMin)) + ' 分）</div></div>' +
                 '<div class="record-card" style="background:var(--amber-soft);border-color:var(--amber-border);"><div class="award-k">最長暖機時間</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--amber-dark);">' + Math.max(0, Math.round(Number(longestWu.c) - Number(longestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(longestWu.l || '') + ' (' + fmtMin(longestWu.a) + '→' + fmtMin(longestWu.c) + ')</div></div>' +
                 '<div class="record-card"><div class="award-k">最快進門開課</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--text);">' + Math.max(0, Math.round(Number(fastestWu.c) - Number(fastestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(fastestWu.l || '') + '（準時率 ' + onTimePct + '%）</div></div>' +
               '</div>';
@@ -4202,7 +4353,8 @@
       function tickHeartbeat() {
         safeRun(function () {
           var now = getTaipeiNow();
-          if (state.userId && state.activeDateKey && state.activeDateKey !== now.dateKey) bindTodayListeners(true);
+          var sched = getScheduleForDate(now.dateKey, now.weekday);
+          if (state.userId && state.activeSessionKey && state.activeSessionKey !== sched.sessionKey) bindTodayListeners(true);
           renderClockAndViews();
           if (getPhase(now) === 'locked') renderProbs();
         });

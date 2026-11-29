@@ -815,6 +815,125 @@
       color: var(--text-4);
     }
 
+    /* Fun Tables, Awards & Multi-Mode Charts */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mode-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-3);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .mode-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .fun-awards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .award-card {
+      border-radius: 12px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .award-card.teal { background: var(--teal-soft); border-color: var(--teal-border); }
+    .award-card.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .award-card.rose { background: var(--rose-soft); border-color: var(--rose-border); }
+    .award-k { font-size: 11px; font-weight: 800; color: var(--text-3); }
+    .award-v { font-size: 13px; font-weight: 900; color: var(--text); }
+    .award-s { font-size: 11px; font-weight: 600; color: var(--text-3); }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-2);
+    }
+    .tag-pill.opt { background: #ecfeff; color: #0e7490; }
+    .tag-pill.pes { background: #fff7ed; color: #c2410c; }
+    .tag-pill.bal { background: var(--teal-soft); color: var(--teal-dark); }
+
+    .dist-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    .dist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .dist-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .dist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .dist-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .dist-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .record-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .record-card {
+      border-radius: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wk-verdict {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
     details.hist-box {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -1180,19 +1299,24 @@
     <!-- LOWER GRID: LEADERBOARD & STATS -->
     <section class="grid-bottom">
 
-      <!-- LEADERBOARD -->
+      <!-- LEADERBOARD & FUN TABLES -->
       <div class="card">
         <div class="section-head">
-          <h2 class="section-title">🏆 神準排行榜</h2>
-          <div class="seg-group">
-            <button data-lb="all" type="button" class="lb-tab seg-btn active-teal">全部</button>
+          <h2 class="section-title">🏆 排行榜與趣味表</h2>
+          <div class="seg-group" style="flex-wrap:wrap;">
+            <button data-lb="all" type="button" class="lb-tab seg-btn active-teal">總榜</button>
             <button data-lb="arrival" type="button" class="lb-tab seg-btn">到教室</button>
-            <button data-lb="class" type="button" class="lb-tab seg-btn">開始上課</button>
+            <button data-lb="class" type="button" class="lb-tab seg-btn">開課</button>
+            <button data-lb="fun" type="button" class="lb-tab seg-btn">🎭 趣味榜</button>
+            <button data-lb="today" type="button" class="lb-tab seg-btn">⚡ 本場表</button>
           </div>
         </div>
+
+        <div id="lb-fun-awards" class="fun-awards-grid hidden tnum"></div>
+
         <div class="table-wrap">
           <table class="lb-table tnum">
-            <thead>
+            <thead id="leaderboard-head">
               <tr>
                 <th class="text-center" style="width:36px;">#</th>
                 <th>同學</th>
@@ -1208,10 +1332,10 @@
         </div>
       </div>
 
-      <!-- TIME STATS & NATIVE CHART -->
+      <!-- TIME STATS & MULTI-MODE CHARTS / TABLES -->
       <div class="card stack-14">
         <div class="section-head" style="margin-bottom:0;">
-          <h2 class="section-title">📊 時間統計</h2>
+          <h2 class="section-title">📊 時間統計與圖表</h2>
           <div class="seg-group">
             <button data-chart="ALL" type="button" class="chart-tab seg-btn active-dark">全部</button>
             <button data-chart="1" type="button" class="chart-tab seg-btn">週一</button>
@@ -1239,10 +1363,24 @@
           </div>
         </div>
 
-        <div class="chart-shell">
-          <canvas id="statsChart" class="chart-canvas"></canvas>
-          <div id="chart-empty-overlay" class="chart-empty">尚無歷史統計紀錄</div>
+        <!-- 4 Visualization & Table Modes -->
+        <div class="mode-bar">
+          <button type="button" data-chart-mode="line" class="chart-mode-btn mode-btn active">📈 趨勢折線</button>
+          <button type="button" data-chart-mode="weekday" class="chart-mode-btn mode-btn">📊 星期PK</button>
+          <button type="button" data-chart-mode="dist" class="chart-mode-btn mode-btn">🎯 遲到分布</button>
+          <button type="button" data-chart-mode="records" class="chart-mode-btn mode-btn">🔥 紀錄之最</button>
         </div>
+
+        <div id="stats-mode-canvas">
+          <div class="chart-shell">
+            <canvas id="statsChart" class="chart-canvas"></canvas>
+            <div id="chart-empty-overlay" class="chart-empty">尚無歷史統計紀錄</div>
+          </div>
+          <div id="weekday-table-wrap" class="hidden" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="stats-mode-dist" class="stack-14 hidden tnum"></div>
+        <div id="stats-mode-records" class="stack-10 hidden tnum"></div>
 
         <details id="history-details" class="hist-box">
           <summary>
@@ -1354,6 +1492,9 @@
           b.textContent = '提示：' + msg + '（可重新整理或點右上角重連）';
           b.classList.remove('hidden');
         }
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
       });
 
       function mergeObj() {
@@ -1553,6 +1694,7 @@
         probTab: 'arrival',
         lbTab: 'all',
         chartTab: 'ALL',
+        chartMode: 'line',
         installTab: 'ios',
         practiceMode: false,
         editingBet: false,
@@ -1583,438 +1725,14 @@
       };
 
       // =======================================================================
-      // DEVICE DETECTION & ADD TO HOME SCREEN
+      // RAF RENDER SCHEDULER (ISOLATED PER-WIDGET ERROR GUARD)
       // =======================================================================
-      function getDeviceEnv() {
-        var ua = navigator.userAgent || '';
-        var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-        var isIPhone = /iPhone|iPod/i.test(ua);
-        var isIOS = isIPad || isIPhone;
-        var isAndroid = /Android/i.test(ua);
-        var isInApp = /Line\/|Instagram|FBAN|FBAV|MicroMessenger/i.test(ua);
-        var isCriOS = /CriOS/i.test(ua);
-        var isFirefox = /Firefox/i.test(ua) && !isIOS;
-        var isSamsung = /SamsungBrowser/i.test(ua);
-        return {
-          isIPad: isIPad,
-          isIOS: isIOS,
-          isAndroid: isAndroid,
-          isInApp: isInApp,
-          isCriOS: isCriOS,
-          isFirefox: isFirefox,
-          isSamsung: isSamsung,
-          platformTab: isIOS ? 'ios' : (isAndroid ? 'android' : 'desktop')
-        };
-      }
-
-      function isRunningStandalone() {
-        var mq = window.matchMedia ? window.matchMedia('(display-mode: standalone)').matches : false;
-        var iosStandalone = window.navigator && window.navigator.standalone === true;
-        var androidRef = document.referrer && document.referrer.indexOf('android-app://') === 0;
-        return Boolean(mq || iosStandalone || androidRef);
-      }
-
-      function updateInstallUI() {
-        var headerBtn = document.getElementById('btn-open-install');
-        var nativeBtn = document.getElementById('btn-native-install');
-        if (headerBtn) headerBtn.classList.toggle('hidden', isRunningStandalone());
-        if (nativeBtn) nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
-      }
-
-      function renderInstallGuide(tab) {
-        state.installTab = tab;
-        var env = getDeviceEnv();
-        var tabs = document.querySelectorAll('.inst-tab');
-        for (var i = 0; i < tabs.length; i++) {
-          tabs[i].classList.toggle('active', tabs[i].getAttribute('data-inst-tab') === tab);
-        }
-
-        var shareSvg = '<svg style="display:inline-block;vertical-align:text-bottom;color:#0f766e;margin:0 2px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>';
-        var plusSvg = '<svg style="display:inline-block;vertical-align:text-bottom;color:#0f766e;margin:0 2px;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
-
-        var inAppWarn = env.isInApp
-          ? '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;color:#92400e;">⚠️ 目前在 App 內建瀏覽器中，請先點「在 Safari / Chrome 開啟」再加到主畫面。</div>'
-          : '';
-
-        var body = document.getElementById('install-guide-body');
-        if (tab === 'ios') {
-          var pos = env.isIPad ? '畫面上方網址列右側' : (env.isCriOS ? '右上角網址列旁' : '畫面下方工具列中央');
-          body.innerHTML = inAppWarn +
-            '<ol class="guide-list">' +
-              '<li>點選' + pos + '的<b>分享按鈕</b> ' + shareSvg + '。</li>' +
-              '<li>往下滑選單，點選「<b>加入主畫面</b>」' + plusSvg + '。</li>' +
-              '<li>點右上角「<b>新增</b>」，桌面就會出現「今天趕進度 🧪」圖示。</li>' +
-            '</ol>';
-        } else if (tab === 'android') {
-          var menu = env.isFirefox
-            ? '右上角 <b>⋮ 選單</b> → 點選「<b>安裝</b>」或「<b>加到主畫面</b>」'
-            : (env.isSamsung
-              ? '下方工具列 <b>≡ 選單</b> →「<b>將頁面新增至</b>」→「<b>主螢幕</b>」'
-              : '右上角 <b>⋮ 選單</b> → 點選「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」');
-          body.innerHTML = inAppWarn +
-            '<ol class="guide-list">' +
-              '<li>若上方出現「<b>一鍵加入主畫面</b>」可直接點選安裝。</li>' +
-              '<li>或點選瀏覽器' + menu + '。</li>' +
-              '<li>按「<b>安裝／新增</b>」確認即可從桌面快速開啟。</li>' +
-            '</ol>';
-        } else {
-          body.innerHTML =
-            '<ol class="guide-list">' +
-              '<li><b>Chrome / Edge：</b>點網址列右側的「<b>安裝應用程式</b>」圖示（或右上角 <b>⋮ → 儲存並分享 → 安裝頁面為應用程式</b>）。</li>' +
-              '<li><b>Mac Safari：</b>點上方選單列「<b>檔案</b>」→「<b>加入 Dock...</b>」，或點分享按鈕 ' + shareSvg + ' 選「<b>加入 Dock</b>」。</li>' +
-            '</ol>';
+      function safeRun(fn) {
+        try { fn(); } catch (err) {
+          if (window.console && console.error) console.error('[RenderGuard]', err);
         }
       }
 
-      function syncBodyModalLock() {
-        var ids = ['install-modal', 'rules-modal', 'diag-modal', 'settlement-modal'];
-        var anyOpen = false;
-        for (var i = 0; i < ids.length; i++) {
-          var el = document.getElementById(ids[i]);
-          if (el && !el.classList.contains('hidden')) { anyOpen = true; break; }
-        }
-        document.body.classList.toggle('modal-open', anyOpen);
-      }
-
-      function openInstallModal() {
-        renderInstallGuide(getDeviceEnv().platformTab);
-        updateInstallUI();
-        document.getElementById('install-modal').classList.remove('hidden');
-        syncBodyModalLock();
-      }
-
-      function closeInstallModal() {
-        document.getElementById('install-modal').classList.add('hidden');
-        syncBodyModalLock();
-      }
-
-      function triggerNativeInstall() {
-        if (!deferredInstallPrompt) return;
-        var evt = deferredInstallPrompt;
-        deferredInstallPrompt = null;
-        updateInstallUI();
-        try {
-          evt.prompt();
-          if (evt.userChoice && typeof evt.userChoice.then === 'function') {
-            evt.userChoice.then(function (c) {
-              if (c && c.outcome === 'accepted') {
-                toast('✅ 正在加入主畫面...', 'success');
-                closeInstallModal();
-              }
-            }, function () {});
-          }
-        } catch (_) {
-          openInstallModal();
-        }
-      }
-
-      function closeAllModals() {
-        closeInstallModal();
-        document.getElementById('rules-modal').classList.add('hidden');
-        document.getElementById('diag-modal').classList.add('hidden');
-        closeSettlementModal();
-        syncBodyModalLock();
-      }
-
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        updateInstallUI();
-      });
-      window.addEventListener('appinstalled', function () {
-        deferredInstallPrompt = null;
-        updateInstallUI();
-        closeInstallModal();
-        trackAnalytics('app_installed');
-        toast('✅ 已成功加入主畫面！', 'success');
-      });
-
-      // =======================================================================
-      // PURE UTC+8 TAIPEI TIME (ZERO Intl BUGS)
-      // =======================================================================
-      function getNowMs() { return Date.now() + state.serverOffsetMs; }
-
-      function withTimeout(promise, ms, label) {
-        return new Promise(function (resolve, reject) {
-          var timer = setTimeout(function () { reject(new Error((label || '操作') + '逾時')); }, ms);
-          Promise.resolve(promise).then(function (v) {
-            clearTimeout(timer);
-            resolve(v);
-          }, function (err) {
-            clearTimeout(timer);
-            reject(err);
-          });
-        });
-      }
-
-      function syncServerTime() {
-        if (typeof window.fetch !== 'function') return;
-        var t0 = Date.now();
-        withTimeout(window.fetch(window.location.href, { method: 'HEAD', cache: 'no-store' }), 5000, '對時').then(function (res) {
-          var t1 = Date.now();
-          var hdr = res && res.headers ? res.headers.get('date') : null;
-          if (!hdr) return;
-          var serverMs = Date.parse(hdr);
-          if (!isFinite(serverMs)) return;
-          var offset = Math.round((serverMs + Math.max(0, t1 - t0) / 2) - t1);
-          if (Math.abs(offset) <= 30 * 86400000) {
-            state.serverOffsetMs = Math.abs(offset) < 1500 ? 0 : offset;
-            state.serverTimeSynced = true;
-            scheduleRender({ clock: true, diag: true });
-          }
-        }, function () {});
-      }
-
-      function pad2(n) {
-        var s = String(Math.floor(Math.abs(Number(n) || 0)));
-        return s.length < 2 ? ('0' + s) : s;
-      }
-
-      function getTaipeiNow(date) {
-        var baseMs = date ? date.getTime() : getNowMs();
-        var tDate = new Date(baseMs + 8 * 3600 * 1000);
-        var year = tDate.getUTCFullYear();
-        var month = tDate.getUTCMonth() + 1;
-        var day = tDate.getUTCDate();
-        var hour = tDate.getUTCHours();
-        var minute = tDate.getUTCMinutes();
-        var second = tDate.getUTCSeconds();
-        var weekday = tDate.getUTCDay();
-        var mm = pad2(month);
-        var dd = pad2(day);
-        return {
-          year: year, month: month, day: day, weekday: weekday,
-          hour: hour, minute: minute, second: second,
-          dateKey: year + '-' + mm + '-' + dd,
-          fullDateWeekday: year + '/' + mm + '/' + dd + '（' + WEEKDAY_ZH[weekday] + '）',
-          totalSec: hour * 3600 + minute * 60 + second,
-          totalMin: hour * 60 + minute
-        };
-      }
-
-      function taipeiMs(y, m, d, h, mi) { return Date.UTC(y, m - 1, d, h - 8, mi, 0, 0); }
-      function isOpenWeekday(w) { return w === 1 || w === 4 || w === 5; }
-
-      function getNextOpenInfo() {
-        var nowMs = getNowMs();
-        var base = getTaipeiNow(new Date(nowMs));
-        var baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
-        for (var i = 0; i <= 7; i++) {
-          var cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
-          if (!isOpenWeekday(cand.weekday)) continue;
-          var openMs = taipeiMs(cand.year, cand.month, cand.day, 12, 0);
-          if (openMs > nowMs) {
-            var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
-            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' 12:00', diffMs: openMs - nowMs };
-          }
-        }
-        return { label: '星期一 12:00', diffMs: 0 };
-      }
-
-      function fmtMin(m) {
-        if (m === null || m === undefined || isNaN(Number(m))) return '--:--';
-        var norm = ((Math.round(Number(m)) % 1440) + 1440) % 1440;
-        return pad2(Math.floor(norm / 60)) + ':' + pad2(norm % 60);
-      }
-      function fmtClock(sec) {
-        var s = Math.max(0, Math.floor(sec));
-        return pad2(Math.floor(s / 3600) % 24) + ':' + pad2(Math.floor((s % 3600) / 60)) + ':' + pad2(s % 60);
-      }
-      function fmtMMSS(sec) {
-        var s = Math.max(0, Math.floor(sec));
-        return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
-      }
-      function fmtCountdown(ms) {
-        var sec = Math.max(0, Math.floor(ms / 1000));
-        var d = Math.floor(sec / 86400);
-        var hms = fmtClock(sec % 86400);
-        return d > 0 ? (d + '天 ' + hms) : hms;
-      }
-      function accuracyPct(errMin) {
-        return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-Math.abs(errMin) / 15))));
-      }
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, function (c) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-        });
-      }
-
-      // Strict input sanitization & numeric bounds
-      function clampSeat(v) {
-        var n = Math.floor(Number(v));
-        return (isFinite(n) && n >= 1 && n <= 38) ? n : null;
-      }
-      function clampMin(v, fallback) {
-        var n = Math.round(Number(v));
-        if (!isFinite(n)) return fallback;
-        return Math.max(BET_MIN, Math.min(BET_MAX, n));
-      }
-      function sanitizeNickname(raw, seat) {
-        var cleaned = String(raw || '')
-          .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, '')
-          .replace(/\s+/g, ' ')
-          .trim()
-          .slice(0, 20);
-        return cleaned || (seat + '號');
-      }
-
-      function safeGetLS(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
-      function safeSetLS(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
-
-      function loadCachedData() {
-        try {
-          var rawSum = safeGetLS(CACHE_KEY_SUMMARY);
-          if (rawSum) {
-            var parsedSum = JSON.parse(rawSum);
-            if (parsedSum && typeof parsedSum === 'object') {
-              state.summary = {
-                leaderboard: parsedSum.leaderboard && typeof parsedSum.leaderboard === 'object' ? parsedSum.leaderboard : {},
-                history: Array.isArray(parsedSum.history) ? parsedSum.history : []
-              };
-              state.summaryVersion += 1;
-            }
-          }
-          var todayKey = getTaipeiNow().dateKey;
-          var rawBets = safeGetLS(CACHE_KEY_BETS);
-          if (rawBets) {
-            var parsedBets = JSON.parse(rawBets);
-            if (parsedBets && parsedBets.dateKey === todayKey && Array.isArray(parsedBets.list)) {
-              state.betsToday = parsedBets.list;
-            }
-          }
-        } catch (_) {}
-      }
-      function saveCachedSummary(summaryObj) {
-        try { safeSetLS(CACHE_KEY_SUMMARY, JSON.stringify(summaryObj)); } catch (_) {}
-      }
-      function saveCachedBets(dateKey, list) {
-        try { safeSetLS(CACHE_KEY_BETS, JSON.stringify({ dateKey: dateKey, list: list })); } catch (_) {}
-      }
-
-      function getDeviceFallbackId() {
-        var id = safeGetLS('chem_device_id');
-        if (!id) {
-          id = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
-          safeSetLS('chem_device_id', id);
-        }
-        return id;
-      }
-      function loadSavedProfile() {
-        var seat = safeGetLS('chem_last_seat');
-        return { seat: seat ? Number(seat) : null, nickname: safeGetLS('chem_last_nick') || '' };
-      }
-      function saveProfile(seat, nickname) {
-        if (seat) safeSetLS('chem_last_seat', String(seat));
-        var clean = String(nickname || '').trim();
-        if (clean && clean !== (seat + '號')) safeSetLS('chem_last_nick', clean);
-      }
-
-      // =======================================================================
-      // STATE DERIVATION
-      // =======================================================================
-      function isArrivedConfirmed() {
-        var s = state.session;
-        return Boolean(s && s.arrivalConfirmedMin !== null && s.arrivalConfirmedMin !== undefined);
-      }
-      function isClassConfirmed() {
-        var s = state.session;
-        return Boolean(s && s.classConfirmedMin !== null && s.classConfirmedMin !== undefined);
-      }
-      function getPhase(now) {
-        var n = now || getTaipeiNow();
-        if (!isOpenWeekday(n.weekday)) return 'idle';
-        if (state.session && state.session.settled) return 'idle';
-        if (n.totalSec < OPEN_SEC) return 'idle';
-        if (n.totalSec < CLOSE_SEC && !isArrivedConfirmed()) return 'open';
-        return 'locked';
-      }
-      function getMyBet() {
-        if (!state.userId) return null;
-        for (var i = 0; i < state.betsToday.length; i++) {
-          if (state.betsToday[i].actorId === state.userId) return state.betsToday[i];
-        }
-        return null;
-      }
-      function getReportMap(type) {
-        if (!state.session) return null;
-        if (type === 'arrived') return state.session.arrReports || null;
-        if (type === 'classStart') return state.session.clsReports || null;
-        if (type === 'cancel') return state.session.cancelReports || null;
-        return null;
-      }
-      function getReportCount(type) {
-        var m = getReportMap(type);
-        return m ? Object.keys(m).length : 0;
-      }
-      function getReportLabels(type) {
-        var m = getReportMap(type);
-        if (!m) return [];
-        return Object.keys(m).map(function (uid) { return (m[uid] && m[uid].label) ? m[uid].label : '已通報同學'; });
-      }
-      function hasVotedReport(type) {
-        if (!state.userId) return false;
-        var m = getReportMap(type);
-        return Boolean(m && m[state.userId]);
-      }
-
-      // =======================================================================
-      // ULTRA-STABLE TIME PICKER CONTROLLER
-      // =======================================================================
-      function showConstraintHint() {
-        var h = document.getElementById('constraint-hint');
-        if (!h) return;
-        h.style.opacity = '1';
-        clearTimeout(constraintTimer);
-        constraintTimer = setTimeout(function () { h.style.opacity = '0'; }, 1200);
-      }
-
-      function updateTimePickerUI(syncNativeArr, syncNativeCls) {
-        var arr = state.draftArrMin;
-        var cls = state.draftClsMin;
-        var span = BET_MAX - BET_MIN;
-        document.getElementById('readout-arrival').textContent = fmtMin(arr);
-        document.getElementById('readout-class').textContent = fmtMin(cls);
-        document.getElementById('fill-arrival').style.width = (((arr - BET_MIN) / span) * 100).toFixed(2) + '%';
-        document.getElementById('fill-class').style.width = (((cls - BET_MIN) / span) * 100).toFixed(2) + '%';
-
-        var gapEl = document.getElementById('warmup-gap-badge');
-        if (gapEl) {
-          var gap = Math.max(0, cls - arr);
-          gapEl.textContent = gap === 0 ? '進門即上課' : ('進門 +' + gap + '分開課');
-        }
-
-        var sArr = document.getElementById('slider-arrival');
-        var sCls = document.getElementById('slider-class');
-        if (syncNativeArr && Number(sArr.value) !== arr) sArr.value = String(arr);
-        if (syncNativeCls && Number(sCls.value) !== cls) sCls.value = String(cls);
-      }
-
-      function setArrivalMin(rawVal, fromDrag) {
-        var next = Math.max(BET_MIN, Math.min(BET_MAX, Math.round(Number(rawVal) || DEFAULT_ARR)));
-        state.draftArrMin = next;
-        if (state.draftClsMin < next) state.draftClsMin = next;
-        updateTimePickerUI(!fromDrag, true);
-      }
-
-      function setClassMin(rawVal, fromDrag) {
-        var req = Math.max(BET_MIN, Math.min(BET_MAX, Math.round(Number(rawVal) || DEFAULT_CLS)));
-        if (req < state.draftArrMin) {
-          state.draftClsMin = state.draftArrMin;
-          showConstraintHint();
-        } else {
-          state.draftClsMin = req;
-        }
-        updateTimePickerUI(false, !fromDrag);
-      }
-
-      function adjustTime(target, delta) {
-        if (target === 'arr') setArrivalMin(state.draftArrMin + delta, false);
-        else setClassMin(state.draftClsMin + delta, false);
-      }
-
-      // =======================================================================
-      // RAF RENDER SCHEDULER
-      // =======================================================================
       function scheduleRender(flags) {
         for (var k in flags) {
           if (Object.prototype.hasOwnProperty.call(flags, k)) pendingDirty[k] = Boolean(pendingDirty[k] || flags[k]);
@@ -2029,13 +1747,13 @@
             probs: pendingDirty.probs, lb: pendingDirty.lb, chart: pendingDirty.chart, diag: pendingDirty.diag
           };
           pendingDirty = { clock: false, bets: false, reports: false, probs: false, lb: false, chart: false, diag: false };
-          if (f.clock) renderClockAndViews();
-          if (f.bets) { syncSeats(); renderBets(); }
-          if (f.reports) renderReports();
-          if (f.probs) renderProbs();
-          if (f.lb) renderLeaderboard();
-          if (f.chart) renderChart();
-          if (f.diag) renderDiag();
+          if (f.clock) safeRun(renderClockAndViews);
+          if (f.bets) { safeRun(syncSeats); safeRun(renderBets); }
+          if (f.reports) safeRun(renderReports);
+          if (f.probs) safeRun(renderProbs);
+          if (f.lb) safeRun(renderLeaderboard);
+          if (f.chart) safeRun(renderChart);
+          if (f.diag) safeRun(renderDiag);
         });
       }
 
@@ -2427,7 +2145,18 @@
             }
           });
         }).then(function (outcome) {
-          else if (outcome.status === 'confirmed_cancel') {
+          state.submittingReport = false;
+          renderReports();
+          if (!outcome) return;
+          if (outcome.status === 'already_settled') {
+            toast('本場已結算或流局', 'info');
+          } else if (outcome.status === 'already_confirmed') {
+            toast('已滿 3 人通報確認', 'info');
+          } else if (outcome.status === 'need_arrival') {
+            toast('請先完成「老師來了」3 人通報確認', 'warn');
+          } else if (outcome.status === 'withdrawn') {
+            toast('↩️ 已撤回你的通報 (' + outcome.count + '/3)', 'info');
+          } else if (outcome.status === 'confirmed_cancel') {
             trackAnalytics('session_cancelled');
             toast('🚫 已滿 3 人確認今日無課／流局', 'info');
           } else if (outcome.status === 'confirmed_arrived') {
@@ -2468,6 +2197,7 @@
 
         var top5 = {};
         for (var ri = 0; ri < Math.min(5, ranked.length); ri++) top5[String(ranked[ri].seat)] = true;
+        var winSeat = ranked.length ? String(ranked[0].seat) : '';
         var winner = ranked.length ? (ranked[0].seat + '號 ' + ranked[0].nickname) : '';
 
         runTxWithRetry(function (tx) {
@@ -2480,19 +2210,26 @@
             for (var i = 0; i < betsSnap.length; i++) {
               var b = betsSnap[i];
               var sk = String(b.seat);
-              var arrErr = Math.abs(Number(b.arrivalMin) - arrMin);
+              var arrDiff = Number(b.arrivalMin) - arrMin;
+              var arrErr = Math.abs(arrDiff);
               var clsErr = Math.abs(Number(b.classMin) - clsMin);
+              var gameErr = (arrErr + clsErr) / 2;
               var prev = lb[sk] || {
                 seat: Number(b.seat), nickname: b.nickname || (b.seat + '號'),
-                games: 0, arrErr: 0, clsErr: 0, arrScore: 0, clsScore: 0, allScore: 0, exactHits: 0, top5Streak: 0
+                games: 0, arrErr: 0, clsErr: 0, arrScore: 0, clsScore: 0, allScore: 0,
+                exactHits: 0, top5Streak: 0, arrBias: 0, bestErr: null, winCount: 0
               };
+              var nextBest = (prev.bestErr === null || prev.bestErr === undefined) ? gameErr : Math.min(Number(prev.bestErr), gameErr);
               lb[sk] = {
                 seat: Number(b.seat), nickname: b.nickname || prev.nickname,
                 games: prev.games + 1, arrErr: prev.arrErr + arrErr, clsErr: prev.clsErr + clsErr,
                 arrScore: prev.arrScore + accuracyPct(arrErr), clsScore: prev.clsScore + accuracyPct(clsErr),
-                allScore: prev.allScore + accuracyPct((arrErr + clsErr) / 2),
+                allScore: prev.allScore + accuracyPct(gameErr),
                 exactHits: (prev.exactHits || 0) + ((arrErr === 0 || clsErr === 0) ? 1 : 0),
-                top5Streak: top5[sk] ? ((prev.top5Streak || 0) + 1) : 0
+                top5Streak: top5[sk] ? ((prev.top5Streak || 0) + 1) : 0,
+                arrBias: (Number(prev.arrBias) || 0) + arrDiff,
+                bestErr: nextBest,
+                winCount: (Number(prev.winCount) || 0) + (sk === winSeat ? 1 : 0)
               };
             }
             history.push({ d: dateKey, l: shortLabel, w: weekday, a: arrMin, c: clsMin, t: winner });
@@ -3097,24 +2834,133 @@
 
       function renderLeaderboard() {
         var myBet = getMyBet();
-        var sig = state.lbTab + '|' + (myBet ? myBet.seat : '') + '|' + state.summaryVersion;
+        var sig = state.lbTab + '|' + (myBet ? myBet.seat : '') + '|' + state.summaryVersion + '|' + state.betsToday.length + '|' + state.lastBetsSig;
         if (sig === state.lastLbSig) return;
         state.lastLbSig = sig;
 
+        var thead = document.getElementById('leaderboard-head');
         var tbody = document.getElementById('leaderboard-body');
+        var awardsEl = document.getElementById('lb-fun-awards');
+        if (!thead || !tbody || !awardsEl) return;
+
+        // TAB 5: Live Today Matchup Table (works even before any historical settlement)
+        if (state.lbTab === 'today') {
+          awardsEl.classList.add('hidden');
+          thead.innerHTML = '<tr>' +
+            '<th class="text-center" style="width:42px;">座號</th>' +
+            '<th>同學</th>' +
+            '<th class="text-right">進門 / 開課</th>' +
+            '<th class="text-right">暖機猜</th>' +
+            '<th class="text-right">與全班差</th>' +
+          '</tr>';
+          var bets = state.betsToday;
+          if (!bets.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">今日尚無下注，開盤後即時顯示全班預測對決表</td></tr>';
+            return;
+          }
+          var sumArr = 0;
+          for (var bi = 0; bi < bets.length; bi++) sumArr += Number(bets[bi].arrivalMin);
+          var avgArr = sumArr / bets.length;
+          var sortedToday = bets.slice().sort(function (a, b) {
+            return Number(a.arrivalMin) - Number(b.arrivalMin) || Number(a.classMin) - Number(b.classMin);
+          });
+          tbody.innerHTML = sortedToday.map(function (b) {
+            var isMe = myBet && Number(b.seat) === Number(myBet.seat);
+            var wu = Math.max(0, Number(b.classMin) - Number(b.arrivalMin));
+            var diff = Math.round(Number(b.arrivalMin) - avgArr);
+            var diffTxt = diff === 0 ? '剛好均標' : (diff < 0 ? ('早 ' + Math.abs(diff) + '分') : ('晚 ' + diff + '分'));
+            var diffCls = diff < 0 ? 'opt' : (diff > 0 ? 'pes' : 'bal');
+            return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
+              '<td class="text-center mono" style="font-weight:700;color:var(--text-3);">' + b.seat + '號</td>' +
+              '<td style="font-weight:700;">' + esc(b.nickname) + (isMe ? ' <span class="me-tag">我</span>' : '') + '</td>' +
+              '<td class="text-right mono" style="font-size:12px;"><span style="color:var(--teal);font-weight:700;">' + fmtMin(b.arrivalMin) + '</span> / <span style="color:var(--amber);font-weight:700;">' + fmtMin(b.classMin) + '</span></td>' +
+              '<td class="text-right mono" style="font-size:12px;color:var(--text-3);">+' + wu + '分</td>' +
+              '<td class="text-right"><span class="tag-pill ' + diffCls + '">' + diffTxt + '</span></td>' +
+            '</tr>';
+          }).join('');
+          return;
+        }
+
         var lbObj = state.summary.leaderboard || {};
         var entries = [];
         for (var k in lbObj) {
-          if (Object.prototype.hasOwnProperty.call(lbObj, k) && lbObj[k] && lbObj[k].games > 0) entries.push(lbObj[k]);
+          if (Object.prototype.hasOwnProperty.call(lbObj, k) && lbObj[k] && Number(lbObj[k].games) > 0) entries.push(lbObj[k]);
         }
+
+        // TAB 4: Fun Personality & Awards Table
+        if (state.lbTab === 'fun') {
+          thead.innerHTML = '<tr>' +
+            '<th class="text-center" style="width:36px;">#</th>' +
+            '<th>同學</th>' +
+            '<th class="text-center">預測流派</th>' +
+            '<th class="text-right">最佳誤差</th>' +
+            '<th class="text-right">奪冠 / 徽章</th>' +
+          '</tr>';
+          if (!entries.length) {
+            awardsEl.classList.add('hidden');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">開獎 1 場後自動頒發神準王、樂觀派、悲觀派與反指標稱號！</td></tr>';
+            return;
+          }
+          var funRows = entries.map(function (x) {
+            var g = Number(x.games) || 1;
+            var avgErr = ((Number(x.arrErr) || 0) + (Number(x.clsErr) || 0)) / (2 * g);
+            var score = Math.round((Number(x.allScore) || 0) / g);
+            var bias = (Number(x.arrBias) || 0) / g;
+            var styleLabel = bias <= -2 ? '☀️ 樂觀派' : (bias >= 2 ? '🌧️ 悲觀派' : '⚖️ 平衡派');
+            var styleCls = bias <= -2 ? 'opt' : (bias >= 2 ? 'pes' : 'bal');
+            var best = (x.bestErr !== null && x.bestErr !== undefined) ? Number(x.bestErr) : avgErr;
+            return {
+              seat: x.seat, nickname: x.nickname, games: g, avgErr: avgErr, score: score,
+              bias: bias, styleLabel: styleLabel, styleCls: styleCls, bestErr: best,
+              winCount: Number(x.winCount) || 0, exactHits: Number(x.exactHits) || 0, top5Streak: Number(x.top5Streak) || 0
+            };
+          });
+
+          var king = funRows.slice().sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr; })[0];
+          var lamp = funRows.slice().sort(function (a, b) { return b.avgErr - a.avgErr || a.score - b.score; })[0];
+          var mostOpt = funRows.slice().sort(function (a, b) { return a.bias - b.bias; })[0];
+          var mostPes = funRows.slice().sort(function (a, b) { return b.bias - a.bias; })[0];
+
+          awardsEl.innerHTML =
+            '<div class="award-card teal"><div class="award-k">👑 班級神準王</div><div class="award-v truncate">' + king.seat + '號 ' + esc(king.nickname) + '</div><div class="award-s mono">均分 ' + king.score + '分・±' + king.avgErr.toFixed(1) + '分</div></div>' +
+            '<div class="award-card rose"><div class="award-k">🕯️ 班級反指標</div><div class="award-v truncate">' + lamp.seat + '號 ' + esc(lamp.nickname) + '</div><div class="award-s mono">平均誤差 ±' + lamp.avgErr.toFixed(1) + '分</div></div>' +
+            '<div class="award-card"><div class="award-k">☀️ 最樂觀預言家</div><div class="award-v truncate">' + mostOpt.seat + '號 ' + esc(mostOpt.nickname) + '</div><div class="award-s mono">平均偏早 ' + (mostOpt.bias <= 0 ? Math.abs(mostOpt.bias).toFixed(1) + '分' : '0.0分') + '</div></div>' +
+            '<div class="award-card amber"><div class="award-k">🌧️ 最悲觀預言家</div><div class="award-v truncate">' + mostPes.seat + '號 ' + esc(mostPes.nickname) + '</div><div class="award-s mono">平均偏晚 ' + (mostPes.bias >= 0 ? mostPes.bias.toFixed(1) + '分' : '0.0分') + '</div></div>';
+          awardsEl.classList.remove('hidden');
+
+          funRows.sort(function (a, b) { return b.winCount - a.winCount || a.bestErr - b.bestErr || b.score - a.score; });
+          tbody.innerHTML = funRows.slice(0, 15).map(function (r, idx) {
+            var isMe = myBet && Number(r.seat) === Number(myBet.seat);
+            var medalTxt = (r.winCount > 0 ? ('🏆×' + r.winCount + ' ') : '') + (r.exactHits > 0 ? '🎯' : '') + (r.top5Streak >= 3 ? '🔥' : '');
+            return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
+              '<td class="text-center mono" style="font-weight:700;color:var(--text-3);">' + (idx + 1) + '</td>' +
+              '<td style="font-weight:700;"><span class="mono" style="font-size:12px;color:var(--text-4);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + '</td>' +
+              '<td class="text-center"><span class="tag-pill ' + r.styleCls + '">' + r.styleLabel + '</span></td>' +
+              '<td class="text-right mono" style="font-size:12px;font-weight:700;color:var(--teal);">±' + r.bestErr.toFixed(1) + '分</td>' +
+              '<td class="text-right mono" style="font-size:12px;">' + (medalTxt || '<span style="color:var(--text-4);">—</span>') + '</td>' +
+            '</tr>';
+          }).join('');
+          return;
+        }
+
+        // TABS 1–3: Standard Accuracy Leaderboards
+        awardsEl.classList.add('hidden');
+        thead.innerHTML = '<tr>' +
+          '<th class="text-center" style="width:36px;">#</th>' +
+          '<th>同學</th>' +
+          '<th class="text-right">平均誤差</th>' +
+          '<th class="text-right">分數</th>' +
+          '<th class="text-right">場次</th>' +
+        '</tr>';
         if (!entries.length) {
           tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">尚無開獎紀錄，收盤結算後自動更新</td></tr>';
           return;
         }
         var rows = entries.map(function (x) {
-          var avgErr = state.lbTab === 'arrival' ? (x.arrErr / x.games) : (state.lbTab === 'class' ? (x.clsErr / x.games) : ((x.arrErr + x.clsErr) / (2 * x.games)));
-          var score = Math.round((state.lbTab === 'arrival' ? x.arrScore : (state.lbTab === 'class' ? x.clsScore : x.allScore)) / x.games);
-          return { seat: x.seat, nickname: x.nickname, games: x.games, exactHits: x.exactHits || 0, top5Streak: x.top5Streak || 0, avgErr: avgErr, score: score };
+          var g = Number(x.games) || 1;
+          var avgErr = state.lbTab === 'arrival' ? ((Number(x.arrErr) || 0) / g) : (state.lbTab === 'class' ? ((Number(x.clsErr) || 0) / g) : (((Number(x.arrErr) || 0) + (Number(x.clsErr) || 0)) / (2 * g)));
+          var score = Math.round((state.lbTab === 'arrival' ? (Number(x.arrScore) || 0) : (state.lbTab === 'class' ? (Number(x.clsScore) || 0) : (Number(x.allScore) || 0))) / g);
+          return { seat: x.seat, nickname: x.nickname, games: g, exactHits: x.exactHits || 0, top5Streak: x.top5Streak || 0, avgErr: avgErr, score: score };
         }).sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr || a.seat - b.seat; });
 
         var medals = ['🥇', '🥈', '🥉'];
@@ -3233,12 +3079,98 @@
         drawSeries(clsData, '#d97706', 'rgba(217, 119, 6, 0.09)');
       }
 
+      // Native HiDPI Grouped Bar Chart: Mon vs Thu vs Fri PK
+      function drawWeekdayChart(canvas, wkStats) {
+        if (!canvas || !canvas.getContext) return;
+        var rect = canvas.parentNode.getBoundingClientRect();
+        var w = Math.max(260, Math.floor(rect.width));
+        var h = Math.max(180, Math.floor(rect.height));
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        var hasAny = false;
+        for (var i = 0; i < wkStats.length; i++) if (wkStats[i].count > 0) hasAny = true;
+        if (!hasAny) return;
+
+        // Top Legend
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(w - 156, 5, 10, 10);
+        ctx.fillStyle = '#334155';
+        ctx.fillText('平均遲到', w - 142, 14);
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(w - 80, 5, 10, 10);
+        ctx.fillStyle = '#334155';
+        ctx.fillText('平均暖機', w - 66, 14);
+
+        var padL = 36, padR = 14, padT = 28, padB = 28;
+        var plotW = w - padL - padR;
+        var plotH = h - padT - padB;
+        var maxVal = 15;
+        for (var j = 0; j < wkStats.length; j++) {
+          if (wkStats[j].count > 0) {
+            maxVal = Math.max(maxVal, Math.ceil(wkStats[j].avgLate + 3), Math.ceil(wkStats[j].avgWarmup + 3));
+          }
+        }
+        maxVal = Math.ceil(maxVal / 5) * 5;
+
+        ctx.font = '10px ui-monospace, monospace';
+        for (var t = 0; t <= 4; t++) {
+          var v = (maxVal * t) / 4;
+          var y = padT + plotH - (plotH * t) / 4;
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = '#64748b';
+          ctx.fillText(Math.round(v) + '分', 4, y + 3);
+        }
+
+        var groupW = plotW / wkStats.length;
+        var barW = Math.min(28, Math.max(16, groupW * 0.24));
+
+        for (var k = 0; k < wkStats.length; k++) {
+          var st = wkStats[k];
+          var cx = padL + groupW * (k + 0.5);
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 12px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.name + '(' + st.count + ')', cx, h - 8);
+
+          if (st.count > 0) {
+            var lateVal = Math.max(0, st.avgLate);
+            var wuVal = Math.max(0, st.avgWarmup);
+            var hLate = (lateVal / maxVal) * plotH;
+            var hWu = (wuVal / maxVal) * plotH;
+
+            ctx.fillStyle = '#0f766e';
+            ctx.fillRect(cx - barW - 3, padT + plotH - hLate, barW, hLate);
+            ctx.fillStyle = '#d97706';
+            ctx.fillRect(cx + 3, padT + plotH - hWu, barW, hWu);
+
+            ctx.font = 'bold 10px ui-monospace, monospace';
+            ctx.fillStyle = '#0f766e';
+            ctx.fillText(lateVal.toFixed(1), cx - barW / 2 - 3, padT + plotH - hLate - 4);
+            ctx.fillStyle = '#d97706';
+            ctx.fillText(wuVal.toFixed(1), cx + barW / 2 + 3, padT + plotH - hWu - 4);
+          } else {
+            ctx.font = '11px -apple-system, sans-serif';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('尚無紀錄', cx, padT + plotH / 2);
+          }
+        }
+        ctx.textAlign = 'left';
+      }
+
       function renderChart() {
         var allHist = state.summary.history || [];
         var list = state.chartTab === 'ALL' ? allHist
           : allHist.filter(function (h) { return String(h.w) === String(state.chartTab); });
 
-        var sig = state.chartTab + '|' + state.summaryVersion + '|' + list.length;
+        var sig = state.chartTab + '|' + state.chartMode + '|' + state.summaryVersion + '|' + list.length + '|' + allHist.length;
         if (sig === state.lastChartSig) return;
         state.lastChartSig = sig;
 
@@ -3254,13 +3186,136 @@
           document.getElementById('stat-avg-class').textContent = fmtMin(avgC);
           document.getElementById('stat-avg-late').textContent = late >= 0 ? ('+' + late + ' 分') : (late + ' 分');
           document.getElementById('stat-avg-warmup').textContent = warmup + ' 分';
-          empty.classList.add('hidden');
         } else {
           document.getElementById('stat-avg-arrival').textContent = '--:--';
           document.getElementById('stat-avg-class').textContent = '--:--';
           document.getElementById('stat-avg-late').textContent = '-- 分';
           document.getElementById('stat-avg-warmup').textContent = '-- 分';
-          empty.classList.remove('hidden');
+        }
+
+        // Toggle 4 visualization containers
+        var canvasWrap = document.getElementById('stats-mode-canvas');
+        var wkTableWrap = document.getElementById('weekday-table-wrap');
+        var distWrap = document.getElementById('stats-mode-dist');
+        var recWrap = document.getElementById('stats-mode-records');
+
+        canvasWrap.classList.toggle('hidden', state.chartMode !== 'line' && state.chartMode !== 'weekday');
+        wkTableWrap.classList.toggle('hidden', state.chartMode !== 'weekday');
+        distWrap.classList.toggle('hidden', state.chartMode !== 'dist');
+        recWrap.classList.toggle('hidden', state.chartMode !== 'records');
+
+        if (state.chartMode === 'line') {
+          empty.classList.toggle('hidden', list.length > 0);
+          var viewList = list.slice(-30);
+          var labels = viewList.map(function (h) { return h.l || ''; });
+          var arrData = viewList.map(function (h) { return Number(h.a); });
+          var clsData = viewList.map(function (h) { return Number(h.c); });
+          var minVal = BET_MIN, maxVal = BET_MAX;
+          for (var vi = 0; vi < arrData.length; vi++) {
+            if (arrData[vi] < minVal) minVal = arrData[vi];
+            if (clsData[vi] + 5 > maxVal) maxVal = clsData[vi] + 5;
+          }
+          drawNativeChart(document.getElementById('statsChart'), labels, arrData, clsData, Math.floor(minVal / 5) * 5, Math.ceil(maxVal / 5) * 5);
+        } else if (state.chartMode === 'weekday') {
+          var defs = [
+            { w: 1, name: '星期一' },
+            { w: 4, name: '星期四' },
+            { w: 5, name: '星期五' }
+          ];
+          var wkStats = defs.map(function (d) {
+            var rows = allHist.filter(function (h) { return Number(h.w) === d.w; });
+            var c = rows.length;
+            if (!c) return { w: d.w, name: d.name, count: 0, avgA: 0, avgC: 0, avgLate: 0, avgWarmup: 0 };
+            var sa = 0, sc = 0;
+            for (var r = 0; r < c; r++) { sa += Number(rows[r].a); sc += Number(rows[r].c); }
+            var aa = sa / c, ac = sc / c;
+            return { w: d.w, name: d.name, count: c, avgA: aa, avgC: ac, avgLate: aa - BASELINE_MIN, avgWarmup: Math.max(0, ac - aa) };
+          });
+          empty.classList.toggle('hidden', allHist.length > 0);
+          drawWeekdayChart(document.getElementById('statsChart'), wkStats);
+
+          var activeWks = wkStats.filter(function (s) { return s.count > 0; });
+          var verdict = '';
+          if (activeWks.length >= 2) {
+            var latestWk = activeWks.slice().sort(function (a, b) { return b.avgLate - a.avgLate; })[0];
+            verdict = '<div class="wk-verdict">🔥 數據顯示：<b>' + latestWk.name + '</b> 最容易遲到（平均 ' + fmtMin(latestWk.avgA) + ' 到教室，遲到 ' + Math.round(latestWk.avgLate) + ' 分鐘）</div>';
+          }
+          wkTableWrap.innerHTML = '<div class="table-wrap"><table class="lb-table tnum"><thead><tr>' +
+            '<th>星期</th><th class="text-right">場次</th><th class="text-right">平均到班</th><th class="text-right">平均開課</th><th class="text-right">平均暖機</th>' +
+          '</tr></thead><tbody>' + wkStats.map(function (s) {
+            return '<tr>' +
+              '<td style="font-weight:700;">' + s.name + '</td>' +
+              '<td class="text-right mono" style="color:var(--text-3);">' + s.count + '場</td>' +
+              '<td class="text-right mono" style="color:var(--teal);font-weight:700;">' + (s.count ? fmtMin(s.avgA) : '--:--') + '</td>' +
+              '<td class="text-right mono" style="color:var(--amber);font-weight:700;">' + (s.count ? fmtMin(s.avgC) : '--:--') + '</td>' +
+              '<td class="text-right mono">' + (s.count ? (Math.round(s.avgWarmup) + '分') : '--') + '</td>' +
+            '</tr>';
+          }).join('') + '</tbody></table></div>' + verdict;
+        } else if (state.chartMode === 'dist') {
+          if (!list.length) {
+            distWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動繪製遲到＆暖機分布長條圖</div>';
+          } else {
+            var lateBuckets = [
+              { label: '⚡ 準時 (≤13:00)', count: 0, color: '#10b981' },
+              { label: '🙂 小遲 (13:01–13:05)', count: 0, color: '#0f766e' },
+              { label: '😅 中遲 (13:06–13:10)', count: 0, color: '#f59e0b' },
+              { label: '😰 大遲 (13:11–13:15)', count: 0, color: '#ea580c' },
+              { label: '🐢 超遲 (13:16+)', count: 0, color: '#e11d48' }
+            ];
+            var wuBuckets = [
+              { label: '🚀 秒上課 (0–3分)', count: 0, color: '#0f766e' },
+              { label: '📖 正常暖機 (4–8分)', count: 0, color: '#0ea5e9' },
+              { label: '🗣️ 聊很久 (9–14分)', count: 0, color: '#f59e0b' },
+              { label: '💤 瘋狂拖延 (15分+)', count: 0, color: '#e11d48' }
+            ];
+            for (var di = 0; di < list.length; di++) {
+              var la = Number(list[di].a) - BASELINE_MIN;
+              if (la <= 0) lateBuckets[0].count++;
+              else if (la <= 5) lateBuckets[1].count++;
+              else if (la <= 10) lateBuckets[2].count++;
+              else if (la <= 15) lateBuckets[3].count++;
+              else lateBuckets[4].count++;
+
+              var wuM = Math.max(0, Number(list[di].c) - Number(list[di].a));
+              if (wuM <= 3) wuBuckets[0].count++;
+              else if (wuM <= 8) wuBuckets[1].count++;
+              else if (wuM <= 14) wuBuckets[2].count++;
+              else wuBuckets[3].count++;
+            }
+            function renderBuckets(title, arr) {
+              return '<div><div class="dist-section-title">' + title + '</div><div class="dist-list">' + arr.map(function (b) {
+                var pct = Math.round((b.count / list.length) * 100);
+                return '<div class="dist-row">' +
+                  '<div class="dist-head"><span>' + b.label + '</span><span class="mono" style="color:var(--text-3);">' + b.count + ' 場 (' + pct + '%)</span></div>' +
+                  '<div class="dist-bar-bg"><div class="dist-bar-fill" style="width:' + pct + '%;background:' + b.color + ';"></div></div>' +
+                '</div>';
+              }).join('') + '</div></div>';
+            }
+            distWrap.innerHTML = renderBuckets('🚪 到教室遲到區間分布', lateBuckets) + renderBuckets('🗣️ 進門到開課暖機分布', wuBuckets);
+          }
+        } else if (state.chartMode === 'records') {
+          if (!list.length) {
+            recWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動收錄最早、最晚與最長暖機紀錄！</div>';
+          } else {
+            var earliest = list[0], latest = list[0], longestWu = list[0], fastestWu = list[0];
+            var onTimeCount = 0;
+            for (var ri = 0; ri < list.length; ri++) {
+              var item = list[ri];
+              if (Number(item.a) <= BASELINE_MIN) onTimeCount++;
+              if (Number(item.a) < Number(earliest.a)) earliest = item;
+              if (Number(item.a) > Number(latest.a)) latest = item;
+              if ((Number(item.c) - Number(item.a)) > (Number(longestWu.c) - Number(longestWu.a))) longestWu = item;
+              if ((Number(item.c) - Number(item.a)) < (Number(fastestWu.c) - Number(fastestWu.a))) fastestWu = item;
+            }
+            var onTimePct = Math.round((onTimeCount / list.length) * 100);
+            recWrap.innerHTML =
+              '<div class="record-grid">' +
+                '<div class="record-card" style="background:var(--teal-soft);border-color:var(--teal-border);"><div class="award-k">⚡ 最早到教室紀錄</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--teal-dark);">' + fmtMin(earliest.a) + '</div><div class="award-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</div></div>' +
+                '<div class="record-card" style="background:var(--rose-soft);border-color:var(--rose-border);"><div class="award-k">🐢 史上最晚遲到</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--rose-dark);">' + fmtMin(latest.a) + '</div><div class="award-s">' + esc(latest.l || '') + '（遲到 ' + Math.max(0, Math.round(Number(latest.a) - BASELINE_MIN)) + ' 分）</div></div>' +
+                '<div class="record-card" style="background:var(--amber-soft);border-color:var(--amber-border);"><div class="award-k">🗣️ 最長暖機廢話</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--amber-dark);">' + Math.max(0, Math.round(Number(longestWu.c) - Number(longestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(longestWu.l || '') + ' (' + fmtMin(longestWu.a) + '→' + fmtMin(longestWu.c) + ')</div></div>' +
+                '<div class="record-card"><div class="award-k">🚀 最快進門開課</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--text);">' + Math.max(0, Math.round(Number(fastestWu.c) - Number(fastestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(fastestWu.l || '') + '（準時率 ' + onTimePct + '%）</div></div>' +
+              '</div>';
+          }
         }
 
         document.getElementById('history-count-badge').textContent = '(' + list.length + ' 場)';
@@ -3283,17 +3338,6 @@
         } else {
           histBox.innerHTML = '<div style="text-align:center;padding:12px 0;color:var(--text-4);">尚無開獎紀錄</div>';
         }
-
-        var viewList = list.slice(-30);
-        var labels = viewList.map(function (h) { return h.l || ''; });
-        var arrData = viewList.map(function (h) { return Number(h.a); });
-        var clsData = viewList.map(function (h) { return Number(h.c); });
-        var minVal = BET_MIN, maxVal = BET_MAX;
-        for (var vi = 0; vi < arrData.length; vi++) {
-          if (arrData[vi] < minVal) minVal = arrData[vi];
-          if (clsData[vi] + 5 > maxVal) maxVal = clsData[vi] + 5;
-        }
-        drawNativeChart(document.getElementById('statsChart'), labels, arrData, clsData, Math.floor(minVal / 5) * 5, Math.ceil(maxVal / 5) * 5);
       }
 
       // =======================================================================
@@ -3368,6 +3412,19 @@
               scheduleRender({ chart: true });
             });
           })(chartTabs[ci]);
+        }
+
+        var modeBtns = document.querySelectorAll('.chart-mode-btn');
+        for (var mi = 0; mi < modeBtns.length; mi++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              state.chartMode = btn.getAttribute('data-chart-mode');
+              for (var mj = 0; mj < modeBtns.length; mj++) {
+                modeBtns[mj].classList.toggle('active', modeBtns[mj].getAttribute('data-chart-mode') === state.chartMode);
+              }
+              scheduleRender({ chart: true });
+            });
+          })(modeBtns[mi]);
         }
 
         var rulesModal = document.getElementById('rules-modal');
@@ -3446,10 +3503,12 @@
       }
 
       function tickHeartbeat() {
-        var now = getTaipeiNow();
-        if (state.userId && state.activeDateKey && state.activeDateKey !== now.dateKey) bindTodayListeners(true);
-        renderClockAndViews();
-        if (getPhase(now) === 'locked') renderProbs();
+        safeRun(function () {
+          var now = getTaipeiNow();
+          if (state.userId && state.activeDateKey && state.activeDateKey !== now.dateKey) bindTodayListeners(true);
+          renderClockAndViews();
+          if (getPhase(now) === 'locked') renderProbs();
+        });
       }
       function startHeartbeat() {
         if (heartbeatTimer) return;

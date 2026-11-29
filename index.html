@@ -92,8 +92,29 @@
       background: transparent;
       color: inherit;
       padding: 0;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
-    button:disabled { cursor: default; }
+    button:disabled { cursor: default; transform: none !important; }
+    button:active:not(:disabled) { transform: scale(0.96); }
+
+    /* Lightweight GPU Tap Ripple */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+    .tap-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: currentColor;
+      opacity: 0.18;
+      animation: rippleBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rippleBurst {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.22; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
 
     input[type="text"], select {
       font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
@@ -111,10 +132,24 @@
       border-radius: 50%;
       background: #eab308;
       flex-shrink: 0;
+      transition: background-color 0.25s ease;
     }
-    .dot-ok { background: #10b981; }
-    .dot-slow { background: #f59e0b; }
+    .dot-ok {
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+      animation: pulseOk 2.4s ease-out infinite;
+    }
+    .dot-slow { background: #f59e0b; animation: pulseSlow 1.6s ease-in-out infinite; }
     .dot-err { background: #ef4444; }
+    @keyframes pulseOk {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
 
     /* Notices & Toasts */
     .toast-stack {
@@ -136,7 +171,16 @@
       font-weight: 700;
       color: #ffffff;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
-      transition: opacity 0.2s ease;
+      animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-item.toast-out {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .toast-success { background: var(--teal); }
     .toast-warn { background: var(--rose); }
@@ -463,29 +507,29 @@
       padding-right: 34px;
     }
     .field-input:focus, .field-select:focus {
-      background: #ffffff;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
+    .picker-val-teal { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--teal); display: inline-block; transform-origin: right center; }
+    .picker-val-amber { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--amber); display: inline-block; transform-origin: right center; }
 
-    .picker-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Micro-Animations: Value Pop, Constraint Shake & Panel Transitions */
+    .val-pop { animation: valPop 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes valPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+      100% { transform: scale(1); }
     }
-    .picker-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .shake-x { animation: shakeX 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      45% { transform: translateX(5px); }
+      70% { transform: translateX(-3px); }
+      90% { transform: translateX(2px); }
     }
-    .picker-lbl { font-size: 14px; font-weight: 700; color: var(--text-2); }
-    .picker-val-teal { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--teal); }
-    .picker-val-amber { font-family: var(--font-mono); font-size: 24px; font-weight: 900; color: var(--amber); }
+    .panel-enter { animation: panelEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes panelEnter {
+      0% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
 
     .constraint-pill {
       opacity: 0;
@@ -557,9 +601,22 @@
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
       cursor: grab;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
     }
     input[type="range"].clean-range.range-teal::-webkit-slider-thumb { background: var(--teal); }
     input[type="range"].clean-range.range-amber::-webkit-slider-thumb { background: var(--amber); }
+    .slider-wrap.is-dragging input[type="range"].clean-range.range-teal::-webkit-slider-thumb,
+    input[type="range"].clean-range.range-teal:active::-webkit-slider-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.18), 0 4px 10px rgba(15, 23, 42, 0.26);
+      cursor: grabbing;
+    }
+    .slider-wrap.is-dragging input[type="range"].clean-range.range-amber::-webkit-slider-thumb,
+    input[type="range"].clean-range.range-amber:active::-webkit-slider-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.2), 0 4px 10px rgba(15, 23, 42, 0.26);
+      cursor: grabbing;
+    }
 
     input[type="range"].clean-range::-moz-range-track {
       width: 100%;
@@ -574,9 +631,20 @@
       border: 3px solid #ffffff;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
       cursor: grab;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
     }
     input[type="range"].clean-range.range-teal::-moz-range-thumb { background: var(--teal); }
     input[type="range"].clean-range.range-amber::-moz-range-thumb { background: var(--amber); }
+    .slider-wrap.is-dragging input[type="range"].clean-range.range-teal::-moz-range-thumb,
+    input[type="range"].clean-range.range-teal:active::-moz-range-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.18), 0 4px 10px rgba(15, 23, 42, 0.26);
+    }
+    .slider-wrap.is-dragging input[type="range"].clean-range.range-amber::-moz-range-thumb,
+    input[type="range"].clean-range.range-amber:active::-moz-range-thumb {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.2), 0 4px 10px rgba(15, 23, 42, 0.26);
+    }
 
     .tick-row {
       display: flex;
@@ -781,7 +849,7 @@
     .prob-bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.3s ease;
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Table (Leaderboard) */
@@ -998,6 +1066,13 @@
       justify-content: space-between;
     }
     details.hist-box summary::-webkit-details-marker { display: none; }
+    .hist-arrow {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details.hist-box[open] .hist-arrow {
+      transform: rotate(180deg);
+    }
     .hist-list {
       padding: 0 12px 12px;
       max-height: 190px;
@@ -1020,6 +1095,11 @@
       background: rgba(15, 23, 42, 0.52);
       -webkit-backdrop-filter: blur(2px);
       backdrop-filter: blur(2px);
+      animation: backdropFade 0.16s ease-out;
+    }
+    @keyframes backdropFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
     }
     .modal-card {
       position: relative;
@@ -1112,6 +1192,14 @@
       inset: 0;
       pointer-events: none;
       z-index: 52;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -1433,7 +1521,7 @@
         <details id="history-details" class="hist-box">
           <summary>
             <span>歷史開獎紀錄 <span id="history-count-badge" class="mono" style="color:var(--text-4);">(0 場)</span></span>
-            <span style="font-size:10px;color:var(--text-4);">▼</span>
+            <span class="hist-arrow" style="font-size:10px;color:var(--text-4);">▼</span>
           </summary>
           <div id="history-list" class="hist-list tnum"></div>
         </details>
@@ -1566,11 +1654,54 @@
         el.textContent = msg;
         box.appendChild(el);
         setTimeout(function () {
-          el.style.opacity = '0';
+          el.classList.add('toast-out');
           setTimeout(function () {
             if (el.parentNode) el.parentNode.removeChild(el);
           }, 220);
         }, 2200);
+      }
+
+      // Safe cross-device haptic feedback (vibrates on supported Android devices; no-op elsewhere)
+      function haptic(kind) {
+        try {
+          if (!navigator || typeof navigator.vibrate !== 'function') return;
+          if (kind === 'tick') navigator.vibrate(5);
+          else if (kind === 'light') navigator.vibrate(10);
+          else if (kind === 'medium') navigator.vibrate(18);
+          else if (kind === 'success') navigator.vibrate([12, 36, 18]);
+          else if (kind === 'warn') navigator.vibrate([18, 28, 18]);
+        } catch (_) {}
+      }
+
+      // Restart CSS keyframe animation cleanly without blocking UI
+      function triggerAnim(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // Lightweight touch/click ripple effect for tactile visual feedback on iOS & Android
+      function spawnRipple(btn, ev) {
+        if (!btn || btn.disabled) return;
+        try {
+          if (!btn.classList.contains('ripple-host')) btn.classList.add('ripple-host');
+          var rect = btn.getBoundingClientRect();
+          if (!rect || rect.width < 24 || rect.height < 24) return;
+          var x = (ev && typeof ev.clientX === 'number' && ev.clientX > 0) ? (ev.clientX - rect.left) : (rect.width / 2);
+          var y = (ev && typeof ev.clientY === 'number' && ev.clientY > 0) ? (ev.clientY - rect.top) : (rect.height / 2);
+          var size = Math.max(rect.width, rect.height) * 0.55;
+          var dot = document.createElement('span');
+          dot.className = 'tap-ripple';
+          dot.style.width = size + 'px';
+          dot.style.height = size + 'px';
+          dot.style.left = x + 'px';
+          dot.style.top = y + 'px';
+          btn.appendChild(dot);
+          setTimeout(function () {
+            if (dot.parentNode) dot.parentNode.removeChild(dot);
+          }, 440);
+        } catch (_) {}
       }
 
       function trackAnalytics(eventName, props) {
@@ -1747,6 +1878,8 @@
         editingBet: false,
         draftArrMin: DEFAULT_ARR,
         draftClsMin: DEFAULT_CLS,
+        lastArrShown: null,
+        lastClsShown: null,
         lastPhase: '',
         lastViewSig: '',
         lastClockText: '',
@@ -2169,13 +2302,16 @@
 
       function flashConstraintHint() {
         var el = document.getElementById('constraint-hint');
-        if (!el) return;
-        el.style.opacity = '1';
-        clearTimeout(constraintTimer);
-        constraintTimer = setTimeout(function () { el.style.opacity = '0'; }, 1400);
+        if (el) {
+          el.style.opacity = '1';
+          clearTimeout(constraintTimer);
+          constraintTimer = setTimeout(function () { el.style.opacity = '0'; }, 1400);
+        }
+        triggerAnim(document.getElementById('readout-class'), 'shake-x');
+        haptic('warn');
       }
 
-      function updateTimePickerUI(syncArrInput, syncClsInput) {
+      function updateTimePickerUI(syncArrInput, syncClsInput, animateTick) {
         var arr = clampMin(state.draftArrMin, DEFAULT_ARR);
         var cls = Math.max(arr, clampMin(state.draftClsMin, DEFAULT_CLS));
         state.draftArrMin = arr;
@@ -2185,10 +2321,23 @@
         var arrPct = Math.round(((arr - BET_MIN) / span) * 1000) / 10;
         var clsPct = Math.round(((cls - BET_MIN) / span) * 1000) / 10;
 
-        document.getElementById('readout-arrival').textContent = fmtMin(arr);
-        document.getElementById('readout-class').textContent = fmtMin(cls);
+        var arrEl = document.getElementById('readout-arrival');
+        var clsEl = document.getElementById('readout-class');
+        var arrChanged = state.lastArrShown !== null && state.lastArrShown !== arr;
+        var clsChanged = state.lastClsShown !== null && state.lastClsShown !== cls;
+        state.lastArrShown = arr;
+        state.lastClsShown = cls;
+
+        arrEl.textContent = fmtMin(arr);
+        clsEl.textContent = fmtMin(cls);
         document.getElementById('fill-arrival').style.width = arrPct + '%';
         document.getElementById('fill-class').style.width = clsPct + '%';
+
+        if (animateTick) {
+          if (arrChanged) triggerAnim(arrEl, 'val-pop');
+          if (clsChanged) triggerAnim(clsEl, 'val-pop');
+          if (arrChanged || clsChanged) haptic('tick');
+        }
 
         var gap = cls - arr;
         var gapEl = document.getElementById('warmup-gap-badge');
@@ -2206,7 +2355,7 @@
           state.draftClsMin = next;
           pushedCls = true;
         }
-        updateTimePickerUI(!isDrag, pushedCls || !isDrag);
+        updateTimePickerUI(!isDrag, pushedCls || !isDrag, true);
       }
 
       function setClassMin(val, isDrag) {
@@ -2216,7 +2365,7 @@
           flashConstraintHint();
         }
         state.draftClsMin = next;
-        updateTimePickerUI(false, !isDrag);
+        updateTimePickerUI(false, !isDrag, true);
       }
 
       function adjustTime(target, delta) {
@@ -2558,10 +2707,12 @@
           saveProfile(targetSeat, cleanNick);
           state.editingBet = false;
           trackAnalytics(isEdit ? 'bet_updated' : 'bet_submitted');
+          haptic('success');
           toast(isEdit ? (targetSeat + '號 預測時間已更新') : (targetSeat + '號 ' + cleanNick + ' 下注完成'), 'success');
           finishBet();
           scheduleRender({ bets: true });
         }, function (err) {
+          haptic('warn');
           if (err && err.message === 'SEAT_TAKEN') toast(targetSeat + ' 號已被其他同學下注，請換座號', 'warn');
           else if (err && err.message === 'EDIT_DENIED') toast('無法驗證原下注裝置，修改失敗', 'warn');
           else { logCloudError('SubmitBet', err); toast('送出失敗，請檢查網路後再試', 'warn'); }
@@ -2667,13 +2818,16 @@
             toast('已滿 3 人確認今日無課／流局', 'info');
           } else if (outcome.status === 'confirmed_arrived') {
             trackAnalytics('arrival_confirmed');
+            haptic('success');
             toast('滿 3 人通報確認，已鎖定到教室時間', 'success');
           } else if (outcome.status === 'confirmed_class') {
             trackAnalytics('class_confirmed');
+            haptic('success');
             toast('滿 3 人通報確認，本場已完成最終結算', 'success');
             if (outcome.settledDoc) syncSummaryAfterSettlement(dateKey, outcome.settledDoc);
           } else {
             trackAnalytics('report_voted', { type: type });
+            haptic('medium');
             var lbl = type === 'arrived' ? '已通報「老師來了」' : (type === 'classStart' ? '已通報「老師開始上課了」' : '已通報「今日無課／流局」');
             toast(lbl + ' (' + outcome.count + '/3)', 'success');
           }
@@ -2782,34 +2936,34 @@
 
         var sArr = document.getElementById('slider-arrival');
         var sCls = document.getElementById('slider-class');
+        function bindSliderFeedback(inputEl) {
+          var wrap = inputEl.parentNode;
+          function onStart() {
+            if (wrap && wrap.classList) wrap.classList.add('is-dragging');
+            haptic('light');
+          }
+          function onEnd() {
+            if (wrap && wrap.classList) wrap.classList.remove('is-dragging');
+          }
+          inputEl.addEventListener('pointerdown', onStart);
+          inputEl.addEventListener('touchstart', onStart, { passive: true });
+          inputEl.addEventListener('pointerup', onEnd);
+          inputEl.addEventListener('pointercancel', onEnd);
+          inputEl.addEventListener('touchend', onEnd, { passive: true });
+          inputEl.addEventListener('touchcancel', onEnd, { passive: true });
+          inputEl.addEventListener('blur', onEnd);
+        }
+        bindSliderFeedback(sArr);
+        bindSliderFeedback(sCls);
+
         sArr.addEventListener('input', function () { setArrivalMin(sArr.value, true); });
         sArr.addEventListener('change', function () { setArrivalMin(sArr.value, false); });
         sCls.addEventListener('input', function () { setClassMin(sCls.value, true); });
         sCls.addEventListener('change', function () { setClassMin(sCls.value, false); });
-        sCls.addEventListener('touchend', function () { updateTimePickerUI(false, true); }, { passive: true });
-        sCls.addEventListener('touchcancel', function () { updateTimePickerUI(false, true); }, { passive: true });
-        sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true); });
-        sCls.addEventListener('blur', function () { updateTimePickerUI(false, true); });
-
-        document.getElementById('nickname-input').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            e.target.blur();
-          }
-        });
-
-        var btns = document.querySelectorAll('.step-btn');
-        for (var j = 0; j < btns.length; j++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              adjustTime(btn.getAttribute('data-target'), Number(btn.getAttribute('data-delta')));
-            });
-          })(btns[j]);
-        }
-
-        document.getElementById('bet-form').addEventListener('submit', function (e) {
-          e.preventDefault();
-          var seat = Number(sel.value);
+        sCls.addEventListener('touchend', function () { updateTimePickerUI(false, true, false); }, { passive: true });
+        sCls.addEventListener('touchcancel', function () { updateTimePickerUI(false, true, false); }, { passive: true });
+        sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true, false); });
+        sCls.addEventListener('blur', function () { updateTimePickerUI(false, true, false); });
           var nick = document.getElementById('nickname-input').value.trim() || (seat + '號');
           submitBet(seat, nick, state.draftArrMin, state.draftClsMin, state.editingBet);
         });
@@ -3068,6 +3222,7 @@
             vIdle.classList.remove('hidden');
             vOpen.classList.add('hidden');
             vLocked.classList.add('hidden');
+            triggerAnim(vIdle, 'panel-enter');
           } else if (phase === 'open' || state.practiceMode) {
             if (state.practiceMode) {
               pill.textContent = '練習預覽';
@@ -3087,12 +3242,14 @@
             vIdle.classList.add('hidden');
             vOpen.classList.remove('hidden');
             vLocked.classList.add('hidden');
+            triggerAnim(vOpen, 'panel-enter');
           } else {
             pill.textContent = '已封盤';
             pill.className = 'phase-badge is-locked';
             vIdle.classList.add('hidden');
             vOpen.classList.add('hidden');
             vLocked.classList.remove('hidden');
+            triggerAnim(vLocked, 'panel-enter');
           }
         }
 
@@ -3851,6 +4008,17 @@
       // EVENTS & LIFECYCLE
       // =======================================================================
       function bindUI() {
+        // Global delegated tactile ripple for buttons (zero overhead, auto-covers dynamic buttons)
+        document.addEventListener('pointerdown', function (e) {
+          var target = e.target;
+          while (target && target !== document && target.tagName !== 'BUTTON') {
+            target = target.parentNode;
+          }
+          if (target && target.tagName === 'BUTTON' && !target.disabled) {
+            spawnRipple(target, e);
+          }
+        });
+
         window.addEventListener('beforeinstallprompt', function (e) {
           e.preventDefault();
           deferredInstallPrompt = e;
@@ -3883,37 +4051,45 @@
         }
 
         document.getElementById('btn-enter-practice').addEventListener('click', function () {
+          haptic('light');
           state.practiceMode = true;
-          updateTimePickerUI(true, true);
+          updateTimePickerUI(true, true, false);
           scheduleRender({ clock: true, bets: true });
         });
         document.getElementById('btn-exit-practice').addEventListener('click', function () {
+          haptic('light');
           state.practiceMode = false;
           scheduleRender({ clock: true, bets: true });
         });
 
-        document.getElementById('btn-report-arrived').addEventListener('click', function () { submitReport('arrived'); });
-        document.getElementById('btn-report-class').addEventListener('click', function () { submitReport('classStart'); });
-        document.getElementById('btn-report-cancel').addEventListener('click', function () { submitReport('cancel'); });
+        document.getElementById('btn-report-arrived').addEventListener('click', function () { haptic('light'); submitReport('arrived'); });
+        document.getElementById('btn-report-class').addEventListener('click', function () { haptic('light'); submitReport('classStart'); });
+        document.getElementById('btn-report-cancel').addEventListener('click', function () { haptic('light'); submitReport('cancel'); });
 
         document.getElementById('tab-prob-arrival').addEventListener('click', function () {
+          haptic('light');
           state.probTab = 'arrival';
           scheduleRender({ reports: true, probs: true });
+          triggerAnim(document.getElementById('prob-list'), 'panel-enter');
         });
         document.getElementById('tab-prob-class').addEventListener('click', function () {
+          haptic('light');
           state.probTab = 'class';
           scheduleRender({ reports: true, probs: true });
+          triggerAnim(document.getElementById('prob-list'), 'panel-enter');
         });
 
         var lbTabs = document.querySelectorAll('.lb-tab');
         for (var i = 0; i < lbTabs.length; i++) {
           (function (btn) {
             btn.addEventListener('click', function () {
+              haptic('light');
               state.lbTab = btn.getAttribute('data-lb');
               for (var j = 0; j < lbTabs.length; j++) {
                 lbTabs[j].className = lbTabs[j].getAttribute('data-lb') === state.lbTab ? 'lb-tab seg-btn active-teal' : 'lb-tab seg-btn';
               }
               scheduleRender({ lb: true });
+              triggerAnim(document.getElementById('leaderboard-body'), 'panel-enter');
             });
           })(lbTabs[i]);
         }
@@ -3922,6 +4098,7 @@
         for (var ci = 0; ci < chartTabs.length; ci++) {
           (function (btn) {
             btn.addEventListener('click', function () {
+              haptic('light');
               state.chartTab = btn.getAttribute('data-chart');
               for (var cj = 0; cj < chartTabs.length; cj++) {
                 chartTabs[cj].className = chartTabs[cj].getAttribute('data-chart') === state.chartTab ? 'chart-tab seg-btn active-dark' : 'chart-tab seg-btn';
@@ -3935,11 +4112,14 @@
         for (var mi = 0; mi < modeBtns.length; mi++) {
           (function (btn) {
             btn.addEventListener('click', function () {
+              haptic('light');
               state.chartMode = btn.getAttribute('data-chart-mode');
               for (var mj = 0; mj < modeBtns.length; mj++) {
                 modeBtns[mj].classList.toggle('active', modeBtns[mj].getAttribute('data-chart-mode') === state.chartMode);
               }
               scheduleRender({ chart: true });
+              var activePanel = state.chartMode === 'dist' ? 'stats-mode-dist' : (state.chartMode === 'records' ? 'stats-mode-records' : 'stats-mode-canvas');
+              triggerAnim(document.getElementById(activePanel), 'panel-enter');
             });
           })(modeBtns[mi]);
         }

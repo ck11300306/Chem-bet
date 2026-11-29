@@ -22,7 +22,7 @@
 
   <style>
     /* =========================================================================
-       100% SELF-CONTAINED CSS — ZERO EXTERNAL CDN DEPENDENCIES, 0ms FIRST PAINT
+       100% SELF-CONTAINED CSS — MINIMALIST, ZERO EXTERNAL CDN DEPENDENCIES
        ========================================================================= */
     :root {
       --bg: #f4f6f9;
@@ -103,6 +103,19 @@
       appearance: none;
     }
 
+    /* Status Dot */
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #eab308;
+      flex-shrink: 0;
+    }
+    .dot-ok { background: #10b981; }
+    .dot-slow { background: #f59e0b; }
+    .dot-err { background: #ef4444; }
+
     /* Notices & Toasts */
     .toast-stack {
       position: fixed;
@@ -122,7 +135,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
       transition: opacity 0.2s ease;
     }
     .toast-success { background: var(--teal); }
@@ -186,7 +199,7 @@
       color: var(--text);
     }
     .chip-rules {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 10px;
       background: var(--teal-soft);
       color: var(--teal-dark);
@@ -197,8 +210,7 @@
     .chip-install {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 10px;
       background: #0f172a;
       color: #ffffff;
@@ -214,7 +226,7 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       padding: 6px 10px;
       border-radius: 10px;
       font-size: 12px;
@@ -265,7 +277,7 @@
       align-items: center;
       gap: 8px;
       padding: 10px 14px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--teal-soft);
       border: 1px solid var(--teal-border);
       color: var(--teal-dark);
@@ -337,14 +349,22 @@
 
     /* Idle View */
     .idle-box {
-      padding: 26px 8px;
+      padding: 28px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
     }
-    .idle-icon { font-size: 38px; line-height: 1; }
+    .idle-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-3);
+    }
     .idle-title { margin: 0; font-size: 18px; font-weight: 900; }
     .idle-summary {
       background: var(--teal-soft);
@@ -362,7 +382,7 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 22px;
+      padding: 12px 24px;
     }
     .countdown-lbl { font-size: 12px; font-weight: 700; color: var(--text-3); }
     .countdown-val { font-family: var(--font-mono); font-size: 22px; font-weight: 900; color: var(--teal); margin-top: 3px; }
@@ -370,7 +390,7 @@
 
     .btn-subtle {
       padding: 8px 14px;
-      border-radius: 11px;
+      border-radius: 10px;
       background: #f1f5f9;
       border: 1px solid var(--border);
       color: #475569;
@@ -602,7 +622,7 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 900;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.2);
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
       transition: transform 0.1s ease, background-color 0.15s ease;
     }
     .btn-primary:active { transform: scale(0.98); }
@@ -616,7 +636,7 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 900;
-      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.18);
     }
     .btn-amber:active { transform: scale(0.98); }
     .btn-amber:disabled { background: #cbd5e1; color: #64748b; box-shadow: none; }
@@ -729,6 +749,18 @@
       font-size: 10px;
       font-weight: 700;
     }
+    .badge-mini {
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text-2);
+      margin-left: 4px;
+    }
+    .badge-mini.teal { background: #ccfbf1; color: var(--teal-dark); }
+    .badge-mini.amber { background: #fef3c7; color: var(--amber-dark); }
+
     .prob-card {
       padding: 10px 11px;
       border-radius: 12px;
@@ -775,6 +807,21 @@
     .text-right { text-align: right !important; }
     .text-center { text-align: center !important; }
 
+    .rank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-3);
+    }
+    .rank-1 { background: #fef3c7; color: #92400e; }
+    .rank-2 { background: #e2e8f0; color: #334155; }
+    .rank-3 { background: #ffedd5; color: #9a3412; }
+
     /* Stats & Native Chart */
     .stat-grid {
       display: grid;
@@ -815,7 +862,7 @@
       color: var(--text-4);
     }
 
-    /* Fun Tables, Awards & Multi-Mode Charts */
+    /* Multi-Mode Charts & Style Table */
     .mode-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1075,7 +1122,7 @@
 
   <!-- In-App Browser Notice -->
   <div id="inapp-browser-banner" class="banner-warn hidden">
-    <span>⚠️ 建議點右下角改用 Safari / Chrome 開啟，避免內建瀏覽器清除下注紀錄。</span>
+    <span>建議點右下角改用 Safari / Chrome 開啟，避免內建瀏覽器清除下注紀錄。</span>
     <button id="btn-dismiss-inapp" type="button" style="font-size:14px;font-weight:900;padding:2px 6px;">✕</button>
   </div>
 
@@ -1089,13 +1136,14 @@
     <div class="header-inner">
       <div class="brand-row">
         <h1 class="brand-title">今天趕進度 🧪</h1>
-        <button id="btn-open-rules" type="button" class="chip-rules">📖 說明</button>
-        <button id="btn-open-install" type="button" class="chip-install">📲 加到主畫面</button>
+        <button id="btn-open-rules" type="button" class="chip-rules">說明</button>
+        <button id="btn-open-install" type="button" class="chip-install">加到主畫面</button>
       </div>
 
       <div class="header-right tnum">
         <button id="btn-cloud-status" type="button" class="status-pill" title="查看連線狀態">
-          <span id="cloud-status-text">🟡 連線中</span>
+          <span id="cloud-status-dot" class="dot"></span>
+          <span id="cloud-status-text">連線中</span>
         </button>
         <div class="clock-box">
           <span id="header-date-weekday" class="clock-date">----/--/--</span>
@@ -1113,7 +1161,7 @@
 
     <!-- Always-Visible Concise Rule Strip -->
     <div class="rule-strip" role="note">
-      <span>📌 每週一、四、五 <b>12:00～12:50</b> 開放下注；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。</span>
+      <span>每週一、四、五 <b>12:00～12:50</b> 開放下注；封盤後「<b>老師來了</b>」與「<b>開始上課</b>」皆須滿 <b>3 人通報</b>才會確認。</span>
     </div>
 
     <section class="grid-top">
@@ -1123,7 +1171,7 @@
 
         <!-- VIEW A: Idle -->
         <div id="view-idle" class="idle-box">
-          <div class="idle-icon">🧪</div>
+          <span class="idle-tag">SCHEDULE</span>
           <h2 id="idle-title" class="idle-title">目前非開盤時段</h2>
           <div id="idle-today-summary" class="idle-summary hidden tnum">
             今日已開獎：到教室 <span id="idle-arr-time" class="mono">--:--</span> ｜ 開始上課 <span id="idle-cls-time" class="mono">--:--</span>
@@ -1134,7 +1182,7 @@
           </div>
           <p class="muted-hint">每週一、四、五 12:00～12:50 開放下注，封盤後各須滿 3 人通報確認</p>
           <button id="btn-enter-practice" type="button" class="btn-subtle">
-            🎛️ 預覽下注滑桿與按鈕（練習模式）
+            預覽下注滑桿與按鈕（練習模式）
           </button>
         </div>
 
@@ -1155,16 +1203,16 @@
           <!-- Submitted Card -->
           <div id="my-bet-card" class="my-bet-card hidden tnum">
             <div class="my-bet-top">
-              <span style="font-size:14px;font-weight:900;color:var(--teal-dark);">✅ 已完成下注</span>
+              <span style="font-size:14px;font-weight:900;color:var(--teal-dark);">已完成下注</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <span id="my-bet-seat-label" style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:#fff;color:var(--teal-dark);border:1px solid var(--teal-border);">--</span>
-                <button id="btn-edit-bet" type="button" style="font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#fff;color:var(--teal-dark);border:1px solid var(--teal-border);">✏️ 修改</button>
+                <button id="btn-edit-bet" type="button" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:#fff;color:var(--teal-dark);border:1px solid var(--teal-border);">修改</button>
               </div>
             </div>
             <div class="my-bet-times">
-              <span>🚪 到教室 <b id="my-bet-arrival" class="mono" style="font-size:16px;color:var(--teal);">13:05</b></span>
+              <span>到教室 <b id="my-bet-arrival" class="mono" style="font-size:16px;color:var(--teal);">13:05</b></span>
               <span style="color:#cbd5e1;">｜</span>
-              <span>📖 開始上課 <b id="my-bet-class" class="mono" style="font-size:16px;color:var(--amber);">13:15</b></span>
+              <span>開始上課 <b id="my-bet-class" class="mono" style="font-size:16px;color:var(--amber);">13:15</b></span>
             </div>
             <p style="margin:0;font-size:11px;color:var(--teal-dark);opacity:0.85;">12:50 封盤前可隨時點「修改」調整時間，封盤後顯示即時勝率與通報按鈕</p>
           </div>
@@ -1185,7 +1233,7 @@
             <!-- Arrival Time Control -->
             <div class="picker-card">
               <div class="picker-head">
-                <span class="picker-lbl">🚪 到教室時間</span>
+                <span class="picker-lbl">到教室時間</span>
                 <span id="readout-arrival" class="picker-val-teal tnum">13:05</span>
               </div>
               <div class="slider-wrap">
@@ -1205,7 +1253,7 @@
             <div class="picker-card">
               <div class="picker-head">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
-                  <span class="picker-lbl shrink-0">📖 開始上課時間</span>
+                  <span class="picker-lbl shrink-0">開始上課時間</span>
                   <span id="warmup-gap-badge" class="gap-hint tnum shrink-0">進門 +10分開課</span>
                   <span id="constraint-hint" class="constraint-pill truncate">不可早於到教室</span>
                 </div>
@@ -1243,10 +1291,10 @@
 
           <div id="report-buttons-grid" class="report-grid">
             <button id="btn-report-arrived" type="button" class="btn-primary tnum">
-              <span id="label-report-arrived">🚪 老師來了 (0/3)</span>
+              <span id="label-report-arrived">老師來了 (0/3)</span>
             </button>
             <button id="btn-report-class" type="button" class="btn-amber hidden tnum">
-              <span id="label-report-class">📖 老師開始上課了 (0/3)</span>
+              <span id="label-report-class">老師開始上課了 (0/3)</span>
             </button>
           </div>
 
@@ -1255,13 +1303,13 @@
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <p id="report-step-hint" class="muted-hint" style="font-size:11px;">實名通報・滿 3 人前誤按可再點一次撤回</p>
             <button id="btn-report-cancel" type="button" class="btn-subtle tnum" style="padding:5px 10px;font-size:11px;">
-              🚫 今日無課／流局 (0/3)
+              今日無課／流局 (0/3)
             </button>
           </div>
 
           <div id="confirmed-bar" class="confirmed-bar hidden tnum">
-            <span style="color:var(--teal-dark);">🚪 到教室：<span id="confirmed-arrival" class="mono" style="font-size:14px;font-weight:900;">--:--</span></span>
-            <span style="color:var(--amber-dark);">📖 開始上課：<span id="confirmed-class" class="mono" style="font-size:14px;font-weight:900;">--:--</span></span>
+            <span style="color:var(--teal-dark);">到教室：<span id="confirmed-arrival" class="mono" style="font-size:14px;font-weight:900;">--:--</span></span>
+            <span style="color:var(--amber-dark);">開始上課：<span id="confirmed-class" class="mono" style="font-size:14px;font-weight:900;">--:--</span></span>
           </div>
 
           <div id="prob-list" class="scroll-list"></div>
@@ -1277,11 +1325,11 @@
 
         <div id="class-sentiment-bar" class="info-box hidden tnum" style="margin-bottom:12px;display:flex;flex-direction:column;gap:4px;font-size:11px;">
           <div style="display:flex;justify-content:space-between;gap:8px;">
-            <span style="font-weight:700;color:var(--text-3);">全班平均猜</span>
+            <span style="font-weight:700;color:var(--text-3);">全班平均預測</span>
             <span class="mono" style="font-weight:700;">
-              🚪 <b id="sent-avg-arr" style="color:var(--teal);">--:--</b>
+              到教室 <b id="sent-avg-arr" style="color:var(--teal);">--:--</b>
               <span style="color:#cbd5e1;margin:0 4px;">/</span>
-              📖 <b id="sent-avg-cls" style="color:var(--amber);">--:--</b>
+              開課 <b id="sent-avg-cls" style="color:var(--amber);">--:--</b>
             </span>
           </div>
           <div style="display:flex;justify-content:space-between;gap:8px;color:var(--text-3);">
@@ -1299,16 +1347,16 @@
     <!-- LOWER GRID: LEADERBOARD & STATS -->
     <section class="grid-bottom">
 
-      <!-- LEADERBOARD & FUN TABLES -->
+      <!-- LEADERBOARD & STYLE TABLES -->
       <div class="card">
         <div class="section-head">
-          <h2 class="section-title">🏆 排行榜與趣味表</h2>
+          <h2 class="section-title">排行榜</h2>
           <div class="seg-group" style="flex-wrap:wrap;">
             <button data-lb="all" type="button" class="lb-tab seg-btn active-teal">總榜</button>
             <button data-lb="arrival" type="button" class="lb-tab seg-btn">到教室</button>
             <button data-lb="class" type="button" class="lb-tab seg-btn">開課</button>
-            <button data-lb="fun" type="button" class="lb-tab seg-btn">🎭 趣味榜</button>
-            <button data-lb="today" type="button" class="lb-tab seg-btn">⚡ 本場表</button>
+            <button data-lb="style" type="button" class="lb-tab seg-btn">風格榜</button>
+            <button data-lb="today" type="button" class="lb-tab seg-btn">本場表</button>
           </div>
         </div>
 
@@ -1335,7 +1383,7 @@
       <!-- TIME STATS & MULTI-MODE CHARTS / TABLES -->
       <div class="card stack-14">
         <div class="section-head" style="margin-bottom:0;">
-          <h2 class="section-title">📊 時間統計與圖表</h2>
+          <h2 class="section-title">時間統計</h2>
           <div class="seg-group">
             <button data-chart="ALL" type="button" class="chart-tab seg-btn active-dark">全部</button>
             <button data-chart="1" type="button" class="chart-tab seg-btn">週一</button>
@@ -1365,10 +1413,10 @@
 
         <!-- 4 Visualization & Table Modes -->
         <div class="mode-bar">
-          <button type="button" data-chart-mode="line" class="chart-mode-btn mode-btn active">📈 趨勢折線</button>
-          <button type="button" data-chart-mode="weekday" class="chart-mode-btn mode-btn">📊 星期PK</button>
-          <button type="button" data-chart-mode="dist" class="chart-mode-btn mode-btn">🎯 遲到分布</button>
-          <button type="button" data-chart-mode="records" class="chart-mode-btn mode-btn">🔥 紀錄之最</button>
+          <button type="button" data-chart-mode="line" class="chart-mode-btn mode-btn active">趨勢折線</button>
+          <button type="button" data-chart-mode="weekday" class="chart-mode-btn mode-btn">星期對照</button>
+          <button type="button" data-chart-mode="dist" class="chart-mode-btn mode-btn">遲到分布</button>
+          <button type="button" data-chart-mode="records" class="chart-mode-btn mode-btn">歷史之最</button>
         </div>
 
         <div id="stats-mode-canvas">
@@ -1384,7 +1432,7 @@
 
         <details id="history-details" class="hist-box">
           <summary>
-            <span>📅 歷史開獎紀錄 <span id="history-count-badge" class="mono" style="color:var(--text-4);">(0 場)</span></span>
+            <span>歷史開獎紀錄 <span id="history-count-badge" class="mono" style="color:var(--text-4);">(0 場)</span></span>
             <span style="font-size:10px;color:var(--text-4);">▼</span>
           </summary>
           <div id="history-list" class="hist-list tnum"></div>
@@ -1399,7 +1447,7 @@
   <div id="install-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="section-title">📲 加到主畫面</h3>
+        <h3 class="section-title">加到主畫面</h3>
         <button id="btn-close-install" type="button" class="modal-close">✕</button>
       </div>
 
@@ -1409,7 +1457,7 @@
         <button type="button" data-inst-tab="desktop" class="inst-tab">電腦</button>
       </div>
 
-      <button id="btn-native-install" type="button" class="btn-primary hidden">✨ 一鍵加入主畫面</button>
+      <button id="btn-native-install" type="button" class="btn-primary hidden">一鍵加入主畫面</button>
 
       <div id="install-guide-body" class="stack-8"></div>
 
@@ -1423,14 +1471,14 @@
   <div id="rules-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="section-title">📖 遊戲說明</h3>
+        <h3 class="section-title">規則說明</h3>
         <button id="btn-close-rules" type="button" class="modal-close">✕</button>
       </div>
       <ol class="guide-list">
-        <li><b>開盤下注：</b>每週一、週四、週五 <b>12:00～12:50</b> 開放下注，每人每場限選一個座號，封盤前可隨時點「✏️ 修改」調整時間。</li>
+        <li><b>開盤下注：</b>每週一、週四、週五 <b>12:00～12:50</b> 開放下注，每人每場限選一個座號，封盤前可隨時點「修改」調整時間。</li>
         <li><b>封盤與勝率：</b><b>12:50</b> 準時封盤，系統自動對時台灣時間並即時計算各座號勝率。</li>
         <li><b>三人通報確認：</b>封盤後「<b>老師來了</b>」與「<b>老師開始上課了</b>」皆須滿 <b>3 位同學實名通報</b>才會正式確認並開獎；滿 3 人前若誤按，可再點一次直接撤回。</li>
-        <li><b>無課流局：</b>若遇調課、段考或請假，封盤後滿 3 人點「🚫 今日無課／流局」即可作廢當場，不影響排行榜與統計。</li>
+        <li><b>無課流局：</b>若遇調課、段考或請假，封盤後滿 3 人點「今日無課／流局」即可作廢當場，不影響排行榜與統計。</li>
       </ol>
       <button id="btn-close-rules-2" type="button" class="btn-primary">知道了</button>
     </div>
@@ -1442,7 +1490,7 @@
   <div id="settlement-modal" class="modal-backdrop hidden">
     <canvas id="confetti-canvas" class="confetti-layer"></canvas>
     <div id="settlement-card" class="modal-card" style="max-width:360px;text-align:center;">
-      <div id="modal-title" style="font-size:18px;font-weight:900;">🚪 老師到教室！</div>
+      <div id="modal-title" style="font-size:18px;font-weight:900;">老師到教室</div>
       <div id="modal-content" class="stack-10"></div>
       <button id="btn-close-modal" type="button" class="btn-primary">知道了</button>
     </div>
@@ -1454,7 +1502,7 @@
   <div id="diag-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="section-title">📡 雲端連線狀態</h3>
+        <h3 class="section-title">雲端連線狀態</h3>
         <button id="btn-close-diag" type="button" class="modal-close">✕</button>
       </div>
 
@@ -1472,7 +1520,7 @@
       <div id="diag-errors" class="diag-log">目前無錯誤紀錄</div>
 
       <div class="form-row-2">
-        <button id="btn-reconnect" type="button" class="btn-primary" style="padding:10px;font-size:12px;">🔄 重新連線</button>
+        <button id="btn-reconnect" type="button" class="btn-primary" style="padding:10px;font-size:12px;">重新連線</button>
         <button id="btn-close-diag-2" type="button" class="btn-subtle" style="padding:10px;font-size:12px;">關閉</button>
       </div>
     </div>
@@ -1489,7 +1537,7 @@
         var msg = (ev && ev.message) ? ev.message : '未知腳本錯誤';
         var b = document.getElementById('fatal-error-banner');
         if (b && msg.indexOf('ResizeObserver') === -1) {
-          b.textContent = '提示：' + msg + '（可重新整理或點右上角重連）';
+          b.textContent = '系統提示：' + msg + '（可重新整理或點右上角重連）';
           b.classList.remove('hidden');
         }
       });
@@ -1525,7 +1573,6 @@
         }, 2200);
       }
 
-      // Safe Vercel Web Analytics event helper (silent no-op if blocked or disabled)
       function trackAnalytics(eventName, props) {
         try {
           if (typeof window.va === 'function') {
@@ -1609,7 +1656,7 @@
             var icon512 = buildIcon(512);
             if (icon192 && icon512) {
               var manifestObj = {
-                name: '今天趕進度 🧪',
+                name: '今天趕進度',
                 short_name: '今天趕進度',
                 description: '化學老師到教室與開始上課時間預測',
                 start_url: window.location.origin + window.location.pathname,
@@ -1723,6 +1770,467 @@
         classMin: null,
         cancelled: false
       };
+
+      // =======================================================================
+      // CORE HELPERS: TIME, STORAGE, SANITIZATION, DEVICE & PWA
+      // =======================================================================
+      function getNowMs() {
+        return Date.now() + state.serverOffsetMs;
+      }
+
+      // Pure UTC+8 offset calculation (100% Safari/iOS/old-browser safe, never throws)
+      function getTaipeiNow(dateObj) {
+        var ms = dateObj ? dateObj.getTime() : getNowMs();
+        var d = new Date(ms + 8 * 3600000);
+        var year = d.getUTCFullYear();
+        var month = d.getUTCMonth() + 1;
+        var day = d.getUTCDate();
+        var weekday = d.getUTCDay();
+        var hour = d.getUTCHours();
+        var minute = d.getUTCMinutes();
+        var second = d.getUTCSeconds();
+        var mm = (month < 10 ? '0' : '') + month;
+        var dd = (day < 10 ? '0' : '') + day;
+        return {
+          year: year, month: month, day: day, weekday: weekday,
+          hour: hour, minute: minute, second: second,
+          dateKey: year + '-' + mm + '-' + dd,
+          shortDate: mm + '/' + dd,
+          fullDateWeekday: year + '/' + mm + '/' + dd + '（' + WEEKDAY_ZH[weekday] + '）',
+          totalSec: hour * 3600 + minute * 60 + second,
+          totalMin: hour * 60 + minute
+        };
+      }
+
+      function taipeiMs(year, month, day, hour, minute) {
+        return Date.UTC(year, month - 1, day, hour - 8, minute, 0, 0);
+      }
+
+      function isOpenWeekday(weekday) {
+        return weekday === 1 || weekday === 4 || weekday === 5;
+      }
+
+      function getNextOpenInfo() {
+        var nowMs = getNowMs();
+        var base = getTaipeiNow(new Date(nowMs));
+        var baseNoon = taipeiMs(base.year, base.month, base.day, 12, 0);
+        for (var i = 0; i <= 7; i++) {
+          var cand = getTaipeiNow(new Date(baseNoon + i * 86400000));
+          if (!isOpenWeekday(cand.weekday)) continue;
+          var openMs = taipeiMs(cand.year, cand.month, cand.day, 12, 0);
+          if (openMs > nowMs) {
+            var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
+            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' 12:00', diffMs: openMs - nowMs };
+          }
+        }
+        return { label: '星期一 12:00', diffMs: 0 };
+      }
+
+      function syncServerTime() {
+        try {
+          if (!window.fetch || !window.location || !/^https?:$/i.test(window.location.protocol)) return;
+          var t0 = Date.now();
+          var url = window.location.pathname + '?_t=' + t0;
+          fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (res) {
+            var hdr = res && res.headers ? res.headers.get('date') : null;
+            if (!hdr) return;
+            var srv = Date.parse(hdr);
+            if (isNaN(srv)) return;
+            var t1 = Date.now();
+            var rtt = Math.min(4000, Math.max(0, t1 - t0));
+            var off = Math.round((srv + rtt / 2) - t1);
+            state.serverOffsetMs = Math.abs(off) < 1500 ? 0 : off;
+            state.serverTimeSynced = true;
+            scheduleRender({ clock: true, diag: true });
+          }, function () {});
+        } catch (_) {}
+      }
+
+      function fmtMin(m) {
+        if (m === null || m === undefined || isNaN(Number(m))) return '--:--';
+        var norm = ((Math.round(Number(m)) % 1440) + 1440) % 1440;
+        var hh = Math.floor(norm / 60);
+        var mi = norm % 60;
+        return (hh < 10 ? '0' : '') + hh + ':' + (mi < 10 ? '0' : '') + mi;
+      }
+
+      function fmtClock(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var h = Math.floor(s / 3600) % 24;
+        var m = Math.floor((s % 3600) / 60);
+        var sc = s % 60;
+        return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
+      }
+
+      function fmtMMSS(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var sc = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
+      }
+
+      function fmtCountdown(ms) {
+        var sec = Math.max(0, Math.floor(ms / 1000));
+        var d = Math.floor(sec / 86400);
+        var hms = fmtClock(sec % 86400);
+        return d > 0 ? (d + '天 ' + hms) : hms;
+      }
+
+      function accuracyPct(errMin) {
+        return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-Math.abs(errMin) / 15))));
+      }
+
+      function esc(s) {
+        return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function withTimeout(promise, ms, label) {
+        return new Promise(function (resolve, reject) {
+          var done = false;
+          var timer = setTimeout(function () {
+            if (done) return;
+            done = true;
+            reject(new Error((label || '連線') + '逾時'));
+          }, ms);
+          Promise.resolve(promise).then(function (v) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            resolve(v);
+          }, function (err) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            reject(err);
+          });
+        });
+      }
+
+      function clampSeat(v) {
+        var n = Math.floor(Number(v));
+        if (isNaN(n) || n < 1 || n > 38) return null;
+        return n;
+      }
+
+      function clampMin(v, fallback) {
+        var n = Math.round(Number(v));
+        if (isNaN(n)) return fallback;
+        return Math.max(BET_MIN, Math.min(BET_MAX, n));
+      }
+
+      function sanitizeNickname(nick, seat) {
+        var clean = String(nick === null || nick === undefined ? '' : nick)
+          .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 20);
+        return clean || (seat + '號');
+      }
+
+      function getDeviceFallbackId() {
+        try {
+          var id = localStorage.getItem('chem_device_id');
+          if (!id) {
+            id = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+            localStorage.setItem('chem_device_id', id);
+          }
+          return id;
+        } catch (_) {
+          return 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        }
+      }
+
+      function saveProfile(seat, nickname) {
+        try {
+          var clean = nickname === (seat + '號') ? '' : nickname;
+          localStorage.setItem('chem_profile_v1', JSON.stringify({ seat: seat, nickname: clean }));
+        } catch (_) {}
+      }
+
+      function loadSavedProfile() {
+        try {
+          var raw = localStorage.getItem('chem_profile_v1');
+          if (!raw) return {};
+          var obj = JSON.parse(raw);
+          return (obj && typeof obj === 'object') ? obj : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveCachedSummary(summary) {
+        try { localStorage.setItem(CACHE_KEY_SUMMARY, JSON.stringify(summary)); } catch (_) {}
+      }
+
+      function saveCachedBets(dateKey, list) {
+        try { localStorage.setItem(CACHE_KEY_BETS, JSON.stringify({ dateKey: dateKey, list: list })); } catch (_) {}
+      }
+
+      function loadCachedData() {
+        try {
+          var rawSum = localStorage.getItem(CACHE_KEY_SUMMARY);
+          if (rawSum) {
+            var s = JSON.parse(rawSum);
+            if (s && typeof s === 'object') {
+              state.summary = {
+                leaderboard: s.leaderboard || {},
+                history: Array.isArray(s.history) ? s.history : []
+              };
+              state.summaryVersion += 1;
+            }
+          }
+          var todayKey = getTaipeiNow().dateKey;
+          var rawBets = localStorage.getItem(CACHE_KEY_BETS);
+          if (rawBets) {
+            var b = JSON.parse(rawBets);
+            if (b && b.dateKey === todayKey && Array.isArray(b.list)) {
+              state.betsToday = b.list;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function getDeviceEnv() {
+        var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+        var platform = (navigator && navigator.platform) ? navigator.platform : '';
+        var maxTouch = (navigator && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
+        var isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+        var isIPhone = /iPhone|iPod/i.test(ua);
+        var isIOS = isIPad || isIPhone;
+        var isAndroid = /Android/i.test(ua);
+        var isInApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|WeChat/i.test(ua);
+        var isStandalone = Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          (window.navigator && window.navigator.standalone === true)
+        );
+        return {
+          isIOS: isIOS,
+          isIPad: isIPad,
+          isAndroid: isAndroid,
+          isInApp: isInApp,
+          isStandalone: isStandalone
+        };
+      }
+
+      function syncBodyModalLock() {
+        var ids = ['install-modal', 'rules-modal', 'settlement-modal', 'diag-modal'];
+        var anyOpen = false;
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el && !el.classList.contains('hidden')) { anyOpen = true; break; }
+        }
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
+
+      function closeAllModals() {
+        var ids = ['install-modal', 'rules-modal', 'diag-modal'];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el) el.classList.add('hidden');
+        }
+        closeSettlementModal();
+        syncBodyModalLock();
+      }
+
+      function updateInstallUI() {
+        var env = getDeviceEnv();
+        var btn = document.getElementById('btn-open-install');
+        if (btn) btn.classList.toggle('hidden', env.isStandalone);
+        var nativeBtn = document.getElementById('btn-native-install');
+        if (nativeBtn) nativeBtn.classList.toggle('hidden', !deferredInstallPrompt || env.isStandalone);
+      }
+
+      function renderInstallGuide(tab) {
+        state.installTab = tab;
+        var tabs = document.querySelectorAll('.inst-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('active', tabs[i].getAttribute('data-inst-tab') === tab);
+        }
+        var env = getDeviceEnv();
+        var body = document.getElementById('install-guide-body');
+        if (!body) return;
+        var html = '';
+        if (tab === 'ios') {
+          var sharePos = env.isIPad ? '右上角' : '畫面正下方';
+          html = '<ol class="guide-list">' +
+            '<li>確認目前使用 <b>Safari</b> 開啟此頁面（若在內建瀏覽器請先點右下角以 Safari 開啟）。</li>' +
+            '<li>點擊瀏覽器工具列<b>' + sharePos + '的「分享」按鈕</b>（方框向上箭頭圖示）。</li>' +
+            '<li>往下滑選擇「<b>加入主畫面</b>」，再按右上角「<b>新增</b>」即可完成。</li>' +
+          '</ol>';
+        } else if (tab === 'android') {
+          html = '<ol class="guide-list">' +
+            '<li>建議使用 <b>Chrome</b> 或 <b>Samsung 網際網路</b> 開啟本頁。</li>' +
+            '<li>點擊瀏覽器右上角的「<b>⋮ 選單</b>」。</li>' +
+            '<li>選擇「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」即可建立桌面圖示。</li>' +
+          '</ol>';
+        } else {
+          html = '<ol class="guide-list">' +
+            '<li><b>Chrome / Edge：</b>點網址列右側的「安裝」圖示，或從右上角選單選擇「安裝今天趕進度」。</li>' +
+            '<li><b>Mac Safari：</b>點上方選單列「<b>檔案</b>」→「<b>加入 Dock</b>」。</li>' +
+          '</ol>';
+        }
+        body.innerHTML = html;
+      }
+
+      function openInstallModal() {
+        var env = getDeviceEnv();
+        var defaultTab = env.isIOS ? 'ios' : (env.isAndroid ? 'android' : 'desktop');
+        renderInstallGuide(defaultTab);
+        updateInstallUI();
+        document.getElementById('install-modal').classList.remove('hidden');
+        syncBodyModalLock();
+      }
+
+      function closeInstallModal() {
+        document.getElementById('install-modal').classList.add('hidden');
+        syncBodyModalLock();
+      }
+
+      function triggerNativeInstall() {
+        if (!deferredInstallPrompt) { openInstallModal(); return; }
+        var promptEv = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        try {
+          promptEv.prompt();
+          if (promptEv.userChoice && typeof promptEv.userChoice.then === 'function') {
+            promptEv.userChoice.then(function (res) {
+              if (res && res.outcome === 'accepted') {
+                trackAnalytics('pwa_installed');
+                toast('已加入主畫面', 'success');
+                closeInstallModal();
+              }
+            }, function () {});
+          }
+        } catch (_) {
+          openInstallModal();
+        }
+      }
+
+      // =======================================================================
+      // SESSION STATE DERIVATION & TIME PICKER ENGINE
+      // =======================================================================
+      function isArrivedConfirmed() {
+        return Boolean(state.session && state.session.arrivalConfirmedMin !== null && state.session.arrivalConfirmedMin !== undefined);
+      }
+
+      function isClassConfirmed() {
+        return Boolean(state.session && state.session.classConfirmedMin !== null && state.session.classConfirmedMin !== undefined);
+      }
+
+      function getPhase(now) {
+        var t = now || getTaipeiNow();
+        if (!isOpenWeekday(t.weekday)) return 'idle';
+        if (state.session && (state.session.settled || state.session.cancelled)) return 'idle';
+        if (t.totalSec < OPEN_SEC) return 'idle';
+        if (t.totalSec < CLOSE_SEC && !isArrivedConfirmed()) return 'open';
+        return 'locked';
+      }
+
+      function getMyBet() {
+        if (!state.userId) return null;
+        for (var i = 0; i < state.betsToday.length; i++) {
+          if (state.betsToday[i].actorId === state.userId) return state.betsToday[i];
+        }
+        return null;
+      }
+
+      function getReportMap(type) {
+        if (!state.session) return null;
+        if (type === 'arrived') return state.session.arrReports || null;
+        if (type === 'classStart') return state.session.clsReports || null;
+        return state.session.cancelReports || null;
+      }
+
+      function getReportCount(type) {
+        var map = getReportMap(type);
+        return map ? Object.keys(map).length : 0;
+      }
+
+      function hasVotedReport(type) {
+        if (!state.userId) return false;
+        var map = getReportMap(type);
+        return Boolean(map && map[state.userId]);
+      }
+
+      function getReportLabels(type) {
+        var map = getReportMap(type);
+        if (!map) return [];
+        var out = [];
+        for (var k in map) {
+          if (Object.prototype.hasOwnProperty.call(map, k) && map[k]) {
+            out.push(map[k].label || '同學');
+          }
+        }
+        return out;
+      }
+
+      function flashConstraintHint() {
+        var el = document.getElementById('constraint-hint');
+        if (!el) return;
+        el.style.opacity = '1';
+        clearTimeout(constraintTimer);
+        constraintTimer = setTimeout(function () { el.style.opacity = '0'; }, 1400);
+      }
+
+      function updateTimePickerUI(syncArrInput, syncClsInput) {
+        var arr = clampMin(state.draftArrMin, DEFAULT_ARR);
+        var cls = Math.max(arr, clampMin(state.draftClsMin, DEFAULT_CLS));
+        state.draftArrMin = arr;
+        state.draftClsMin = cls;
+
+        var span = BET_MAX - BET_MIN;
+        var arrPct = Math.round(((arr - BET_MIN) / span) * 1000) / 10;
+        var clsPct = Math.round(((cls - BET_MIN) / span) * 1000) / 10;
+
+        document.getElementById('readout-arrival').textContent = fmtMin(arr);
+        document.getElementById('readout-class').textContent = fmtMin(cls);
+        document.getElementById('fill-arrival').style.width = arrPct + '%';
+        document.getElementById('fill-class').style.width = clsPct + '%';
+
+        var gap = cls - arr;
+        var gapEl = document.getElementById('warmup-gap-badge');
+        if (gapEl) gapEl.textContent = gap === 0 ? '進門即上課' : ('進門 +' + gap + '分開課');
+
+        if (syncArrInput) document.getElementById('slider-arrival').value = String(arr);
+        if (syncClsInput) document.getElementById('slider-class').value = String(cls);
+      }
+
+      function setArrivalMin(val, isDrag) {
+        var next = clampMin(val, DEFAULT_ARR);
+        state.draftArrMin = next;
+        var pushedCls = false;
+        if (state.draftClsMin < next) {
+          state.draftClsMin = next;
+          pushedCls = true;
+        }
+        updateTimePickerUI(!isDrag, pushedCls || !isDrag);
+      }
+
+      function setClassMin(val, isDrag) {
+        var next = clampMin(val, DEFAULT_CLS);
+        if (next < state.draftArrMin) {
+          next = state.draftArrMin;
+          flashConstraintHint();
+        }
+        state.draftClsMin = next;
+        updateTimePickerUI(false, !isDrag);
+      }
+
+      function adjustTime(target, delta) {
+        if (target === 'arr') {
+          setArrivalMin(state.draftArrMin + delta, false);
+        } else {
+          var next = state.draftClsMin + delta;
+          if (next < state.draftArrMin) {
+            flashConstraintHint();
+            next = state.draftArrMin;
+          }
+          setClassMin(next, false);
+        }
+      }
 
       // =======================================================================
       // RAF RENDER SCHEDULER (ISOLATED PER-WIDGET ERROR GUARD)
@@ -1869,7 +2377,6 @@
           return;
         }
 
-        // Reuse existing persisted anonymous session to cut auth latency on repeat visits
         if (auth && auth.currentUser && auth.currentUser.uid) {
           state.userId = auth.currentUser.uid;
           bindTodayListeners(true);
@@ -1927,7 +2434,7 @@
             tracker.cancelled = nowCan;
           } else {
             if (!tracker.cancelled && nowCan) {
-              toast('🚫 已滿 3 人確認今日無課／流局', 'info');
+              toast('已滿 3 人確認今日無課／流局', 'info');
             } else if (!nowCan) {
               if (tracker.classMin === null && nowCls !== null) openSettlementModal('classStart', incoming);
               else if (tracker.arrivedMin === null && nowArr !== null) {
@@ -2051,7 +2558,7 @@
           saveProfile(targetSeat, cleanNick);
           state.editingBet = false;
           trackAnalytics(isEdit ? 'bet_updated' : 'bet_submitted');
-          toast(isEdit ? ('✏️ ' + targetSeat + '號 預測時間已更新') : ('✅ ' + targetSeat + '號 ' + cleanNick + ' 下注完成'), 'success');
+          toast(isEdit ? (targetSeat + '號 預測時間已更新') : (targetSeat + '號 ' + cleanNick + ' 下注完成'), 'success');
           finishBet();
           scheduleRender({ bets: true });
         }, function (err) {
@@ -2067,7 +2574,6 @@
           if (!db) { toast('尚未完成雲端連線，正在重連...', 'warn'); connectCloud(); }
           return;
         }
-        // Prevent accidental double-tap from immediately submitting and withdrawing
         if (Date.now() < state.reportCooldownUntil) return;
         var now = getTaipeiNow();
         if (getPhase(now) !== 'locked') { toast('12:50 封盤後才可通報', 'warn'); return; }
@@ -2155,20 +2661,20 @@
           } else if (outcome.status === 'need_arrival') {
             toast('請先完成「老師來了」3 人通報確認', 'warn');
           } else if (outcome.status === 'withdrawn') {
-            toast('↩️ 已撤回你的通報 (' + outcome.count + '/3)', 'info');
+            toast('已撤回你的通報 (' + outcome.count + '/3)', 'info');
           } else if (outcome.status === 'confirmed_cancel') {
             trackAnalytics('session_cancelled');
-            toast('🚫 已滿 3 人確認今日無課／流局', 'info');
+            toast('已滿 3 人確認今日無課／流局', 'info');
           } else if (outcome.status === 'confirmed_arrived') {
             trackAnalytics('arrival_confirmed');
-            toast('🚪 滿 3 人通報確認！已鎖定到教室時間', 'success');
+            toast('滿 3 人通報確認，已鎖定到教室時間', 'success');
           } else if (outcome.status === 'confirmed_class') {
             trackAnalytics('class_confirmed');
-            toast('📖 滿 3 人通報確認！本場已完成最終結算', 'success');
+            toast('滿 3 人通報確認，本場已完成最終結算', 'success');
             if (outcome.settledDoc) syncSummaryAfterSettlement(dateKey, outcome.settledDoc);
           } else {
             trackAnalytics('report_voted', { type: type });
-            var lbl = type === 'arrived' ? '🚪 已通報「老師來了」' : (type === 'classStart' ? '📖 已通報「老師開始上課了」' : '🚫 已通報「今日無課／流局」');
+            var lbl = type === 'arrived' ? '已通報「老師來了」' : (type === 'classStart' ? '已通報「老師開始上課了」' : '已通報「今日無課／流局」');
             toast(lbl + ' (' + outcome.count + '/3)', 'success');
           }
         }, function (err) {
@@ -2250,11 +2756,12 @@
         state.editingBet = true;
         document.getElementById('seat-select').value = String(mine.seat);
         document.getElementById('nickname-input').value = mine.nickname === (mine.seat + '號') ? '' : mine.nickname;
-        state.draftArrMin = Math.max(BET_MIN, Math.min(BET_MAX, Number(mine.arrivalMin)));
-        state.draftClsMin = Math.max(state.draftArrMin, Math.min(BET_MAX, Number(mine.classMin)));
+        state.draftArrMin = clampMin(mine.arrivalMin, DEFAULT_ARR);
+        state.draftClsMin = Math.max(state.draftArrMin, clampMin(mine.classMin, DEFAULT_CLS));
         updateTimePickerUI(true, true);
         scheduleRender({ bets: true });
       }
+
       function exitEditBetMode() {
         state.editingBet = false;
         scheduleRender({ bets: true });
@@ -2284,7 +2791,6 @@
         sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true); });
         sCls.addEventListener('blur', function () { updateTimePickerUI(false, true); });
 
-        // Prevent pressing Return on mobile keyboard in nickname box from accidentally submitting default times
         document.getElementById('nickname-input').addEventListener('keydown', function (e) {
           if (e.key === 'Enter') {
             e.preventDefault();
@@ -2357,9 +2863,9 @@
 
         var colors = ['#0f766e', '#d97706', '#0ea5e9', '#10b981', '#f43f5e'];
         var list = [];
-        for (var i = 0; i < 40; i++) {
+        for (var i = 0; i < 36; i++) {
           var a = Math.random() * Math.PI * 2;
-          var v = 3 + Math.random() * 6.5;
+          var v = 3 + Math.random() * 6;
           list.push({
             x: canvas.width / 2, y: canvas.height * 0.4,
             vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3,
@@ -2399,12 +2905,11 @@
         var body = document.getElementById('modal-content');
         var bets = state.betsToday;
         var myBet = getMyBet();
-        var medals = ['🥇', '🥈', '🥉'];
         var isArr = eventType === 'arrived';
         var arrMin = Number(sess.arrivalConfirmedMin !== null && sess.arrivalConfirmedMin !== undefined ? sess.arrivalConfirmedMin : sess.classConfirmedMin);
         var clsMin = Number(sess.classConfirmedMin);
 
-        title.textContent = isArr ? ('🚪 老師 ' + fmtMin(arrMin) + ' 到教室！') : ('📖 開始上課・最終結算 (' + fmtMin(clsMin) + ')');
+        title.textContent = isArr ? ('老師 ' + fmtMin(arrMin) + ' 到教室') : ('開始上課・最終結算 (' + fmtMin(clsMin) + ')');
 
         var ranked = bets.map(function (b) {
           var err = isArr ? Math.abs(Number(b.arrivalMin) - arrMin)
@@ -2434,9 +2939,9 @@
 
         var top3Html = '';
         if (ranked.length) {
-          top3Html = '<div class="stack-8 tnum" style="text-align:left;"><div style="font-size:11px;font-weight:700;color:var(--text-4);padding-left:4px;">神算前三名</div>' +
+          top3Html = '<div class="stack-8 tnum" style="text-align:left;"><div style="font-size:11px;font-weight:700;color:var(--text-4);padding-left:4px;">前三名</div>' +
             ranked.slice(0, 3).map(function (r, k) {
-              return '<div class="list-row"><span style="font-weight:700;">' + medals[k] + ' <span class="mono" style="color:var(--text-4);">' + r.seat + '號</span> ' + esc(r.nickname) + '</span>' +
+              return '<div class="list-row"><span style="font-weight:700;"><span class="rank-num rank-' + (k + 1) + '" style="margin-right:6px;">' + (k + 1) + '</span><span class="mono" style="color:var(--text-4);">' + r.seat + '號</span> ' + esc(r.nickname) + '</span>' +
                 '<span class="mono" style="font-weight:700;color:var(--teal);">' + (isArr ? r.err : r.err.toFixed(1)) + '分・' + r.acc + '%</span></div>';
             }).join('') + '</div>';
         }
@@ -2457,28 +2962,34 @@
       // =======================================================================
       function renderDiag() {
         var btn = document.getElementById('btn-cloud-status');
+        var dot = document.getElementById('cloud-status-dot');
         var txt = document.getElementById('cloud-status-text');
         if (state.cloudStatus === 'connected') {
           btn.className = 'status-pill is-ok';
-          txt.textContent = '🟢 已同步';
+          dot.className = 'dot dot-ok';
+          txt.textContent = '已同步';
         } else if (state.cloudStatus === 'offline') {
           btn.className = 'status-pill is-err';
-          txt.textContent = '📡 已離線';
+          dot.className = 'dot dot-err';
+          txt.textContent = '已離線';
         } else if (state.cloudStatus === 'slow') {
           btn.className = 'status-pill is-slow';
-          txt.textContent = '🟠 網路較慢';
+          dot.className = 'dot dot-slow';
+          txt.textContent = '網路較慢';
         } else if (state.cloudStatus === 'error') {
           btn.className = 'status-pill is-err';
-          txt.textContent = '🔴 重試中';
+          dot.className = 'dot dot-err';
+          txt.textContent = '重試中';
         } else {
           btn.className = 'status-pill';
-          txt.textContent = '🟡 連線中';
+          dot.className = 'dot';
+          txt.textContent = '連線中';
         }
 
-        document.getElementById('diag-status').textContent = state.cloudStatus === 'connected' ? '🟢 已連線同步'
-          : (state.cloudStatus === 'offline' ? '📡 裝置已離線（恢復網路將自動重連）'
-            : (state.cloudStatus === 'slow' ? '🟠 網路較慢（背景重試中）'
-              : (state.cloudStatus === 'error' ? '🔴 連線異常（自動重試中）' : '🟡 連線中')));
+        document.getElementById('diag-status').textContent = state.cloudStatus === 'connected' ? '已連線同步'
+          : (state.cloudStatus === 'offline' ? '裝置已離線（恢復網路將自動重連）'
+            : (state.cloudStatus === 'slow' ? '網路較慢（背景重試中）'
+              : (state.cloudStatus === 'error' ? '連線異常（自動重試中）' : '連線中')));
         document.getElementById('diag-uid').textContent = state.userId || '--';
         document.getElementById('diag-session').textContent = state.activeDateKey || getTaipeiNow().dateKey;
         document.getElementById('diag-lastsync').textContent = state.lastSyncAt ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec) : '--:--:--';
@@ -2589,7 +3100,7 @@
           var prevPhase = state.lastPhase;
           state.lastPhase = phase;
           if (prevPhase === 'open' && phase === 'locked') {
-            toast('⏰ 12:50 已準時封盤！', 'info');
+            toast('12:50 已準時封盤', 'info');
           }
           if (phase !== 'open' && state.editingBet) {
             state.editingBet = false;
@@ -2698,14 +3209,14 @@
         if (arrDone) {
           btnArr.disabled = true;
           btnArr.className = 'btn-done-teal tnum';
-          lblArr.textContent = '✅ ' + fmtMin(state.session.arrivalConfirmedMin) + ' 已到教室';
+          lblArr.textContent = fmtMin(state.session.arrivalConfirmedMin) + ' 已確認到教室';
           btnCls.classList.remove('hidden');
           grid.className = 'report-grid two-col';
           hint.textContent = '老師已到教室，滿 3 人通報「開始上課」即正式結算';
         } else {
           btnArr.disabled = state.submittingReport;
           btnArr.className = vArr ? 'btn-voted-teal tnum' : 'btn-primary tnum';
-          lblArr.textContent = vArr ? ('✓ 已通報・點此撤回 (' + arrC + '/3)') : ('🚪 老師來了 (' + arrC + '/3)');
+          lblArr.textContent = vArr ? ('已通報・點此撤回 (' + arrC + '/3)') : ('老師來了 (' + arrC + '/3)');
           btnCls.classList.add('hidden');
           grid.className = 'report-grid';
           hint.textContent = '實名通報・滿 3 人前誤按可再點一次撤回';
@@ -2714,15 +3225,15 @@
         if (clsDone) {
           btnCls.disabled = true;
           btnCls.className = 'btn-done-amber tnum';
-          lblCls.textContent = '✅ ' + fmtMin(state.session.classConfirmedMin) + ' 已開始上課';
+          lblCls.textContent = fmtMin(state.session.classConfirmedMin) + ' 已確認開始上課';
         } else if (arrDone) {
           btnCls.disabled = state.submittingReport;
           btnCls.className = vCls ? 'btn-voted-amber tnum' : 'btn-amber tnum';
-          lblCls.textContent = vCls ? ('✓ 已通報・點此撤回 (' + clsC + '/3)') : ('📖 老師開始上課了 (' + clsC + '/3)');
+          lblCls.textContent = vCls ? ('已通報・點此撤回 (' + clsC + '/3)') : ('老師開始上課了 (' + clsC + '/3)');
         }
 
         btnCan.disabled = state.submittingReport;
-        btnCan.textContent = vCan ? ('✓ 已通報流局・撤回 (' + canC + '/3)') : ('🚫 今日無課／流局 (' + canC + '/3)');
+        btnCan.textContent = vCan ? ('已通報流局・撤回 (' + canC + '/3)') : ('今日無課／流局 (' + canC + '/3)');
         btnCan.style.color = vCan ? 'var(--rose-dark)' : '#475569';
         btnCan.style.borderColor = vCan ? 'var(--rose-border)' : 'var(--border)';
 
@@ -2730,9 +3241,9 @@
         var arrN = getReportLabels('arrived');
         var clsN = getReportLabels('classStart');
         var canN = getReportLabels('cancel');
-        if (!arrDone && arrN.length) lines.push('<div><b style="color:var(--teal-dark);">🚪 老師來了：</b>' + arrN.map(esc).join('、') + '</div>');
-        if (arrDone && !clsDone && clsN.length) lines.push('<div><b style="color:var(--amber-dark);">📖 開始上課：</b>' + clsN.map(esc).join('、') + '</div>');
-        if (canN.length) lines.push('<div><b style="color:var(--rose-dark);">🚫 無課流局：</b>' + canN.map(esc).join('、') + '</div>');
+        if (!arrDone && arrN.length) lines.push('<div><b style="color:var(--teal-dark);">老師來了：</b>' + arrN.map(esc).join('、') + '</div>');
+        if (arrDone && !clsDone && clsN.length) lines.push('<div><b style="color:var(--amber-dark);">開始上課：</b>' + clsN.map(esc).join('、') + '</div>');
+        if (canN.length) lines.push('<div><b style="color:var(--rose-dark);">無課流局：</b>' + canN.map(esc).join('、') + '</div>');
         if (lines.length) { votersBar.innerHTML = lines.join(''); votersBar.classList.remove('hidden'); }
         else votersBar.classList.add('hidden');
 
@@ -2819,7 +3330,7 @@
           return '<div class="prob-card tnum ' + (isMe ? 'is-me' : '') + '">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">' +
               '<div style="display:flex;align-items:center;gap:6px;font-weight:700;min-width:0;">' +
-                (r.win ? '<span>👑</span>' : '') +
+                (r.win ? '<span class="badge-mini amber" style="margin-left:0;">最佳</span>' : '') +
                 '<span class="mono" style="color:var(--text-4);">' + r.seat + '號</span>' +
                 '<span class="truncate">' + esc(r.nickname) + '</span>' +
                 (isMe ? '<span class="me-tag shrink-0">我</span>' : '') +
@@ -2830,6 +3341,11 @@
               '</div></div>' +
             '<div class="prob-bar-bg"><div class="prob-bar-fill" style="width:' + r.pct + '%;background:' + fillColor + ';"></div></div></div>';
         }).join('');
+      }
+
+      function renderRankBadge(idx) {
+        if (idx < 3) return '<span class="rank-num rank-' + (idx + 1) + '">' + (idx + 1) + '</span>';
+        return '<span class="rank-num">' + (idx + 1) + '</span>';
       }
 
       function renderLeaderboard() {
@@ -2843,7 +3359,7 @@
         var awardsEl = document.getElementById('lb-fun-awards');
         if (!thead || !tbody || !awardsEl) return;
 
-        // TAB 5: Live Today Matchup Table (works even before any historical settlement)
+        // TAB 5: Live Today Matchup Table
         if (state.lbTab === 'today') {
           awardsEl.classList.add('hidden');
           thead.innerHTML = '<tr>' +
@@ -2855,7 +3371,7 @@
           '</tr>';
           var bets = state.betsToday;
           if (!bets.length) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">今日尚無下注，開盤後即時顯示全班預測對決表</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">今日尚無下注，開盤後即時顯示全班預測對照</td></tr>';
             return;
           }
           var sumArr = 0;
@@ -2887,26 +3403,26 @@
           if (Object.prototype.hasOwnProperty.call(lbObj, k) && lbObj[k] && Number(lbObj[k].games) > 0) entries.push(lbObj[k]);
         }
 
-        // TAB 4: Fun Personality & Awards Table
-        if (state.lbTab === 'fun') {
+        // TAB 4: Style & Tendency Table (風格榜)
+        if (state.lbTab === 'style') {
           thead.innerHTML = '<tr>' +
             '<th class="text-center" style="width:36px;">#</th>' +
             '<th>同學</th>' +
-            '<th class="text-center">預測流派</th>' +
+            '<th class="text-center">預測傾向</th>' +
             '<th class="text-right">最佳誤差</th>' +
-            '<th class="text-right">奪冠 / 徽章</th>' +
+            '<th class="text-right">奪冠次數</th>' +
           '</tr>';
           if (!entries.length) {
             awardsEl.classList.add('hidden');
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">開獎 1 場後自動頒發神準王、樂觀派、悲觀派與反指標稱號！</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding:36px 0;font-size:12px;color:var(--text-4);">開獎 1 場後自動分析班級神準王、反指標與預測傾向</td></tr>';
             return;
           }
-          var funRows = entries.map(function (x) {
+          var styleRows = entries.map(function (x) {
             var g = Number(x.games) || 1;
             var avgErr = ((Number(x.arrErr) || 0) + (Number(x.clsErr) || 0)) / (2 * g);
             var score = Math.round((Number(x.allScore) || 0) / g);
             var bias = (Number(x.arrBias) || 0) / g;
-            var styleLabel = bias <= -2 ? '☀️ 樂觀派' : (bias >= 2 ? '🌧️ 悲觀派' : '⚖️ 平衡派');
+            var styleLabel = bias <= -2 ? '樂觀派' : (bias >= 2 ? '悲觀派' : '平衡派');
             var styleCls = bias <= -2 ? 'opt' : (bias >= 2 ? 'pes' : 'bal');
             var best = (x.bestErr !== null && x.bestErr !== undefined) ? Number(x.bestErr) : avgErr;
             return {
@@ -2916,28 +3432,28 @@
             };
           });
 
-          var king = funRows.slice().sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr; })[0];
-          var lamp = funRows.slice().sort(function (a, b) { return b.avgErr - a.avgErr || a.score - b.score; })[0];
-          var mostOpt = funRows.slice().sort(function (a, b) { return a.bias - b.bias; })[0];
-          var mostPes = funRows.slice().sort(function (a, b) { return b.bias - a.bias; })[0];
+          var king = styleRows.slice().sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr; })[0];
+          var lamp = styleRows.slice().sort(function (a, b) { return b.avgErr - a.avgErr || a.score - b.score; })[0];
+          var mostOpt = styleRows.slice().sort(function (a, b) { return a.bias - b.bias; })[0];
+          var mostPes = styleRows.slice().sort(function (a, b) { return b.bias - a.bias; })[0];
 
           awardsEl.innerHTML =
-            '<div class="award-card teal"><div class="award-k">👑 班級神準王</div><div class="award-v truncate">' + king.seat + '號 ' + esc(king.nickname) + '</div><div class="award-s mono">均分 ' + king.score + '分・±' + king.avgErr.toFixed(1) + '分</div></div>' +
-            '<div class="award-card rose"><div class="award-k">🕯️ 班級反指標</div><div class="award-v truncate">' + lamp.seat + '號 ' + esc(lamp.nickname) + '</div><div class="award-s mono">平均誤差 ±' + lamp.avgErr.toFixed(1) + '分</div></div>' +
-            '<div class="award-card"><div class="award-k">☀️ 最樂觀預言家</div><div class="award-v truncate">' + mostOpt.seat + '號 ' + esc(mostOpt.nickname) + '</div><div class="award-s mono">平均偏早 ' + (mostOpt.bias <= 0 ? Math.abs(mostOpt.bias).toFixed(1) + '分' : '0.0分') + '</div></div>' +
-            '<div class="award-card amber"><div class="award-k">🌧️ 最悲觀預言家</div><div class="award-v truncate">' + mostPes.seat + '號 ' + esc(mostPes.nickname) + '</div><div class="award-s mono">平均偏晚 ' + (mostPes.bias >= 0 ? mostPes.bias.toFixed(1) + '分' : '0.0分') + '</div></div>';
+            '<div class="award-card teal"><div class="award-k">班級神準王</div><div class="award-v truncate">' + king.seat + '號 ' + esc(king.nickname) + '</div><div class="award-s mono">均分 ' + king.score + '分・±' + king.avgErr.toFixed(1) + '分</div></div>' +
+            '<div class="award-card rose"><div class="award-k">班級反指標</div><div class="award-v truncate">' + lamp.seat + '號 ' + esc(lamp.nickname) + '</div><div class="award-s mono">平均誤差 ±' + lamp.avgErr.toFixed(1) + '分</div></div>' +
+            '<div class="award-card"><div class="award-k">最樂觀預測</div><div class="award-v truncate">' + mostOpt.seat + '號 ' + esc(mostOpt.nickname) + '</div><div class="award-s mono">平均偏早 ' + (mostOpt.bias <= 0 ? Math.abs(mostOpt.bias).toFixed(1) + '分' : '0.0分') + '</div></div>' +
+            '<div class="award-card amber"><div class="award-k">最悲觀預測</div><div class="award-v truncate">' + mostPes.seat + '號 ' + esc(mostPes.nickname) + '</div><div class="award-s mono">平均偏晚 ' + (mostPes.bias >= 0 ? mostPes.bias.toFixed(1) + '分' : '0.0分') + '</div></div>';
           awardsEl.classList.remove('hidden');
 
-          funRows.sort(function (a, b) { return b.winCount - a.winCount || a.bestErr - b.bestErr || b.score - a.score; });
-          tbody.innerHTML = funRows.slice(0, 15).map(function (r, idx) {
+          styleRows.sort(function (a, b) { return b.winCount - a.winCount || a.bestErr - b.bestErr || b.score - a.score; });
+          tbody.innerHTML = styleRows.slice(0, 15).map(function (r, idx) {
             var isMe = myBet && Number(r.seat) === Number(myBet.seat);
-            var medalTxt = (r.winCount > 0 ? ('🏆×' + r.winCount + ' ') : '') + (r.exactHits > 0 ? '🎯' : '') + (r.top5Streak >= 3 ? '🔥' : '');
+            var winTxt = r.winCount > 0 ? (r.winCount + ' 次') : '—';
             return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
-              '<td class="text-center mono" style="font-weight:700;color:var(--text-3);">' + (idx + 1) + '</td>' +
+              '<td class="text-center mono">' + renderRankBadge(idx) + '</td>' +
               '<td style="font-weight:700;"><span class="mono" style="font-size:12px;color:var(--text-4);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + '</td>' +
               '<td class="text-center"><span class="tag-pill ' + r.styleCls + '">' + r.styleLabel + '</span></td>' +
               '<td class="text-right mono" style="font-size:12px;font-weight:700;color:var(--teal);">±' + r.bestErr.toFixed(1) + '分</td>' +
-              '<td class="text-right mono" style="font-size:12px;">' + (medalTxt || '<span style="color:var(--text-4);">—</span>') + '</td>' +
+              '<td class="text-right mono" style="font-size:12px;color:var(--text-2);">' + winTxt + '</td>' +
             '</tr>';
           }).join('');
           return;
@@ -2963,13 +3479,12 @@
           return { seat: x.seat, nickname: x.nickname, games: g, exactHits: x.exactHits || 0, top5Streak: x.top5Streak || 0, avgErr: avgErr, score: score };
         }).sort(function (a, b) { return b.score - a.score || a.avgErr - b.avgErr || a.seat - b.seat; });
 
-        var medals = ['🥇', '🥈', '🥉'];
         tbody.innerHTML = rows.slice(0, 15).map(function (r, i) {
-          var badges = (r.exactHits > 0 ? ' <span title="曾誤差 0 分命中">🎯</span>' : '') +
-            (r.top5Streak >= 3 ? ' <span title="連續 ' + r.top5Streak + ' 場前五">🔥</span>' : '');
+          var badges = (r.exactHits > 0 ? '<span class="badge-mini teal" title="曾誤差 0 分命中">神準</span>' : '') +
+            (r.top5Streak >= 3 ? '<span class="badge-mini amber" title="連續 ' + r.top5Streak + ' 場前五">連' + r.top5Streak + '</span>' : '');
           var isMe = myBet && Number(r.seat) === Number(myBet.seat);
           return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
-            '<td class="text-center mono" style="font-weight:700;color:var(--text-3);">' + (medals[i] || (i + 1)) + '</td>' +
+            '<td class="text-center mono">' + renderRankBadge(i) + '</td>' +
             '<td style="font-weight:700;"><span class="mono" style="font-size:12px;color:var(--text-4);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + badges + '</td>' +
             '<td class="text-right mono" style="font-size:12px;color:var(--text-3);">±' + r.avgErr.toFixed(1) + '分</td>' +
             '<td class="text-right mono" style="font-weight:900;color:var(--teal);">' + r.score + '分</td>' +
@@ -2978,7 +3493,7 @@
         }).join('');
       }
 
-      // Crisp 100% Native HiDPI Canvas Line Chart (Zero Chart.js CDN needed)
+      // Crisp 100% Native HiDPI Canvas Line Chart
       function drawNativeChart(canvas, labels, arrData, clsData, yMin, yMax) {
         if (!canvas || !canvas.getContext) return;
         var rect = canvas.parentNode.getBoundingClientRect();
@@ -2992,7 +3507,6 @@
         ctx.clearRect(0, 0, w, h);
         if (!arrData.length) return;
 
-        // Top Legend
         ctx.font = 'bold 11px -apple-system, sans-serif';
         ctx.fillStyle = '#0f766e';
         ctx.beginPath(); ctx.arc(w - 134, 10, 4, 0, Math.PI * 2); ctx.fill();
@@ -3008,17 +3522,13 @@
         var plotH = h - padT - padB;
         var span = Math.max(1, yMax - yMin);
 
-        // Horizontal Grid & Y Labels
         ctx.font = '10px ui-monospace, monospace';
         for (var t = 0; t <= 4; t++) {
           var v = yMin + (span * t) / 4;
           var y = padT + plotH - (plotH * t) / 4;
           ctx.strokeStyle = '#f1f5f9';
           ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(padL, y);
-          ctx.lineTo(w - padR, y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
           ctx.fillStyle = '#64748b';
           ctx.fillText(fmtMin(v), 4, y + 3);
         }
@@ -3030,7 +3540,6 @@
           return padT + plotH - ((val - yMin) / span) * plotH;
         }
 
-        // X Axis Labels (max ~6 ticks)
         var step = Math.max(1, Math.ceil(labels.length / 6));
         ctx.fillStyle = '#64748b';
         ctx.textAlign = 'center';
@@ -3079,7 +3588,7 @@
         drawSeries(clsData, '#d97706', 'rgba(217, 119, 6, 0.09)');
       }
 
-      // Native HiDPI Grouped Bar Chart: Mon vs Thu vs Fri PK
+      // Native HiDPI Grouped Bar Chart: Mon vs Thu vs Fri
       function drawWeekdayChart(canvas, wkStats) {
         if (!canvas || !canvas.getContext) return;
         var rect = canvas.parentNode.getBoundingClientRect();
@@ -3096,7 +3605,6 @@
         for (var i = 0; i < wkStats.length; i++) if (wkStats[i].count > 0) hasAny = true;
         if (!hasAny) return;
 
-        // Top Legend
         ctx.font = 'bold 11px -apple-system, sans-serif';
         ctx.fillStyle = '#0f766e';
         ctx.fillRect(w - 156, 5, 10, 10);
@@ -3193,7 +3701,6 @@
           document.getElementById('stat-avg-warmup').textContent = '-- 分';
         }
 
-        // Toggle 4 visualization containers
         var canvasWrap = document.getElementById('stats-mode-canvas');
         var wkTableWrap = document.getElementById('weekday-table-wrap');
         var distWrap = document.getElementById('stats-mode-dist');
@@ -3238,7 +3745,7 @@
           var verdict = '';
           if (activeWks.length >= 2) {
             var latestWk = activeWks.slice().sort(function (a, b) { return b.avgLate - a.avgLate; })[0];
-            verdict = '<div class="wk-verdict">🔥 數據顯示：<b>' + latestWk.name + '</b> 最容易遲到（平均 ' + fmtMin(latestWk.avgA) + ' 到教室，遲到 ' + Math.round(latestWk.avgLate) + ' 分鐘）</div>';
+            verdict = '<div class="wk-verdict">數據顯示：<b>' + latestWk.name + '</b> 最容易遲到（平均 ' + fmtMin(latestWk.avgA) + ' 到教室，遲到 ' + Math.round(latestWk.avgLate) + ' 分鐘）</div>';
           }
           wkTableWrap.innerHTML = '<div class="table-wrap"><table class="lb-table tnum"><thead><tr>' +
             '<th>星期</th><th class="text-right">場次</th><th class="text-right">平均到班</th><th class="text-right">平均開課</th><th class="text-right">平均暖機</th>' +
@@ -3253,20 +3760,20 @@
           }).join('') + '</tbody></table></div>' + verdict;
         } else if (state.chartMode === 'dist') {
           if (!list.length) {
-            distWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動繪製遲到＆暖機分布長條圖</div>';
+            distWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動繪製遲到與暖機分布</div>';
           } else {
             var lateBuckets = [
-              { label: '⚡ 準時 (≤13:00)', count: 0, color: '#10b981' },
-              { label: '🙂 小遲 (13:01–13:05)', count: 0, color: '#0f766e' },
-              { label: '😅 中遲 (13:06–13:10)', count: 0, color: '#f59e0b' },
-              { label: '😰 大遲 (13:11–13:15)', count: 0, color: '#ea580c' },
-              { label: '🐢 超遲 (13:16+)', count: 0, color: '#e11d48' }
+              { label: '準時 (≤13:00)', count: 0, color: '#10b981' },
+              { label: '小遲 (13:01–13:05)', count: 0, color: '#0f766e' },
+              { label: '中遲 (13:06–13:10)', count: 0, color: '#f59e0b' },
+              { label: '大遲 (13:11–13:15)', count: 0, color: '#ea580c' },
+              { label: '超遲 (13:16+)', count: 0, color: '#e11d48' }
             ];
             var wuBuckets = [
-              { label: '🚀 秒上課 (0–3分)', count: 0, color: '#0f766e' },
-              { label: '📖 正常暖機 (4–8分)', count: 0, color: '#0ea5e9' },
-              { label: '🗣️ 聊很久 (9–14分)', count: 0, color: '#f59e0b' },
-              { label: '💤 瘋狂拖延 (15分+)', count: 0, color: '#e11d48' }
+              { label: '快速開課 (0–3分)', count: 0, color: '#0f766e' },
+              { label: '正常暖機 (4–8分)', count: 0, color: '#0ea5e9' },
+              { label: '暖機偏長 (9–14分)', count: 0, color: '#f59e0b' },
+              { label: '重度拖延 (15分+)', count: 0, color: '#e11d48' }
             ];
             for (var di = 0; di < list.length; di++) {
               var la = Number(list[di].a) - BASELINE_MIN;
@@ -3291,11 +3798,11 @@
                 '</div>';
               }).join('') + '</div></div>';
             }
-            distWrap.innerHTML = renderBuckets('🚪 到教室遲到區間分布', lateBuckets) + renderBuckets('🗣️ 進門到開課暖機分布', wuBuckets);
+            distWrap.innerHTML = renderBuckets('到教室遲到區間分布', lateBuckets) + renderBuckets('進門到開課暖機分布', wuBuckets);
           }
         } else if (state.chartMode === 'records') {
           if (!list.length) {
-            recWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動收錄最早、最晚與最長暖機紀錄！</div>';
+            recWrap.innerHTML = '<div style="text-align:center;padding:42px 0;font-size:12px;color:var(--text-4);">尚無歷史紀錄，開獎後自動收錄最早、最晚與最長暖機紀錄</div>';
           } else {
             var earliest = list[0], latest = list[0], longestWu = list[0], fastestWu = list[0];
             var onTimeCount = 0;
@@ -3310,10 +3817,10 @@
             var onTimePct = Math.round((onTimeCount / list.length) * 100);
             recWrap.innerHTML =
               '<div class="record-grid">' +
-                '<div class="record-card" style="background:var(--teal-soft);border-color:var(--teal-border);"><div class="award-k">⚡ 最早到教室紀錄</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--teal-dark);">' + fmtMin(earliest.a) + '</div><div class="award-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</div></div>' +
-                '<div class="record-card" style="background:var(--rose-soft);border-color:var(--rose-border);"><div class="award-k">🐢 史上最晚遲到</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--rose-dark);">' + fmtMin(latest.a) + '</div><div class="award-s">' + esc(latest.l || '') + '（遲到 ' + Math.max(0, Math.round(Number(latest.a) - BASELINE_MIN)) + ' 分）</div></div>' +
-                '<div class="record-card" style="background:var(--amber-soft);border-color:var(--amber-border);"><div class="award-k">🗣️ 最長暖機廢話</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--amber-dark);">' + Math.max(0, Math.round(Number(longestWu.c) - Number(longestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(longestWu.l || '') + ' (' + fmtMin(longestWu.a) + '→' + fmtMin(longestWu.c) + ')</div></div>' +
-                '<div class="record-card"><div class="award-k">🚀 最快進門開課</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--text);">' + Math.max(0, Math.round(Number(fastestWu.c) - Number(fastestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(fastestWu.l || '') + '（準時率 ' + onTimePct + '%）</div></div>' +
+                '<div class="record-card" style="background:var(--teal-soft);border-color:var(--teal-border);"><div class="award-k">最早到教室</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--teal-dark);">' + fmtMin(earliest.a) + '</div><div class="award-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</div></div>' +
+                '<div class="record-card" style="background:var(--rose-soft);border-color:var(--rose-border);"><div class="award-k">最晚遲到紀錄</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--rose-dark);">' + fmtMin(latest.a) + '</div><div class="award-s">' + esc(latest.l || '') + '（遲到 ' + Math.max(0, Math.round(Number(latest.a) - BASELINE_MIN)) + ' 分）</div></div>' +
+                '<div class="record-card" style="background:var(--amber-soft);border-color:var(--amber-border);"><div class="award-k">最長暖機時間</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--amber-dark);">' + Math.max(0, Math.round(Number(longestWu.c) - Number(longestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(longestWu.l || '') + ' (' + fmtMin(longestWu.a) + '→' + fmtMin(longestWu.c) + ')</div></div>' +
+                '<div class="record-card"><div class="award-k">最快進門開課</div><div class="mono" style="font-size:20px;font-weight:900;color:var(--text);">' + Math.max(0, Math.round(Number(fastestWu.c) - Number(fastestWu.a))) + ' 分鐘</div><div class="award-s">' + esc(fastestWu.l || '') + '（準時率 ' + onTimePct + '%）</div></div>' +
               '</div>';
           }
         }
@@ -3325,7 +3832,7 @@
           histBox.innerHTML = rev.map(function (h) {
             var wu = Math.max(0, Math.round(Number(h.c) - Number(h.a)));
             var wk = WEEKDAY_ZH[Number(h.w)] ? WEEKDAY_ZH[Number(h.w)].replace('星期', '') : '';
-            var winTag = h.t ? ('<span class="truncate" style="color:var(--teal);font-weight:700;max-width:110px;">👑 ' + esc(h.t) + '</span>') : '';
+            var winTag = h.t ? ('<span class="truncate" style="color:var(--teal);font-weight:700;max-width:110px;">#1 ' + esc(h.t) + '</span>') : '';
             return '<div class="list-row" style="background:#fff;border-color:var(--border);">' +
               '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
                 '<span class="mono" style="font-weight:700;">' + esc(h.l || '') + (wk ? ('(' + wk + ')') : '') + '</span>' +
@@ -3344,6 +3851,16 @@
       // EVENTS & LIFECYCLE
       // =======================================================================
       function bindUI() {
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          updateInstallUI();
+        });
+        window.addEventListener('appinstalled', function () {
+          deferredInstallPrompt = null;
+          updateInstallUI();
+        });
+
         document.getElementById('btn-dismiss-inapp').addEventListener('click', function () {
           document.getElementById('inapp-browser-banner').classList.add('hidden');
         });
@@ -3439,7 +3956,7 @@
         document.getElementById('btn-close-diag-2').addEventListener('click', function () { diagModal.classList.add('hidden'); syncBodyModalLock(); });
         diagModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'diag-modal') { diagModal.classList.add('hidden'); syncBodyModalLock(); } });
         document.getElementById('btn-reconnect').addEventListener('click', function () {
-          toast('🔄 正在重新連線...', 'info');
+          toast('正在重新連線...', 'info');
           state.retryCount = 0;
           syncServerTime();
           connectCloud();
@@ -3489,7 +4006,7 @@
           scheduleRender({ diag: true });
         });
         window.addEventListener('online', function () {
-          toast('📶 網路已恢復，正在同步...', 'info');
+          toast('網路已恢復，正在同步...', 'info');
           syncServerTime();
           connectCloud();
         });

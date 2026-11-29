@@ -5,6 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>今天趕進度 🧪</title>
 
+  <!-- PWA / Add-to-Home-Screen Meta Tags (iOS Safari, iPadOS, Android, Desktop) -->
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="今天趕進度" />
+  <meta name="application-name" content="今天趕進度" />
+
+  <!-- Inline Vector Favicon + Dynamic PNG Touch Icon & Web Manifest -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f766e'/%3E%3Cpath d='M48 26h32v8h-6v24l20 34a10 10 0 0 1-8.6 15H42.6A10 10 0 0 1 34 92l20-34V34h-6z' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M46 78h36l7 12a5 5 0 0 1-4.3 7.5H43.3A5 5 0 0 1 39 90z' fill='%23f59e0b'/%3E%3Ccircle cx='58' cy='65' r='4' fill='%2399f6e4'/%3E%3Ccircle cx='71' cy='57' r='3' fill='%2399f6e4'/%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="app-manifest" rel="manifest" href="" />
+
+  <!-- Instant Self-Contained App Icon (PNG) & Manifest Injector -->
+  <script>
+    (function () {
+      try {
+        function buildIconDataUrl(size) {
+          var c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          var ctx = c.getContext('2d');
+          if (!ctx) return '';
+
+          var grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#0f766e');
+          grad.addColorStop(1, '#115e59');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          var s = size / 128;
+          ctx.save();
+          ctx.scale(s, s);
+
+          // Amber potion liquid inside Erlenmeyer flask
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.moveTo(45, 77);
+          ctx.lineTo(83, 77);
+          ctx.lineTo(91, 91);
+          ctx.quadraticCurveTo(94, 98, 86, 98);
+          ctx.lineTo(42, 98);
+          ctx.quadraticCurveTo(34, 98, 37, 91);
+          ctx.closePath();
+          ctx.fill();
+
+          // Crisp white flask outline
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 7;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(48, 28);
+          ctx.lineTo(80, 28);
+          ctx.moveTo(54, 28);
+          ctx.lineTo(54, 56);
+          ctx.lineTo(34, 90);
+          ctx.quadraticCurveTo(29, 100, 41, 100);
+          ctx.lineTo(87, 100);
+          ctx.quadraticCurveTo(99, 100, 94, 90);
+          ctx.lineTo(74, 56);
+          ctx.lineTo(74, 28);
+          ctx.stroke();
+
+          // Subtle bubbles
+          ctx.fillStyle = '#99f6e4';
+          ctx.beginPath();
+          ctx.arc(58, 66, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(70, 56, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          return c.toDataURL('image/png');
+        }
+
+        var icon180 = buildIconDataUrl(180);
+        var icon192 = buildIconDataUrl(192);
+        var icon512 = buildIconDataUrl(512);
+
+        var appleLink = document.getElementById('app-apple-icon');
+        if (appleLink && icon180) appleLink.setAttribute('href', icon180);
+
+        var manifestLink = document.getElementById('app-manifest');
+        if (manifestLink && window.location && /^https?:$/i.test(window.location.protocol)) {
+          var startUrl = window.location.origin + window.location.pathname;
+          var manifestObj = {
+            name: '今天趕進度 🧪',
+            short_name: '今天趕進度',
+            description: '化學老師到教室與開始上課時間預測',
+            start_url: startUrl,
+            scope: window.location.origin + '/',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#f4f6f9',
+            theme_color: '#0f766e',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          var jsonStr = JSON.stringify(manifestObj);
+          manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(jsonStr));
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS CDN (enhanced with complete inline critical CSS fallback below) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -32,9 +141,7 @@
 
   <style>
     /* =========================================================================
-       CRITICAL CROSS-BROWSER RESET & FALLBACK LAYOUT
-       Ensures zero breakage across iOS Safari, Android Chrome, Firefox,
-       Samsung Internet, in-app WebViews, and restricted school Wi-Fi.
+       CRITICAL CROSS-BROWSER RESET, SAFE-AREA & FALLBACK LAYOUT
        ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -53,6 +160,11 @@
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
       min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .safe-header {
+      padding-top: env(safe-area-inset-top, 0px);
     }
 
     .hidden {
@@ -89,7 +201,6 @@
 
     /* =========================================================================
        ULTRA-STABLE CROSS-BROWSER TIME SLIDER (WebKit + Gecko + Touch WebViews)
-       44px touch height + touch-action:none prevents vertical scroll hijacking
        ========================================================================= */
     .slider-wrap {
       position: relative;
@@ -143,7 +254,6 @@
       touch-action: none;
     }
 
-    /* WebKit (iOS Safari, iPadOS Safari, Chrome, Edge, Samsung Internet) */
     input[type="range"].clean-range::-webkit-slider-runnable-track {
       width: 100%;
       height: 8px;
@@ -172,7 +282,6 @@
       background-color: #d97706;
     }
 
-    /* Gecko (Firefox Desktop & Android) */
     input[type="range"].clean-range::-moz-range-track {
       width: 100%;
       height: 8px;
@@ -198,7 +307,6 @@
       background-color: #d97706;
     }
 
-    /* Crisp stepper buttons */
     .step-btn {
       min-height: 44px;
       display: inline-flex;
@@ -268,7 +376,7 @@
 
   <!-- In-App Browser Notice (Shown only inside LINE/IG/FB WebViews) -->
   <div id="inapp-browser-banner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs font-bold text-amber-900 flex items-center justify-between gap-2">
-    <span>⚠️ 偵測到內建瀏覽器，建議改用 Safari 或 Chrome 開啟以避免滑桿或資料異常。</span>
+    <span>⚠️ 偵測到內建瀏覽器，建議改用 Safari 或 Chrome 開啟，並可加入主畫面。</span>
     <button id="btn-dismiss-inapp" type="button" class="shrink-0 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">✕</button>
   </div>
 
@@ -276,14 +384,22 @@
   <div id="fatal-error-banner" class="hidden bg-rose-50 border-b border-rose-200 px-4 py-2 text-xs font-bold text-rose-800 text-center"></div>
 
   <!-- ======================================================================= -->
-  <!-- 1. HEADER: MINIMALIST TITLE, RULES, LIVE CLOCK & SYNC STATUS            -->
+  <!-- 1. HEADER: MINIMALIST TITLE, RULES, ADD-TO-HOME-SCREEN & LIVE CLOCK     -->
   <!-- ======================================================================= -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+  <header class="safe-header sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900">今天趕進度 🧪</h1>
         <button id="btn-open-rules" type="button" class="px-2.5 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition active:scale-95">
           說明
+        </button>
+        <button id="btn-open-install" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition active:scale-95">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="11" x2="12" y2="17"></line>
+            <line x1="9" y1="14" x2="15" y2="14"></line>
+          </svg>
+          <span>加到主畫面</span>
         </button>
       </div>
 
@@ -594,7 +710,38 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- 3. GAME RULES MODAL                                                     -->
+  <!-- 3. ADD TO HOME SCREEN MODAL (CROSS-DEVICE ADAPTIVE GUIDE + 1-TAP PWA)   -->
+  <!-- ======================================================================= -->
+  <div id="install-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
+    <div class="fallback-modal-card space-y-4 animate-modal-spring">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">📲 加到主畫面</h3>
+        <button id="btn-close-install" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Device Platform Switcher (Auto-selected by UA) -->
+      <div class="grid grid-cols-3 rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+        <button type="button" data-inst-tab="ios" class="inst-tab py-1.5 rounded-lg transition">iPhone / iPad</button>
+        <button type="button" data-inst-tab="android" class="inst-tab py-1.5 rounded-lg transition">Android</button>
+        <button type="button" data-inst-tab="desktop" class="inst-tab py-1.5 rounded-lg transition">電腦</button>
+      </div>
+
+      <!-- Native 1-Tap Install Trigger (Shown automatically when browser supports beforeinstallprompt) -->
+      <button id="btn-native-install" type="button" class="hidden w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-black text-sm shadow-sm transition active:scale-95">
+        ✨ 一鍵加入主畫面
+      </button>
+
+      <!-- Dynamic Device-Specific Step Content -->
+      <div id="install-guide-body" class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+      <button id="btn-close-install-2" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition active:scale-95">
+        知道了
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 4. GAME RULES MODAL                                                     -->
   <!-- ======================================================================= -->
   <div id="rules-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
     <div class="fallback-modal-card space-y-4 animate-modal-spring">
@@ -615,7 +762,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 4. SETTLEMENT POPUP MODAL + CONFETTI                                    -->
+  <!-- 5. SETTLEMENT POPUP MODAL + CONFETTI                                    -->
   <!-- ======================================================================= -->
   <div id="settlement-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -629,7 +776,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 5. CLOUD DIAGNOSTICS MODAL                                              -->
+  <!-- 6. CLOUD DIAGNOSTICS MODAL                                              -->
   <!-- ======================================================================= -->
   <div id="diag-modal" class="fallback-modal-backdrop hidden backdrop-blur-[2px]">
     <div class="fallback-modal-card space-y-4 animate-modal-spring">
@@ -683,7 +830,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 6. INSTANT-BOOT UI ENGINE (ZERO NETWORK BLOCKING, ES5-SAFE CORE)        -->
+  <!-- 7. INSTANT-BOOT UI ENGINE (ZERO NETWORK BLOCKING, ES5-SAFE CORE)        -->
   <!-- ======================================================================= -->
   <script>
     (function () {
@@ -704,12 +851,12 @@
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
       var MAX_HISTORY_KEEP = 360;
-      var BET_MIN = 12 * 60 + 50;      // 12:50 (770)
-      var BET_MAX = 13 * 60 + 45;      // 13:45 (825)
-      var BASELINE_MIN = 13 * 60;      // 13:00 (780)
-      var DEFAULT_ARR = 13 * 60 + 5;   // 13:05 (785)
-      var DEFAULT_CLS = 13 * 60 + 15;  // 13:15 (795)
-      var OPEN_SEC = 12 * 3600;        // 12:00:00
+      var BET_MIN = 12 * 60 + 50;          // 12:50 (770)
+      var BET_MAX = 13 * 60 + 45;          // 13:45 (825)
+      var BASELINE_MIN = 13 * 60;          // 13:00 (780)
+      var DEFAULT_ARR = 13 * 60 + 5;       // 13:05 (785)
+      var DEFAULT_CLS = 13 * 60 + 15;      // 13:15 (795)
+      var OPEN_SEC = 12 * 3600;            // 12:00:00
       var CLOSE_SEC = 12 * 3600 + 50 * 60; // 12:50:00
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
@@ -724,7 +871,7 @@
       };
 
       // =======================================================================
-      // APPLICATION STATE (SINGLE SOURCE OF TRUTH FOR SLIDERS & SYNC)
+      // APPLICATION STATE
       // =======================================================================
       var fb = null;
       var db = null;
@@ -737,12 +884,13 @@
       var retryTimer = null;
       var watchdogTimer = null;
       var rafPending = false;
+      var deferredInstallPrompt = null;
       var pendingDirty = { clock: false, bets: false, reports: false, probs: false, lb: false, chart: false, diag: false };
 
       var state = {
         userId: null,
         activeDateKey: null,
-        cloudStatus: 'connecting', // 'connecting' | 'connected' | 'slow' | 'error'
+        cloudStatus: 'connecting',
         retryCount: 0,
         lastSyncAt: null,
         serverOffsetMs: 0,
@@ -756,9 +904,9 @@
         probTab: 'arrival',
         lbTab: 'all',
         chartTab: 'ALL',
+        installTab: 'ios',
         practiceMode: false,
         editingBet: false,
-        // Authoritative time picker state (prevents DOM/range fighting across browsers)
         draftArrMin: DEFAULT_ARR,
         draftClsMin: DEFAULT_CLS,
         lastPhase: '',
@@ -778,6 +926,155 @@
         classMin: null,
         cancelled: false
       };
+
+      // =======================================================================
+      // CROSS-DEVICE ADD-TO-HOME-SCREEN (PWA + iOS / iPadOS / Android / Desktop)
+      // =======================================================================
+      function getDeviceEnv() {
+        var ua = navigator.userAgent || '';
+        var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var isIPhone = /iPhone|iPod/i.test(ua);
+        var isIOS = isIPad || isIPhone;
+        var isAndroid = /Android/i.test(ua);
+        var isInApp = /Line\/|Instagram|FBAN|FBAV|MicroMessenger/i.test(ua);
+        var isCriOS = /CriOS/i.test(ua);
+        var isFxiOS = /FxiOS/i.test(ua);
+        var isFirefox = /Firefox/i.test(ua) && !isIOS;
+        var isSamsung = /SamsungBrowser/i.test(ua);
+        var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+        return {
+          isIPad: isIPad,
+          isIPhone: isIPhone,
+          isIOS: isIOS,
+          isAndroid: isAndroid,
+          isInApp: isInApp,
+          isCriOS: isCriOS,
+          isFxiOS: isFxiOS,
+          isFirefox: isFirefox,
+          isSamsung: isSamsung,
+          isSafari: isSafari,
+          platformTab: isIOS ? 'ios' : (isAndroid ? 'android' : 'desktop')
+        };
+      }
+
+      function isRunningStandalone() {
+        var mq = window.matchMedia ? window.matchMedia('(display-mode: standalone)').matches : false;
+        var iosStandalone = window.navigator && window.navigator.standalone === true;
+        var androidRef = document.referrer && document.referrer.indexOf('android-app://') === 0;
+        return Boolean(mq || iosStandalone || androidRef);
+      }
+
+      function updateInstallUI() {
+        var headerBtn = document.getElementById('btn-open-install');
+        var nativeBtn = document.getElementById('btn-native-install');
+        if (headerBtn) {
+          headerBtn.classList.toggle('hidden', isRunningStandalone());
+        }
+        if (nativeBtn) {
+          nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
+        }
+      }
+
+      function renderInstallGuide(tab) {
+        state.installTab = tab;
+        var env = getDeviceEnv();
+
+        var tabs = document.querySelectorAll('.inst-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var active = tabs[i].getAttribute('data-inst-tab') === tab;
+          tabs[i].className = active
+            ? 'inst-tab py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition'
+            : 'inst-tab py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+        }
+
+        var shareSvg = '<svg class="inline-block align-text-bottom text-teal-700 mx-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>';
+        var plusBoxSvg = '<svg class="inline-block align-text-bottom text-teal-700 mx-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
+
+        var inAppWarn = env.isInApp
+          ? '<div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-900">⚠️ 目前在 App 內建瀏覽器中，請先點右下角或右上角「在 Safari / Chrome 開啟」再加到主畫面。</div>'
+          : '';
+
+        var body = document.getElementById('install-guide-body');
+        if (tab === 'ios') {
+          var barPos = env.isIPad ? '畫面上方網址列右側' : (env.isCriOS ? '右上角網址列旁' : '畫面下方工具列中央');
+          var browserHint = (env.isIOS && !env.isSafari && !env.isInApp)
+            ? '<div class="rounded-xl bg-teal-50 border border-teal-200 px-3 py-2 text-xs font-bold text-teal-900">💡 建議使用 <b>Safari</b> 或 iOS Chrome 執行以下步驟。</div>'
+            : '';
+          body.innerHTML = inAppWarn + browserHint +
+            '<ol class="space-y-2.5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 list-decimal pl-7">' +
+              '<li>點選' + barPos + '的<b>分享按鈕</b> ' + shareSvg + '。</li>' +
+              '<li>往下滑選單，點選「<b>加入主畫面</b>」' + plusBoxSvg + '。</li>' +
+              '<li>點右上角「<b>新增</b>」，桌面就會出現「今天趕進度 🧪」專屬圖示。</li>' +
+            '</ol>';
+        } else if (tab === 'android') {
+          var androidMenu = env.isFirefox
+            ? '右上角 <b>⋮ 選單</b> → 點選「<b>安裝</b>」或「<b>加到主畫面</b>」'
+            : (env.isSamsung
+              ? '下方工具列 <b>≡ 選單</b> → 點選「<b>將頁面新增至</b>」→「<b>主螢幕</b>」'
+              : '右上角 <b>⋮ 選單</b> → 點選「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」');
+          body.innerHTML = inAppWarn +
+            '<ol class="space-y-2.5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 list-decimal pl-7">' +
+              '<li>若上方出現「<b>一鍵加入主畫面</b>」按鈕可直接點選安裝。</li>' +
+              '<li>或點選瀏覽器' + androidMenu + '。</li>' +
+              '<li>按「<b>安裝／新增</b>」確認，即可像一般 App 直接從桌面開啟。</li>' +
+            '</ol>';
+        } else {
+          body.innerHTML =
+            '<ol class="space-y-2.5 rounded-xl bg-slate-50 border border-slate-200 p-3.5 list-decimal pl-7">' +
+              '<li><b>Chrome / Edge：</b>點網址列右側的「<b>安裝應用程式</b>」圖示（或右上角 <b>⋮ → 儲存並分享 → 安裝頁面為應用程式</b>）。</li>' +
+              '<li><b>Mac Safari：</b>點上方選單列「<b>檔案</b>」→「<b>加入 Dock...</b>」，或點分享按鈕 ' + shareSvg + ' 選擇「<b>加入 Dock</b>」。</li>' +
+            '</ol>';
+        }
+      }
+
+      function triggerNativeInstall() {
+        if (!deferredInstallPrompt) return;
+        var promptEvt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        try {
+          promptEvt.prompt();
+          if (promptEvt.userChoice && typeof promptEvt.userChoice.then === 'function') {
+            promptEvt.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') {
+                toast('✅ 正在加入主畫面...', 'success');
+                closeInstallModal();
+              }
+            }).catch(function () {});
+          }
+        } catch (_) {
+          openInstallModal();
+        }
+      }
+
+      function openInstallModal() {
+        var env = getDeviceEnv();
+        renderInstallGuide(env.platformTab);
+        updateInstallUI();
+        var m = document.getElementById('install-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeInstallModal() {
+        var m = document.getElementById('install-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      // Listen for native PWA install prompt (Android Chrome, Edge, Samsung, Desktop Chrome)
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUI();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredInstallPrompt = null;
+        updateInstallUI();
+        closeInstallModal();
+        toast('✅ 已成功加入主畫面！', 'success');
+      });
 
       // =======================================================================
       // PURE UTC+8 TAIPEI TIME (ZERO Intl.DateTimeFormat SAFARI BUGS)
@@ -969,8 +1266,7 @@
       }
 
       function detectInAppBrowser() {
-        var ua = navigator.userAgent || '';
-        if (/Line\/|Instagram|FBAN|FBAV|MicroMessenger/i.test(ua)) {
+        if (getDeviceEnv().isInApp) {
           var b = document.getElementById('inapp-browser-banner');
           if (b) b.classList.remove('hidden');
         }
@@ -1036,7 +1332,6 @@
 
       // =======================================================================
       // ULTRA-STABLE TIME PICKER CONTROLLER (SLIDERS + STEPPER BUTTONS)
-      // Single source of truth in JS; never fights native browser drag gestures
       // =======================================================================
       function showConstraintHint() {
         var hint = document.getElementById('constraint-hint');
@@ -1076,7 +1371,6 @@
         if (state.draftClsMin < next) {
           state.draftClsMin = next;
         }
-        // During native arrival slider drag, don't overwrite sArr.value mid-drag, DO sync sCls
         updateTimePickerUI(!fromSliderDrag, true);
       }
 
@@ -1088,7 +1382,6 @@
         } else {
           state.draftClsMin = requested;
         }
-        // Never yank sCls.value backwards mid-drag on iOS/Android; snap cleanly on release/button
         updateTimePickerUI(false, !fromSliderDrag);
       }
 
@@ -1240,7 +1533,6 @@
           }
           if (!app) app = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v3');
 
-          // Use browserLocal + inMemory persistence to avoid iOS Private Mode IndexedDB hangs
           try {
             auth = fb.initializeAuth(app, {
               persistence: [fb.browserLocalPersistence, fb.inMemoryPersistence]
@@ -1249,7 +1541,6 @@
             auth = fb.getAuth(app);
           }
 
-          // Force Long Polling to bypass school Wi-Fi WebSocket blocks
           try {
             db = fb.initializeFirestore(app, {
               experimentalForceLongPolling: true,
@@ -1269,7 +1560,6 @@
           bindTodayListeners(true);
         }).catch(function (err) {
           var code = (err && err.code) ? err.code : '';
-          // Graceful fallback so restricted WebViews / disabled Anonymous Auth still work
           state.userId = getDeviceFallbackId();
           if (code !== 'auth/operation-not-allowed' && code !== 'auth/configuration-not-found') {
             logCloudError('AuthFallback', err);
@@ -1381,7 +1671,6 @@
         }));
       }
 
-      // Bridge called when <script type="module"> finishes loading Firebase SDK
       window.__chemOnFirebaseReady = function (api) {
         fb = api;
         connectCloud();
@@ -1732,17 +2021,14 @@
         var sArr = document.getElementById('slider-arrival');
         var sCls = document.getElementById('slider-class');
 
-        // Smooth native slider events: never fight active finger drag on iOS/Android
         sArr.addEventListener('input', function () { setArrivalMin(sArr.value, true); });
         sArr.addEventListener('change', function () { setArrivalMin(sArr.value, false); });
 
         sCls.addEventListener('input', function () { setClassMin(sCls.value, true); });
         sCls.addEventListener('change', function () { setClassMin(sCls.value, false); });
-        // Ensure visual thumb snaps back to clamped value immediately on finger lift
         sCls.addEventListener('touchend', function () { updateTimePickerUI(false, true); }, { passive: true });
         sCls.addEventListener('pointerup', function () { updateTimePickerUI(false, true); });
 
-        // Crisp stepper buttons (−5, −1, +1, +5) using click + touch-action:manipulation
         var stepBtns = document.querySelectorAll('.step-btn');
         for (var j = 0; j < stepBtns.length; j++) {
           (function (btn) {
@@ -1986,7 +2272,6 @@
         var now = getTaipeiNow();
         var phase = getPhase(now);
 
-        // Auto-exit practice mode if real betting opens
         if (phase !== 'idle' && state.practiceMode) {
           state.practiceMode = false;
         }
@@ -2108,7 +2393,6 @@
           btnCancelEdit.classList.toggle('hidden', !state.editingBet || state.practiceMode);
         }
 
-        // Class sentiment summary
         var sentBar = document.getElementById('class-sentiment-bar');
         if (bets.length > 0) {
           var sumArr = 0, sumCls = 0;
@@ -2386,7 +2670,6 @@
         }).join('');
       }
 
-      // Native Canvas fallback chart when Chart.js CDN is blocked
       function drawFallbackChart(canvas, labels, arrData, clsData, yMin, yMax) {
         if (!canvas || !canvas.getContext) return;
         var rect = canvas.parentNode.getBoundingClientRect();
@@ -2477,7 +2760,6 @@
           empty.classList.remove('hidden');
         }
 
-        // Collapsible history list (newest first)
         document.getElementById('history-count-badge').textContent = '(' + list.length + ' 場)';
         var histBox = document.getElementById('history-list');
         if (list.length) {
@@ -2586,6 +2868,30 @@
           document.getElementById('inapp-browser-banner').classList.add('hidden');
         });
 
+        // Add-to-Home-Screen button: 1-tap native prompt if supported, adaptive visual modal otherwise
+        document.getElementById('btn-open-install').addEventListener('click', function () {
+          if (deferredInstallPrompt) {
+            triggerNativeInstall();
+          } else {
+            openInstallModal();
+          }
+        });
+        document.getElementById('btn-native-install').addEventListener('click', triggerNativeInstall);
+        document.getElementById('btn-close-install').addEventListener('click', closeInstallModal);
+        document.getElementById('btn-close-install-2').addEventListener('click', closeInstallModal);
+        document.getElementById('install-modal').addEventListener('click', function (e) {
+          if (e.target && e.target.id === 'install-modal') closeInstallModal();
+        });
+
+        var instTabs = document.querySelectorAll('.inst-tab');
+        for (var it = 0; it < instTabs.length; it++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              renderInstallGuide(btn.getAttribute('data-inst-tab'));
+            });
+          })(instTabs[it]);
+        }
+
         document.getElementById('btn-enter-practice').addEventListener('click', function () {
           state.practiceMode = true;
           updateTimePickerUI(true, true);
@@ -2669,6 +2975,7 @@
         document.addEventListener('visibilitychange', function () {
           if (!document.hidden) {
             syncServerTime();
+            updateInstallUI();
             if (state.cloudStatus !== 'connected') connectCloud();
             else bindTodayListeners(false);
             scheduleRender({ clock: true, reports: true, probs: true });
@@ -2698,6 +3005,7 @@
 
       function start() {
         detectInAppBrowser();
+        updateInstallUI();
         initForm();
         bindUI();
         renderClockAndViews();
@@ -2714,8 +3022,7 @@
   </script>
 
   <!-- ======================================================================= -->
-  <!-- 7. DECOUPLED FIREBASE v11.6.1 MODULE LOADER                             -->
-  <!-- Runs independently so UI boots in 0ms even if gstatic.com is slow       -->
+  <!-- 8. DECOUPLED FIREBASE v11.6.1 MODULE LOADER                             -->
   <!-- ======================================================================= -->
   <script type="module">
     async function loadFirebaseSDK() {

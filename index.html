@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>今天趕進度 🧪</title>
-  <meta name="referrer" content="no-referrer" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Preconnect to Firebase endpoints for faster mobile & school Wi-Fi sync -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
@@ -1384,6 +1384,16 @@
         }, 2200);
       }
 
+      // Safe Vercel Web Analytics event helper (silent no-op if blocked or disabled)
+      function trackAnalytics(eventName, props) {
+        try {
+          if (typeof window.va === 'function') {
+            if (props) window.va('event', { name: eventName, data: props });
+            else window.va('event', { name: eventName });
+          }
+        } catch (_) {}
+      }
+
       // Inject PNG Apple Touch Icon & Web Manifest cleanly after initial paint
       function injectPwaAssets() {
         try {
@@ -1715,6 +1725,7 @@
         deferredInstallPrompt = null;
         updateInstallUI();
         closeInstallModal();
+        trackAnalytics('app_installed');
         toast('✅ 已成功加入主畫面！', 'success');
       });
 
@@ -2321,6 +2332,7 @@
         }).then(function () {
           saveProfile(targetSeat, cleanNick);
           state.editingBet = false;
+          trackAnalytics(isEdit ? 'bet_updated' : 'bet_submitted');
           toast(isEdit ? ('✏️ ' + targetSeat + '號 預測時間已更新') : ('✅ ' + targetSeat + '號 ' + cleanNick + ' 下注完成'), 'success');
           finishBet();
           scheduleRender({ bets: true });
@@ -2415,18 +2427,18 @@
             }
           });
         }).then(function (outcome) {
-          state.submittingReport = false;
-          renderReports();
-          if (outcome.status === 'already_settled') toast('本場已結算完成', 'info');
-          else if (outcome.status === 'already_confirmed') toast('已滿 3 人確認完成', 'info');
-          else if (outcome.status === 'withdrawn') toast('已撤回通報 (' + outcome.count + '/3)', 'info');
-          else if (outcome.status === 'need_arrival') toast('請先完成「老師來了」3 人確認', 'warn');
-          else if (outcome.status === 'confirmed_cancel') toast('🚫 已滿 3 人確認今日無課／流局', 'info');
-          else if (outcome.status === 'confirmed_arrived') toast('🚪 滿 3 人通報確認！已鎖定到教室時間', 'success');
-          else if (outcome.status === 'confirmed_class') {
+          else if (outcome.status === 'confirmed_cancel') {
+            trackAnalytics('session_cancelled');
+            toast('🚫 已滿 3 人確認今日無課／流局', 'info');
+          } else if (outcome.status === 'confirmed_arrived') {
+            trackAnalytics('arrival_confirmed');
+            toast('🚪 滿 3 人通報確認！已鎖定到教室時間', 'success');
+          } else if (outcome.status === 'confirmed_class') {
+            trackAnalytics('class_confirmed');
             toast('📖 滿 3 人通報確認！本場已完成最終結算', 'success');
             if (outcome.settledDoc) syncSummaryAfterSettlement(dateKey, outcome.settledDoc);
           } else {
+            trackAnalytics('report_voted', { type: type });
             var lbl = type === 'arrived' ? '🚪 已通報「老師來了」' : (type === 'classStart' ? '📖 已通報「老師開始上課了」' : '🚫 已通報「今日無課／流局」');
             toast(lbl + ' (' + outcome.count + '/3)', 'success');
           }
@@ -3518,5 +3530,13 @@
     window.__chemLoadFirebase = loadFirebaseSDK;
     loadFirebaseSDK();
   </script>
+
+  <!-- ======================================================================= -->
+  <!-- 9. VERCEL WEB ANALYTICS (DEFERRED & NON-BLOCKING)                       -->
+  <!-- ======================================================================= -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

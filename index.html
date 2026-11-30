@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>今天趕進度</title>
+  <title>柯淑惠幾點到</title>
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Preconnect to Firebase endpoints -->
@@ -16,8 +16,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="今天趕進度" />
-  <meta name="application-name" content="今天趕進度" />
+  <meta name="apple-mobile-web-app-title" content="柯淑惠幾點到" />
+  <meta name="application-name" content="柯淑惠幾點到" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23141416'/%3E%3Ccircle cx='64' cy='64' r='34' fill='none' stroke='%23f4f4f6' stroke-width='7'/%3E%3Ccircle cx='64' cy='64' r='11' fill='%23e03e2d'/%3E%3C/svg%3E" />
 
   <style>
@@ -280,59 +280,6 @@
         transition-duration: 0.01ms !important;
       }
       .ambient-bg { display: none; }
-    }
-    @keyframes cardRise {
-      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes digitTick {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.045); }
-      100% { transform: scale(1); }
-    }
-    @keyframes shakeX {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-5px, 0, 0); }
-      55% { transform: translate3d(4px, 0, 0); }
-      80% { transform: translate3d(-2px, 0, 0); }
-    }
-    @keyframes livePulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 62, 45, 0.34); }
-      50% { box-shadow: 0 0 0 5px rgba(224, 62, 45, 0); }
-    }
-    @keyframes maskFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes dialogSpring {
-      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.94); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes toastPop {
-      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.94); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    .enter-1 { animation: cardRise 0.52s var(--spring-out) 0.03s both; }
-    .enter-2 { animation: cardRise 0.56s var(--spring-out) 0.08s both; }
-    .enter-3 { animation: cardRise 0.56s var(--spring-out) 0.13s both; }
-    .enter-4 { animation: cardRise 0.58s var(--spring-out) 0.18s both; }
-    .enter-5 { animation: cardRise 0.58s var(--spring-out) 0.23s both; }
-
-    .panel-anim { animation: panelReveal 0.34s var(--spring-out) both; }
-    .digit-pop { animation: digitTick 0.2s var(--spring-out); }
-    .shake-x { animation: shakeX 0.28s ease; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
     }
 
     /* =========================================================================
@@ -660,15 +607,6 @@
       color: #ffffff;
       font-size: 14px;
       box-shadow: 0 6px 18px rgba(20, 20, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .btn-ink {
-      width: 100%;
-      height: 50px;
-      padding: 0 20px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 14px;
-      box-shadow: 0 6px 18px rgba(20, 20, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .btn-ink:hover:not(:disabled) {
       background: #26262a;
@@ -1449,7 +1387,7 @@
     <div class="masthead-in">
       <div class="brand-group">
         <span class="brand-dot" aria-hidden="true"></span>
-        <h1 class="brand-title">今天趕進度</h1>
+        <h1 class="brand-title">柯淑惠幾點到</h1>
         <button id="btn-cloud-status" type="button" class="sync-pill" title="檢視雲端連線狀態">
           <span id="cloud-status-dot" class="sync-dot"></span>
           <span id="cloud-status-text">連線中</span>
@@ -1476,7 +1414,7 @@
 
     <div class="rule-banner enter-1">
       <span id="rule-banner-text">每週一、四、五 <strong>12:00–12:50</strong> 開放下注；封盤後「<strong>老師來了</strong>」與「<strong>開始上課</strong>」皆須滿 <strong>3 人通報</strong>確認。</span>
-      <span id="rule-banner-test" class="badge sig hidden">今晚測試場 22:25–22:30</span>
+      <span id="rule-banner-test" class="badge sig hidden">測試場 22:25–22:30</span>
     </div>
 
     <!-- PRIMARY ROW -->
@@ -1562,7 +1500,7 @@
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-2);">
-              <span id="my-bet-gap">預測進門後暖機 10 分鐘</span>
+              <span id="my-bet-gap">預測進門後喇賽 10 分鐘</span>
               <span id="my-bet-hint">12:50 封盤前可隨時修改</span>
             </div>
           </div>
@@ -1612,7 +1550,7 @@
                 <div>
                   <div class="dial-title">開始上課時間</div>
                   <div class="dial-sub tnum">
-                    <span id="warmup-gap-badge">進門 +10 分開課</span>
+                    <span id="warmup-gap-badge">進門喇賽 10 分開課</span>
                     <span id="constraint-hint" class="dial-warn">不可早於到教室</span>
                   </div>
                 </div>
@@ -1791,7 +1729,7 @@
             <span id="stat-avg-late" class="kpi-v">-- 分</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-k">平均暖機</span>
+            <span class="kpi-k">平均喇賽</span>
             <span id="stat-avg-warmup" class="kpi-v">-- 分</span>
           </div>
         </div>
@@ -1930,7 +1868,6 @@
       // CONSTANTS & OFFICIAL SCHEDULE (MON / THU / FRI 12:00–12:50)
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
-      var TEST_DATE_2225 = '2026-11-29'; // 今晚獨立測試場：22:25 開盤 / 22:30 封盤
       var MAX_HISTORY_KEEP = 360;
       var CACHE_SUMMARY_PREFIX = 'chem_cache_sum_v6_';
       var CACHE_BETS_KEY = 'chem_cache_bets_v6';
@@ -2142,26 +2079,6 @@
       function taipeiMs(y, m, d, h, mi) { return Date.UTC(y, m - 1, d, h - 8, mi, 0, 0); }
 
       function getScheduleForDate(dateKey, weekday) {
-        if (dateKey === TEST_DATE_2225) {
-          return {
-            key: 'test_2225',
-            isOpenDay: true,
-            isTest: true,
-            sessionId: '2026-11-29-test-2225',
-            summaryId: 'test_2026_11_29_2225',
-            openHour: 22, openMin: 25,
-            closeHour: 22, closeMin: 30,
-            openSec: 22 * 3600 + 25 * 60,
-            closeSec: 22 * 3600 + 30 * 60,
-            openLabel: '22:25',
-            closeLabel: '22:30',
-            betMin: 22 * 60 + 30,      // 22:30
-            betMax: 23 * 60 + 25,      // 23:25
-            baselineMin: 22 * 60 + 40, // 22:40
-            defaultArr: 22 * 60 + 35,  // 22:35
-            defaultCls: 22 * 60 + 45   // 22:45
-          };
-        }
         var isRegular = weekday === 1 || weekday === 4 || weekday === 5;
         return {
           key: isRegular ? 'regular' : 'off',
@@ -2199,8 +2116,7 @@
           var openMs = taipeiMs(cand.year, cand.month, cand.day, sched.openHour, sched.openMin);
           if (openMs > nowMs) {
             var prefix = i === 0 ? '今日 ' : (i === 1 ? '明日 ' : '');
-            var suffix = sched.isTest ? '（測試場）' : '';
-            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' ' + sched.openLabel + suffix, diffMs: openMs - nowMs };
+            return { label: prefix + WEEKDAY_ZH[cand.weekday] + ' ' + sched.openLabel, diffMs: openMs - nowMs };
           }
         }
         return { label: '星期一 12:00', diffMs: 0 };
@@ -2413,7 +2329,7 @@
             var i192 = buildIcon(192), i512 = buildIcon(512);
             if (i192 && i512) {
               var manifestObj = {
-                name: '今天趕進度', short_name: '今天趕進度',
+                name: '柯淑惠幾點到', short_name: '柯淑惠幾點到',
                 start_url: window.location.origin + window.location.pathname,
                 scope: window.location.origin + '/',
                 display: 'standalone', orientation: 'portrait',
@@ -2573,7 +2489,7 @@
         }
 
         var gap = cls - arr;
-        document.getElementById('warmup-gap-badge').textContent = gap === 0 ? '進門即開課' : ('進門 +' + gap + ' 分開課');
+        document.getElementById('warmup-gap-badge').textContent = gap === 0 ? '進門即開課' : ('進門喇賽 ' + gap + ' 分開課');
       }
 
       function setDraftArrival(val) {
@@ -3650,11 +3566,9 @@
           document.getElementById('rule-banner-test').classList.toggle('hidden', !sched.isTest);
 
           if (phase === 'idle' && !state.practiceMode) {
-            document.getElementById('idle-eyebrow-text').textContent = cancelled ? '今日流局' : (settled ? (sched.isTest ? '測試場已開獎' : '今日已開獎') : (sched.isTest ? '測試場倒數中' : '休盤中'));
-            document.getElementById('idle-title').textContent = cancelled ? '今日無課 · 已流局' : (settled ? (sched.isTest ? '今晚測試場已開獎' : '今日化學課已開獎') : (sched.isTest ? '今晚 22:25 測試開盤' : '等待下次開盤'));
-            document.getElementById('idle-sub').textContent = sched.isTest
-              ? '今晚 22:25–22:30 獨立測試場（不影響正式週一／四／五排行榜），22:30 封盤後即可測試三人通報。'
-              : '固定於每週一、四、五 12:00–12:50 開放預測，封盤前可隨時修改時間。';
+            document.getElementById('idle-eyebrow-text').textContent = cancelled ? '今日流局' : (settled ? '今日已開獎' : '休盤中');
+            document.getElementById('idle-title').textContent = cancelled ? '今日無課 · 已流局' : (settled ? '今日化學課已開獎' : '等待下次開盤');
+            document.getElementById('idle-sub').textContent = '固定於每週一、四、五 12:00–12:50 開放預測，封盤前可隨時修改時間。';
 
             var sum = document.getElementById('idle-today-summary');
             if (settled && !cancelled) {
@@ -3669,7 +3583,7 @@
             vLocked.classList.add('hidden');
             pulseAnim(vIdle, 'panel-anim');
           } else if (phase === 'open' || state.practiceMode) {
-            document.getElementById('open-eyebrow-text').textContent = state.practiceMode ? '操作測試（本機預覽）' : (sched.isTest ? '測試場開盤中' : '開盤下注中');
+            document.getElementById('open-eyebrow-text').textContent = state.practiceMode ? '操作測試（本機預覽）' : '開盤下注中';
             document.getElementById('btn-exit-practice').classList.toggle('hidden', !state.practiceMode);
             document.getElementById('open-lock-countdown').classList.toggle('hidden', state.practiceMode);
             vIdle.classList.add('hidden');
@@ -3715,7 +3629,7 @@
           document.getElementById('my-bet-arrival').textContent = fmtMin(myBet.arrivalMin);
           document.getElementById('my-bet-class').textContent = fmtMin(myBet.classMin);
           var wu = Math.max(0, Number(myBet.classMin) - Number(myBet.arrivalMin));
-          document.getElementById('my-bet-gap').textContent = wu === 0 ? '預測進門即開課' : ('預測進門後暖機 ' + wu + ' 分鐘');
+          document.getElementById('my-bet-gap').textContent = wu === 0 ? '預測進門即開課' : ('預測進門後喇賽 ' + wu + ' 分鐘');
           document.getElementById('my-bet-hint').textContent = state.practiceMode ? '點右上「修改時間」可繼續測試' : (sched.closeLabel + ' 封盤前可隨時修改');
         } else {
           card.classList.add('hidden');
@@ -3965,7 +3879,7 @@
             '<th class="ta-c" style="width:44px;">座號</th>' +
             '<th>同學</th>' +
             '<th class="ta-r">進門 / 開課</th>' +
-            '<th class="ta-r">暖機</th>' +
+            '<th class="ta-r">喇賽</th>' +
             '<th class="ta-r">相對均標</th>' +
           '</tr>';
           var bets = state.betsToday;
@@ -4164,7 +4078,7 @@
         ctx.fillStyle = '#141416'; ctx.fillRect(w - 148, 4, 9, 9);
         ctx.fillStyle = '#58585e'; ctx.fillText('平均遲到', w - 135, 12);
         ctx.fillStyle = '#e03e2d'; ctx.fillRect(w - 74, 4, 9, 9);
-        ctx.fillStyle = '#58585e'; ctx.fillText('平均暖機', w - 61, 12);
+        ctx.fillStyle = '#58585e'; ctx.fillText('平均喇賽', w - 61, 12);
 
         var padL = 36, padR = 12, padT = 26, padB = 26;
         var plotW = w - padL - padR, plotH = h - padT - padB;
@@ -4277,7 +4191,7 @@
             verdict = '<div class="callout">' + worst.name + ' 最常遲到（平均 ' + fmtMin(worst.avgA) + ' 到教室，遲到 ' + Math.round(worst.avgLate) + ' 分鐘）</div>';
           }
           wkTableWrap.innerHTML = '<div class="tbl-wrap"><table class="tbl tnum"><thead><tr>' +
-            '<th>星期</th><th class="ta-r">場次</th><th class="ta-r">平均到班</th><th class="ta-r">平均開課</th><th class="ta-r">暖機</th>' +
+            '<th>星期</th><th class="ta-r">場次</th><th class="ta-r">平均到班</th><th class="ta-r">平均開課</th><th class="ta-r">喇賽</th>' +
           '</tr></thead><tbody>' + wkStats.map(function (s) {
             var hl = String(s.w) === String(state.chartTab) ? 'is-hl' : '';
             return '<tr class="' + hl + '">' +
@@ -4301,8 +4215,8 @@
             ];
             var wuB = [
               { label: '快速開課 (0–3分)', count: 0, color: '#141416' },
-              { label: '正常暖機 (4–8分)', count: 0, color: '#58585e' },
-              { label: '暖機偏長 (9–14分)', count: 0, color: '#b45309' },
+              { label: '正常喇賽 (4–8分)', count: 0, color: '#58585e' },
+              { label: '喇賽偏長 (9–14分)', count: 0, color: '#b45309' },
               { label: '重度拖延 (15分+)', count: 0, color: '#e03e2d' }
             ];
             for (var di = 0; di < list.length; di++) {
@@ -4325,7 +4239,7 @@
                   '<div class="dist-rail"><div class="dist-bar" style="width:' + pct + '%;background:' + b.color + ';"></div></div></div>';
               }).join('') + '</div>';
             }
-            distWrap.innerHTML = renderDistGroup('到教室遲到分布', lateB) + renderDistGroup('進門暖機時間分布', wuB);
+            distWrap.innerHTML = renderDistGroup('到教室遲到分布', lateB) + renderDistGroup('進門喇賽時間分布', wuB);
           }
         } else if (state.chartMode === 'records') {
           if (!list.length) {
@@ -4343,7 +4257,7 @@
             recWrap.innerHTML = '<div class="kpi-grid">' +
               '<div class="kpi-cell"><span class="kpi-k">最早到教室</span><span class="kpi-v">' + fmtMin(earliest.a) + '</span><span class="kpi-s">' + esc(earliest.l || '') + ' (' + (WEEKDAY_ZH[Number(earliest.w)] || '') + ')</span></div>' +
               '<div class="kpi-cell"><span class="kpi-k">最晚遲到</span><span class="kpi-v is-signal">' + fmtMin(latest.a) + '</span><span class="kpi-s">' + esc(latest.l || '') + ' · 遲到 ' + Math.max(0, Math.round(Number(latest.a) - sched.baselineMin)) + ' 分</span></div>' +
-              '<div class="kpi-cell"><span class="kpi-k">最長暖機</span><span class="kpi-v">' + Math.max(0, Math.round(Number(longWu.c) - Number(longWu.a))) + ' 分</span><span class="kpi-s">' + esc(longWu.l || '') + ' (' + fmtMin(longWu.a) + '→' + fmtMin(longWu.c) + ')</span></div>' +
+              '<div class="kpi-cell"><span class="kpi-k">最長喇賽</span><span class="kpi-v">' + Math.max(0, Math.round(Number(longWu.c) - Number(longWu.a))) + ' 分</span><span class="kpi-s">' + esc(longWu.l || '') + ' (' + fmtMin(longWu.a) + '→' + fmtMin(longWu.c) + ')</span></div>' +
               '<div class="kpi-cell"><span class="kpi-k">最快開課</span><span class="kpi-v">' + Math.max(0, Math.round(Number(fastWu.c) - Number(fastWu.a))) + ' 分</span><span class="kpi-s">' + esc(fastWu.l || '') + ' · 準時率 ' + Math.round((onTime / list.length) * 100) + '%</span></div>' +
             '</div>';
           }
@@ -4362,7 +4276,7 @@
                 '<span class="mono" style="font-weight:700;">' + fmtMin(h.a) + '</span>' +
                 '<span style="color:var(--ink-3);">→</span>' +
                 '<span class="mono" style="color:var(--signal);font-weight:700;">' + fmtMin(h.c) + '</span>' +
-                '<span style="color:var(--ink-3);font-size:11px;">暖機' + wu + '分</span>' +
+                '<span style="color:var(--ink-3);font-size:11px;">喇賽' + wu + '分</span>' +
               '</div>' + winTag + '</div>';
           }).join('');
         } else {

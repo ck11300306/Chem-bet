@@ -1893,11 +1893,13 @@
       var fbDb = null;
       var authUnsub = null;
       var dataUnsubs = [];
+      var connectSeq = 0;
 
       var constraintTimer = null;
       var confettiAnimId = null;
       var healTimer = null;
       var retryTimer = null;
+      var authTimeoutTimer = null;
       var watchdogTimer = null;
       var heartbeatTimer = null;
       var resizeTimer = null;
@@ -1908,6 +1910,8 @@
 
       var state = {
         userId: null,
+        fallbackId: null,
+        authFallback: false,
         activeDateKey: null,
         activeSummaryId: null,
         activeSchedKey: '',
@@ -2371,9 +2375,10 @@
 
       function getMyBet() {
         if (state.practiceMode) return state.practiceBet;
-        if (!state.userId) return null;
+        if (!state.userId && !state.fallbackId) return null;
         for (var i = 0; i < state.betsToday.length; i++) {
-          if (state.betsToday[i].actorId === state.userId) return state.betsToday[i];
+          var aid = state.betsToday[i].actorId;
+          if ((state.userId && aid === state.userId) || (state.fallbackId && aid === state.fallbackId)) return state.betsToday[i];
         }
         return null;
       }
@@ -2627,6 +2632,7 @@
       function clearListeners() {
         clearTimeout(healTimer);
         clearTimeout(watchdogTimer);
+        clearTimeout(authTimeoutTimer);
         while (dataUnsubs.length) {
           var fn = dataUnsubs.pop();
           try { fn(); } catch (_) {}
@@ -2650,7 +2656,9 @@
         state.errors.unshift('[' + fmtClock(getTaipeiNow().totalSec) + '] ' + src + ' (' + code + '): ' + msg);
         if (state.errors.length > 20) state.errors.pop();
         if (code === 'permission-denied') {
-          state.diagTip = '權限不足：請確認 Firebase Firestore Rules 允許已登入或公開讀寫。';
+          state.diagTip = state.authFallback
+            ? '匿名登入遭到網路或瀏覽器擴充功能阻擋，資料庫拒絕未登入連線。請嘗試暫時關閉 Safari 擴充功能、切換行動網路，或檢查 Firebase 匿名登入與規則設定。'
+            : '權限不足：請確認 Firebase Firestore Rules 允許已登入或公開讀寫。';
         } else if (code === 'unavailable' || msg.indexOf('逾時') !== -1) {
           state.diagTip = '目前網路回應較慢，系統正在自動重試連線。';
         }
@@ -2694,7 +2702,20 @@
           }
           if (!fbApp) fbApp = fb.initializeApp(FIREBASE_CONFIG, 'chemteacherlate-v9');
         }
-        if (!fbAuth) fbAuth = fb.getAuth(fbApp);
+        if (!fbAuth) {
+          // 強制改用 localStorage + 記憶體持久化，完全避開 iOS/iPadOS Safari IndexedDB 死鎖問題
+          try {
+            if (typeof fb.initializeAuth === 'function' && fb.browserLocalPersistence && fb.inMemoryPersistence) {
+              fbAuth = fb.initializeAuth(fbApp, {
+                persistence: [fb.browserLocalPersistence, fb.inMemoryPersistence]
+              });
+            } else {
+              fbAuth = fb.getAuth(fbApp);
+            }
+          } catch (_) {
+            fbAuth = fb.getAuth(fbApp);
+          }
+        }
         if (!fbDb) {
           try {
             fbDb = fb.initializeFirestore(fbApp, {
@@ -2717,11 +2738,14 @@
           }
           return;
         }
+        connectSeq += 1;
+        var mySeq = connectSeq;
         clearListeners();
         clearTimeout(retryTimer);
         if (authUnsub) { try { authUnsub(); } catch (_) {} authUnsub = null; }
 
         state.cloudStatus = 'connecting';
+        state.authFallback = false;
         scheduleRender({ diag: true });
 
         try { ensureFirebaseInstances(); }
@@ -2733,30 +2757,68 @@
           return;
         }
 
-        var authSettled = false;
-        authUnsub = fb.onAuthStateChanged(fbAuth, function (user) {
-          if (user && user.uid && !authSettled) {
-            authSettled = true;
-            state.userId = user.uid;
-            bindTodayListeners(true);
-          }
-        });
+        var boundOnce = false;
+        var signInTriggered = false;
 
-        withTimeout(fb.signInAnonymously(fbAuth), 10000, '匿名登入').then(function (cred) {
-          if (authSettled) return;
-          authSettled = true;
-          state.userId = (cred && cred.user && cred.user.uid) ? cred.user.uid : getDeviceFallbackId();
+        // 若 6 秒內匿名登入未回應（例如學校 Wi-Fi 或 Safari 擴充阻擋 identitytoolkit），先改用裝置 ID 直連資料庫不卡死
+        authTimeoutTimer = setTimeout(function () {
+          if (mySeq !== connectSeq || boundOnce) return;
+          boundOnce = true;
+          state.authFallback = true;
+          state.userId = state.fallbackId || getDeviceFallbackId();
+          state.errors.unshift('[' + fmtClock(getTaipeiNow().totalSec) + '] Auth: 匿名登入逾時，改用裝置模式直連');
+          if (state.errors.length > 20) state.errors.pop();
           bindTodayListeners(true);
+        }, 6000);
+
+        authUnsub = fb.onAuthStateChanged(fbAuth, function (user) {
+          if (mySeq !== connectSeq) return;
+          if (user && user.uid) {
+            clearTimeout(authTimeoutTimer);
+            state.authFallback = false;
+            var changed = state.userId !== user.uid;
+            state.userId = user.uid;
+            if (!boundOnce || changed) {
+              boundOnce = true;
+              bindTodayListeners(true);
+            } else {
+              scheduleRender({ bets: true, reports: true, diag: true });
+            }
+          } else if (!signInTriggered) {
+            signInTriggered = true;
+            fb.signInAnonymously(fbAuth).then(function (cred) {
+              if (mySeq !== connectSeq) return;
+              if (!boundOnce && cred && cred.user && cred.user.uid) {
+                clearTimeout(authTimeoutTimer);
+                boundOnce = true;
+                state.authFallback = false;
+                state.userId = cred.user.uid;
+                bindTodayListeners(true);
+              }
+            }, function (err) {
+              if (mySeq !== connectSeq) return;
+              clearTimeout(authTimeoutTimer);
+              var code = (err && err.code) ? err.code : 'error';
+              var msg = (err && err.message) ? err.message : String(err);
+              state.errors.unshift('[' + fmtClock(getTaipeiNow().totalSec) + '] Auth (' + code + '): ' + msg);
+              if (state.errors.length > 20) state.errors.pop();
+              if (!boundOnce) {
+                boundOnce = true;
+                state.authFallback = true;
+                state.userId = state.fallbackId || getDeviceFallbackId();
+                bindTodayListeners(true);
+              }
+            });
+          }
         }, function (err) {
-          if (authSettled) return;
-          var code = (err && err.code) ? err.code : '';
-          if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') {
-            authSettled = true;
-            state.userId = getDeviceFallbackId();
+          if (mySeq !== connectSeq) return;
+          clearTimeout(authTimeoutTimer);
+          logCloudError('AuthState', err);
+          if (!boundOnce) {
+            boundOnce = true;
+            state.authFallback = true;
+            state.userId = state.fallbackId || getDeviceFallbackId();
             bindTodayListeners(true);
-          } else {
-            logCloudError('Auth', err);
-            scheduleAutoRetry();
           }
         });
       }
@@ -3493,8 +3555,8 @@
         else if (state.cloudStatus === 'slow') { dot.className = 'sync-dot slow'; txt.textContent = '較慢'; }
         else if (state.cloudStatus === 'error') { dot.className = 'sync-dot err'; txt.textContent = '重連中'; }
         else { dot.className = 'sync-dot'; txt.textContent = '連線中'; }
-
-        document.getElementById('diag-status').textContent = state.cloudStatus === 'connected' ? '已連線同步'
+        document.getElementById('diag-status').textContent = state.cloudStatus === 'connected'
+          ? (state.authFallback ? '已連線同步（裝置模式）' : '已連線同步')
           : (state.cloudStatus === 'offline' ? '離線（恢復網路將自動重連）'
             : (state.cloudStatus === 'slow' ? '網路較慢（背景重試）'
               : (state.cloudStatus === 'error' ? '連線異常（自動重連中）' : '連線中')));
@@ -4466,6 +4528,7 @@
       function start() {
         if (getDeviceEnv().isInApp) document.getElementById('inapp-browser-banner').classList.remove('hidden');
         if (navigator.onLine === false) state.cloudStatus = 'offline';
+        state.fallbackId = getDeviceFallbackId();
         loadCache();
         updateInstallUI();
         initForm();
@@ -4509,6 +4572,9 @@
           initializeApp: appMod.initializeApp,
           getApps: appMod.getApps,
           getAuth: authMod.getAuth,
+          initializeAuth: authMod.initializeAuth,
+          browserLocalPersistence: authMod.browserLocalPersistence,
+          inMemoryPersistence: authMod.inMemoryPersistence,
           signInAnonymously: authMod.signInAnonymously,
           onAuthStateChanged: authMod.onAuthStateChanged,
           getFirestore: fsMod.getFirestore,

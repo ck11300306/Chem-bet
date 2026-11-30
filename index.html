@@ -1826,7 +1826,7 @@
         <li><b>開盤與精準到秒：</b>每週一、四、五 <b>11:00–12:40</b> 開放預測，時間精準到秒。<b>到教室區間為 12:40:00–13:25:00</b>，<b>開始上課區間為 12:40:00–13:30:00</b>（上課時間不可早於到教室）。</li>
         <li><b>座號鎖定與 10 分鐘暗盤：</b>送出後<b>座號與暱稱雙雙鎖定不可更改</b>；封盤前 10 分鐘（<b>12:30–12:40</b>）進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。</li>
         <li><b>提早到班與三人通報：</b>開盤期間若老師提早到班，滿 <b>3 人點「老師提早到了」</b>即提前封盤；封盤後滿 <b>3 人通報</b>確認時間，誤按亦可發起撤銷。</li>
-        <li><b>秒級即時勝率與賠率排名：</b>系統以秒為單位即時重算勝率與動態賠率，開獎時以<b>「相加差異時間（到教室誤差＋開課誤差）」搭配「賠率」</b>計算綜合積分排名。</li>
+        <li><b>秒級即時勝率與高賠率爆擊：</b>系統依歷史與星期慣例計算動態賠率（<b>1.20x–10.00x</b>），越反常的時間賠率越高；開獎時<b>預測越精準，高賠率加成倍數釋放越多</b>，猜中冷門怪時間可獲得數倍積分。</li>
         <li><b>最後一名懲罰轉盤：</b>最終成績公布時，全員畫面同步轉動轉盤決定最後一名法則：「<b>安全</b>」、「<b>自願回答一題問題</b>」、「<b>大家今天有問題就要點他</b>」、「<b>今天要問一個問題</b>」。</li>
       </ol>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -2980,59 +2980,98 @@
       function calcCombinedRoundScore(totalDiffSec, odds) {
         var diff = Math.max(0, Number(totalDiffSec) || 0);
         var o = Math.max(1.0, Number(odds) || DEFAULT_ODDS);
-        var accuracyFactor = Math.exp(-diff / 600);
-        var oddsFactor = 0.70 + 0.30 * Math.min(3.5, o / 2.0);
-        return Math.round(100 * accuracyFactor * oddsFactor);
+        // Base accuracy decays smoothly with total error seconds (0s -> 1.0, 480s -> ~0.37)
+        var accuracy = Math.exp(-diff / 480);
+        // High odds reward unconventional predictions ONLY when they actually succeed (small error)
+        var successGate = Math.pow(accuracy, 1.35);
+        var effectiveMultiplier = 1 + (o - 1) * successGate;
+        return Math.round(100 * accuracy * effectiveMultiplier);
       }
 
       function computeBetsOddsAndProb(bets, nowSec, sched, confirmedArrSec) {
         if (!Array.isArray(bets) || !bets.length) return [];
         var activeSched = sched || getActiveSched();
         var n = bets.length;
+        var targetWeekday = Number(getTaipeiNow().weekday);
 
-        // 1. Bayesian shrinkage historical prior (blending history with schedule defaults)
+        // 1. Bayesian shrinkage historical & same-weekday convention prior
         var hist = (state.summary && Array.isArray(state.summary.history)) ? state.summary.history : [];
         var priorWeight = 3;
         var sumHistArr = priorWeight * activeSched.defaultArrSec;
         var sumHistCls = priorWeight * activeSched.defaultClsSec;
-        var validHistCount = priorWeight;
+        var sumHistWu = priorWeight * Math.max(0, activeSched.defaultClsSec - activeSched.defaultArrSec);
+        var validHistWeight = priorWeight;
+        var arrSamples = [];
+        var clsSamples = [];
+
         for (var h = 0; h < hist.length; h++) {
           var ha = toSec(hist[h].a, null);
           var hc = toSec(hist[h].c, null);
           if (ha !== null && hc !== null) {
-            sumHistArr += ha;
-            sumHistCls += hc;
-            validHistCount += 1;
+            // Give 1.6x weight to historical sessions on the same weekday (Mon/Thu/Fri habit)
+            var w = (Number(hist[h].w) === targetWeekday) ? 1.6 : 1.0;
+            sumHistArr += ha * w;
+            sumHistCls += hc * w;
+            sumHistWu += Math.max(0, hc - ha) * w;
+            validHistWeight += w;
+            arrSamples.push(ha);
+            clsSamples.push(hc);
           }
         }
-        var muArr = sumHistArr / validHistCount;
-        var muCls = sumHistCls / validHistCount;
-        var sigma = 480; // 8-minute standard deviation
+        var muArr = sumHistArr / validHistWeight;
+        var muCls = sumHistCls / validHistWeight;
+        var muWu = sumHistWu / validHistWeight;
 
-        // 2. Dynamic Odds (Historical Gaussian likelihood + Class clustering density)
+        // Adaptive standard deviation around convention (bounded between 4.5 min and 7 min)
+        var sigma = 330; // Default 5.5 minutes convention window
+        if (arrSamples.length >= 3) {
+          var varSum = 0;
+          for (var si = 0; si < arrSamples.length; si++) {
+            var dA = arrSamples[si] - muArr;
+            var dC = clsSamples[si] - muCls;
+            varSum += 0.5 * (dA * dA + dC * dC);
+          }
+          var empStd = Math.sqrt(varSum / arrSamples.length);
+          sigma = Math.max(270, Math.min(420, Math.round(empStd)));
+        }
+        var wuSigma = 240; // 4-minute convention window for warmup duration (class - arrival)
+
+        // 2. Dynamic Odds: Convention Rarity (75%) + Crowd Consensus Rarity (25%)
         var oddsList = new Array(n);
         var heatLabels = new Array(n);
         for (var i = 0; i < n; i++) {
           var ai = Number(bets[i].arrivalSec);
           var ci = Number(bets[i].classSec);
+          var wui = Math.max(0, ci - ai);
 
           var zArr = (ai - muArr) / sigma;
           var zCls = (ci - muCls) / sigma;
-          var histLikelihood = 0.5 * Math.exp(-0.5 * zArr * zArr) + 0.5 * Math.exp(-0.5 * zCls * zCls);
+          var zWu = (wui - muWu) / wuSigma;
 
-          var densitySum = 0;
-          for (var j = 0; j < n; j++) {
-            var da = ai - Number(bets[j].arrivalSec);
-            var dc = ci - Number(bets[j].classSec);
-            densitySum += Math.exp(-(da * da + dc * dc) / (2 * 180 * 180));
+          // How normal/conventional this prediction is compared to teacher's usual routine
+          var timeConvention = 0.5 * Math.exp(-0.5 * zArr * zArr) + 0.5 * Math.exp(-0.5 * zCls * zCls);
+          var gapConvention = Math.exp(-0.5 * zWu * zWu);
+          var conventionNormality = 0.85 * timeConvention + 0.15 * gapConvention;
+
+          // Crowd clustering excluding self so the first bold bettor isn't penalized
+          var crowdNormality = conventionNormality;
+          if (n > 1) {
+            var otherDensity = 0;
+            for (var j = 0; j < n; j++) {
+              if (i === j) continue;
+              var da = ai - Number(bets[j].arrivalSec);
+              var dc = ci - Number(bets[j].classSec);
+              otherDensity += Math.exp(-(da * da + dc * dc) / (2 * 180 * 180));
+            }
+            crowdNormality = otherDensity / (n - 1);
           }
-          var clusterDensity = densitySum / n;
 
-          var heat = Math.max(0.03, Math.min(1.0, 0.55 * histLikelihood + 0.45 * clusterDensity));
-          var rawOdds = 1.25 + 6.75 * Math.pow(1 - heat, 1.45);
-          var roundedOdds = Math.round(Math.max(1.25, Math.min(8.00, rawOdds)) * 100) / 100;
+          var normality = Math.max(0.01, Math.min(1.0, 0.75 * conventionNormality + 0.25 * crowdNormality));
+          var rarity = 1 - normality;
+          var rawOdds = 1.20 + 8.80 * Math.pow(rarity, 1.35);
+          var roundedOdds = Math.round(Math.max(1.20, Math.min(10.00, rawOdds)) * 100) / 100;
           oddsList[i] = roundedOdds;
-          heatLabels[i] = roundedOdds <= 2.10 ? '熱門' : (roundedOdds <= 3.60 ? '適中' : '冷門');
+          heatLabels[i] = roundedOdds <= 2.20 ? '慣例熱門' : (roundedOdds <= 4.50 ? '略偏冷門' : '極端冷門');
         }
 
         // 3. Second-by-Second Voronoi Probability Integration
@@ -3260,7 +3299,8 @@
           var metrics = computeBetsOddsAndProb(simBets, Math.max(sched.arrMinSec, getTaipeiNow().totalSec), sched, null);
           var lastM = metrics[metrics.length - 1];
           if (lastM) {
-            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x（' + lastM.heatLabel + '）';
+            var maxPts = calcCombinedRoundScore(0, lastM.odds);
+            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x（' + lastM.heatLabel + ' · 滿分' + maxPts + '）';
             document.getElementById('draft-prob-readout').textContent = lastM.comboProbPct.toFixed(1) + '%';
           }
         }

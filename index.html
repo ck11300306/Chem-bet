@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>今天要趕課</title>
-  <meta name="description" content="每週一、四、五 11:00–12:40 開放預測（精準到秒），封盤前 10 分鐘暗盤保護，滿 3 人實名通報開獎與末名懲罰轉盤。" />
+  <meta name="description" content="課堂到場時間預測與即時排名。" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Open Graph / Social Share Preview -->
@@ -1691,6 +1691,105 @@
       color: var(--ink-2);
     }
   </style>
+
+  <style id="interface-simplification">
+    :root {
+      --canvas: #f5f6f8;
+      --glass-card: #fff;
+      --glass-card-strong: #fff;
+      --glass-mast: rgba(255,255,255,.96);
+      --glass-well: #f7f8fa;
+      --glass-well-hover: #eef0f3;
+      --glass-pill: #fff;
+      --edge-light: #e7e9ed;
+      --line: #e7e9ed;
+      --line-strong: #d8dce2;
+      --shadow-card: 0 2px 12px rgba(20,24,32,.045);
+      --shadow-well: none;
+      --shadow-thumb: 0 1px 4px rgba(20,24,32,.16);
+      --ink: #20242b;
+      --ink-2: #626b78;
+      --ink-3: #89919d;
+      --r-card: 16px;
+      --r-well: 12px;
+      --r-ctrl: 10px;
+      --spring-out: ease;
+      --spring-bounce: ease;
+    }
+    html[data-theme="dark"] {
+      --canvas: #111318;
+      --glass-card: #1b1e25;
+      --glass-card-strong: #222630;
+      --glass-mast: rgba(25,28,35,.97);
+      --glass-well: #222630;
+      --glass-well-hover: #2b303b;
+      --glass-pill: #222630;
+      --edge-light: #343a46;
+      --line: #343a46;
+      --line-strong: #454d5b;
+      --shadow-card: 0 2px 12px rgba(0,0,0,.18);
+      --shadow-well: none;
+      --ink: #f1f3f6;
+      --ink-2: #b4bbc6;
+      --ink-3: #8993a2;
+    }
+    body { font-size: 14px; line-height: 1.55; }
+    .masthead { box-shadow: 0 1px 0 var(--line); }
+    .masthead-in { max-width: 1080px; height: 56px; }
+    .shell { max-width: 1080px; gap: 14px; padding: 18px 16px 48px; }
+    .grid-primary, .grid-secondary { gap: 14px; }
+    .card {
+      background: var(--glass-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      padding: 20px;
+    }
+    @media (min-width:640px) { .card { padding: 22px; } }
+    .chrono-panel, .ticket-card, .dial-card, .settled-box {
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+    .btn-ink, .btn-signal { box-shadow: none; }
+    .btn-soft, .nav-pill, .sync-pill, .mast-clock, .step-btn {
+      box-shadow: none;
+      border-color: var(--line);
+    }
+    .btn-soft:hover:not(:disabled), .nav-pill:hover, .step-btn:hover {
+      background: var(--glass-well-hover);
+    }
+    .seg { border-color: var(--line); }
+    .seg-glider, .seg-btn.active { box-shadow: none; }
+    input, select, button { font: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible,
+    summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
+    }
+    .field-ctrl { box-shadow: none; border-color: var(--line-strong); }
+    .field-ctrl:focus { background: var(--glass-card-strong); border-color: var(--signal); }
+    .row-item, .bet-card-row, .prob-row { border-color: var(--line); }
+    .toast-item { box-shadow: 0 4px 18px rgba(0,0,0,.16); }
+    @media (max-width: 600px) {
+      .shell { padding: 12px 12px 32px; gap: 12px; }
+      .grid-primary, .grid-secondary { gap: 12px; }
+      .card { padding: 16px; border-radius: 14px; }
+      .masthead-in { padding: 0 12px; }
+      .mast-nav { gap: 4px; }
+      .nav-pill { padding: 0 8px; font-size: 11px; }
+      .mast-clock { padding: 4px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
 </head>
 <body>
   <noscript><div class="noscript-bar">本網頁需要開啟 JavaScript 才能運作。</div></noscript>
@@ -7158,7 +7257,7 @@
         booted = true;
         state.fallbackId = getDeviceFallbackId();
         var env = getDeviceEnv();
-        if (env.isInApp) document.getElementById('inapp-browser-banner').classList.remove('hidden');
+        if (env.isInApp) { var inAppBanner = document.getElementById('inapp-browser-banner'); if (inAppBanner) inAppBanner.classList.remove('hidden'); }
 
         ensurePwaAssets();
         registerAppServiceWorker();

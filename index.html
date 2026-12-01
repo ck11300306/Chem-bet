@@ -23,14 +23,16 @@
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
 
-  <!-- PWA / Add-to-Home-Screen Meta -->
-  <meta name="theme-color" content="#efeff2" />
+  <!-- PWA / Add-to-Home-Screen Meta & Manifest -->
+  <meta id="meta-theme-color" name="theme-color" content="#eaebef" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="今天要趕課" />
   <meta name="application-name" content="今天要趕課" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23141416'/%3E%3Ccircle cx='64' cy='64' r='34' fill='none' stroke='%23f4f4f6' stroke-width='7'/%3E%3Ccircle cx='64' cy='64' r='11' fill='%23e03e2d'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23141416'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%23f4f4f6' stroke-width='10'/%3E%3Ccircle cx='90' cy='90' r='16' fill='%23e03e2d'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E4%BB%8A%E5%A4%A9%E8%A6%81%E8%B6%95%E8%AA%B2%22%2C%22short_name%22%3A%22%E4%BB%8A%E5%A4%A9%E8%A6%81%E8%B6%95%E8%AA%B2%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23eaebef%22%2C%22theme_color%22%3A%22%23eaebef%22%7D" />
 
   <style>
     /* =========================================================================
@@ -85,6 +87,189 @@
 
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* =========================================================================
+       PHASE 6: ADAPTIVE DARK FROSTED GLASS THEME
+       ========================================================================= */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0e0f13;
+      --glass-card: rgba(25, 26, 33, 0.80);
+      --glass-card-strong: rgba(33, 35, 44, 0.94);
+      --glass-mast: rgba(18, 19, 25, 0.82);
+      --glass-well: rgba(39, 41, 52, 0.72);
+      --glass-well-hover: rgba(52, 55, 69, 0.90);
+      --glass-pill: rgba(39, 41, 52, 0.84);
+
+      --edge-light: rgba(255, 255, 255, 0.11);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+
+      --shadow-card:
+        0 2px 4px rgba(0, 0, 0, 0.28),
+        0 18px 44px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+      --shadow-well:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 1px 2px rgba(0, 0, 0, 0.24);
+      --shadow-thumb:
+        0 4px 12px rgba(0, 0, 0, 0.48),
+        0 1px 3px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+      --ink: #f3f4f8;
+      --ink-2: #b4b7c5;
+      --ink-3: #838699;
+
+      --signal: #f05242;
+      --signal-dark: #ff7a6b;
+      --signal-soft: rgba(240, 82, 66, 0.16);
+
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+    }
+
+    html[data-theme="dark"] .masthead {
+      border-bottom-color: var(--edge-light);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.36);
+    }
+    html[data-theme="dark"] .sync-pill,
+    html[data-theme="dark"] .mast-clock,
+    html[data-theme="dark"] .nav-pill,
+    html[data-theme="dark"] .btn-soft,
+    html[data-theme="dark"] .step-btn {
+      border-color: var(--edge-light);
+    }
+    html[data-theme="dark"] .sync-pill:hover,
+    html[data-theme="dark"] .nav-pill:hover,
+    html[data-theme="dark"] .btn-soft:hover:not(:disabled),
+    html[data-theme="dark"] .step-btn:hover,
+    html[data-theme="dark"] .dialog-close:hover {
+      background: var(--glass-well-hover);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .nav-pill.is-accent,
+    html[data-theme="dark"] .btn-ink {
+      background: #f3f4f8;
+      color: #141416;
+      border-color: #f3f4f8;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+    }
+    html[data-theme="dark"] .nav-pill.is-accent:hover,
+    html[data-theme="dark"] .btn-ink:hover:not(:disabled) {
+      background: #ffffff;
+    }
+    html[data-theme="dark"] .field-ctrl:focus {
+      background: rgba(50, 53, 68, 0.96);
+    }
+    html[data-theme="dark"] select.field-ctrl {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f3f4f8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+    html[data-theme="dark"] .scrubber-rail,
+    html[data-theme="dark"] .prob-track,
+    html[data-theme="dark"] .dist-rail {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="dark"] .scrubber-thumb {
+      background: #1b1d26;
+    }
+    html[data-theme="dark"] .seg-glider,
+    html[data-theme="dark"] .seg-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    html[data-theme="dark"] .seg-glider.is-signal {
+      background: var(--signal);
+    }
+    html[data-theme="dark"] .odds-tag {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--ink-2);
+    }
+    html[data-theme="dark"] .rk.top {
+      background: #f3f4f8;
+      color: #141416;
+    }
+    html[data-theme="dark"] .chart-empty {
+      background: rgba(25, 26, 33, 0.78);
+    }
+    html[data-theme="dark"] .dialog {
+      border-color: var(--edge-light);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    html[data-theme="dark"] .blackout-notice {
+      background: rgba(240, 82, 66, 0.14);
+      border-color: rgba(240, 82, 66, 0.28);
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .toast-item {
+      background: rgba(34, 36, 46, 0.94);
+    }
+
+    /* =========================================================================
+       PHASE 4: LIVE RANK BAR, OFFLINE NOTICE & BETS TOOLBAR
+       ========================================================================= */
+    .notice-bar.is-offline {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-bottom-color: rgba(180, 83, 9, 0.22);
+    }
+
+    .my-live-rank-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--signal-soft);
+      border: 1px solid rgba(224, 62, 45, 0.24);
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bets-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .bets-search {
+      flex: 1;
+      min-width: 120px;
+      height: 32px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px !important;
+      background: var(--glass-well);
+      color: var(--ink);
+      font-size: 13px !important;
+      outline: none;
+    }
+    .bets-search:focus { border-color: var(--ink); }
+
+    .settlement-stat-box {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px;
+    }
+
+    .noscript-bar {
+      padding: 12px 16px;
+      background: #e03e2d;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -588,10 +773,11 @@
       border-radius: var(--r-pill);
     }
     .blackout-notice {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 13px;
-      background: rgba(20, 20, 22, 0.88);
-      color: #f4f4f6;
+      background: var(--signal-soft);
+      border: 1px solid rgba(224, 62, 45, 0.22);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 14px;
@@ -599,6 +785,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      line-height: 1.45;
     }
 
     .ticket-card {
@@ -841,8 +1028,116 @@
     .me-chip { font-size: 10px; font-weight: 800; color: #ffffff; background: var(--signal); padding: 1px 6px; border-radius: var(--r-pill); margin-left: 4px; }
     .odds-tag {
       font-family: var(--mono); font-size: 10.5px; font-weight: 700;
-      padding: 1px 6px; border-radius: 6px;
+      padding: 2px 7px; border-radius: 7px;
       background: rgba(17, 17, 20, 0.06); color: var(--ink-2);
+    }
+
+    /* Clear 2-Row Layout for Class Predictions List */
+    .sent-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    .sent-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sent-line-k {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    .bet-card-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .bet-card-row:last-child { border-bottom: 0; }
+    .bet-card-row.is-me {
+      background: var(--signal-soft);
+      border-radius: 13px;
+      padding: 11px 12px;
+      border-bottom-color: transparent;
+      margin-bottom: 4px;
+    }
+    .bet-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bet-row-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bet-metric-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .bet-card-row.is-me .bet-metric-pill {
+      background: var(--glass-card-strong);
+    }
+    .bet-metric-pill strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bet-metric-pill.is-class strong {
+      color: var(--signal);
+    }
+    .bet-gap-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-left: auto;
+    }
+    .bet-compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .bet-compact-row:last-child { border-bottom: 0; }
+    .bet-submitted-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      background: var(--glass-well);
+    }
+    .blackout-roster-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .prob-row { padding: 10px 6px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
@@ -888,68 +1183,370 @@
     .badge.ok { color: var(--ok); background: var(--ok-soft); }
     .badge.sig { color: var(--signal); background: var(--signal-soft); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    @media (min-width: 520px) { .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    /* Redesigned Human-Readable Leaderboard */
+    .lb-guide-bar {
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .lb-guide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lb-help-btn {
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--glass-card-strong);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .lb-help-btn:hover { background: var(--glass-well-hover); }
+    .lb-formula-box {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .lb-formula-box b { color: var(--ink); }
+
+    .lb-my-card {
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--signal-soft);
+      border: 1px solid rgba(224, 62, 45, 0.25);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+    }
+    .lb-row.is-me {
+      background: var(--signal-soft);
+      border-color: rgba(224, 62, 45, 0.28);
+    }
+    .lb-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .lb-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .lb-row-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .lb-row-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+    .lb-row-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .lb-score-val {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .lb-score-val.is-top { color: var(--signal); }
+    .lb-score-unit {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       KPI GRID, CHARTS, DISTRIBUTION & HISTORY DRAWER
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 560px) {
+      .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    }
     .kpi-cell {
-      padding: 11px 13px; border-radius: 14px; background: var(--glass-well); border: 1px solid var(--line);
-      box-shadow: var(--shadow-well); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-well);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
     }
     .kpi-k { font-size: 11px; font-weight: 700; color: var(--ink-3); }
-    .kpi-v { font-family: var(--mono); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+    .kpi-v {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
     .kpi-v.is-signal { color: var(--signal); }
     .kpi-s { font-size: 11px; color: var(--ink-2); }
 
-    .chart-box { position: relative; width: 100%; height: 224px; }
-    .chart-cv { width: 100%; height: 100%; display: block; }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 224px;
+      border-radius: var(--r-well);
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-well);
+      overflow: hidden;
+    }
+    .chart-cv {
+      display: block;
+      width: 100%;
+      height: 224px;
+      touch-action: pan-y;
+    }
     .chart-empty {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-      border-radius: 14px; font-size: 13px; color: var(--ink-3);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+    .chart-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 8px;
+      padding: 0 2px;
     }
 
-    .dist-wrap { display: flex; flex-direction: column; gap: 18px; }
-    .dist-h { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-    .dist-r { margin-bottom: 10px; font-size: 12px; }
-    .dist-m { display: flex; justify-content: space-between; color: var(--ink-2); margin-bottom: 5px; }
-    .dist-rail { height: 6px; border-radius: var(--r-pill); background: rgba(17, 17, 20, 0.08); overflow: hidden; }
-    .dist-bar { height: 100%; border-radius: var(--r-pill); transition: width 0.34s var(--spring-out); }
+    .dist-wrap { display: flex; flex-direction: column; gap: 14px; }
+    .dist-h { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .dist-r { margin-bottom: 8px; }
+    .dist-m {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+    .dist-rail {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--r-pill);
+      background: rgba(17, 17, 20, 0.08);
+      overflow: hidden;
+    }
+    .dist-bar {
+      height: 100%;
+      border-radius: var(--r-pill);
+      transition: width 0.3s var(--spring-out);
+    }
 
-    .callout { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: var(--signal-soft); font-size: 12px; font-weight: 700; color: var(--signal-dark); }
-
-    details.drawer { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
-    details.drawer summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-2); }
-    details.drawer summary::-webkit-details-marker { display: none; }
-    .drawer-arrow { font-size: 10px; transition: transform 0.2s var(--spring-out); }
-    details.drawer[open] .drawer-arrow { transform: rotate(180deg); }
-    .drawer-body { margin-top: 10px; max-height: 220px; overflow-y: auto; }
+    .drawer {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .drawer summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 4px 2px;
+    }
+    .drawer summary::-webkit-details-marker { display: none; }
+    .drawer-arrow { font-size: 10px; transition: transform 0.2s ease; }
+    .drawer[open] .drawer-arrow { transform: rotate(180deg); }
+    .drawer-body {
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
 
     /* =========================================================================
-       FROSTED GLASS MODALS & PUNISHMENT WHEEL (#18)
+       MODALS, PUNISHMENT WHEEL, TOUR & NOTIFICATIONS
        ========================================================================= */
     .mask {
-      position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
-      padding: 16px; background: rgba(17, 17, 20, 0.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-      animation: maskFade 0.2s ease both;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(14, 15, 19, 0.48);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: maskFade 0.18s ease;
     }
     .dialog {
-      position: relative; z-index: 61; width: 100%; max-width: 430px; max-height: 90vh;
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
-      background: var(--glass-card-strong); -webkit-backdrop-filter: saturate(200%) blur(28px); backdrop-filter: saturate(200%) blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.94); border-radius: 24px; padding: 22px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 1);
-      display: flex; flex-direction: column; gap: 16px; animation: dialogSpring 0.34s var(--spring-out) both;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--glass-card-strong);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
+      backdrop-filter: saturate(200%) blur(28px);
+      border: 1px solid var(--edge-light);
+      box-shadow: 0 24px 60px rgba(17, 17, 20, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: dialogSpring 0.28s var(--spring-out);
     }
-    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .dialog-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dialog-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
     .dialog-close {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--glass-well); border: 1px solid var(--line);
-      font-size: 14px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--glass-well);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
     }
     .dialog-close:hover { background: #ffffff; color: var(--ink); }
 
-    /* Last-Place Punishment Wheel Container */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+    }
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .callout {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .log-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--glass-well);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .log-box.has-err {
+      background: var(--signal-soft);
+      color: var(--signal);
+      border-color: rgba(224, 62, 45, 0.25);
+    }
+
+    .rules-ol {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    .rules-ol b { color: var(--ink); }
+
+    .confetti-cv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .wheel-stage {
-      padding: 16px;
+      padding: 14px;
       border-radius: 18px;
       background: var(--glass-well);
       border: 1px solid var(--line);
@@ -957,15 +1554,12 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      text-align: center;
     }
     .wheel-wrap {
       position: relative;
-      width: 246px;
-      height: 246px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 236px;
+      height: 236px;
+      margin: 4px auto;
     }
     .wheel-pointer {
       position: absolute;
@@ -974,64 +1568,98 @@
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 20px solid var(--signal);
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 16px solid var(--signal);
       z-index: 3;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
     }
     .wheel-cv {
+      display: block;
       width: 236px;
       height: 236px;
       border-radius: 50%;
-      box-shadow: 0 10px 28px rgba(17, 17, 20, 0.16), inset 0 0 0 3px #ffffff;
+      box-shadow: 0 10px 26px rgba(17, 17, 20, 0.16);
     }
     .wheel-verdict {
-      padding: 10px 14px;
-      border-radius: 12px;
       width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--glass-card-strong);
+      border: 1px solid var(--line);
+      text-align: center;
       font-size: 13px;
       font-weight: 800;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-    .wheel-verdict.is-punish {
-      background: var(--signal-soft);
-      border-color: rgba(224, 62, 45, 0.35);
-      color: var(--signal-dark);
+      color: var(--ink-2);
     }
     .wheel-verdict.is-safe {
       background: var(--ok-soft);
-      border-color: rgba(21, 128, 61, 0.30);
       color: var(--ok);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+    .wheel-verdict.is-punish {
+      background: var(--signal-soft);
+      color: var(--signal);
+      border-color: rgba(224, 62, 45, 0.28);
     }
 
-    /* Onboarding Stepper (#16) */
-    .tour-dots { display: flex; gap: 6px; align-items: center; }
-    .tour-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(17, 17, 20, 0.18); transition: all 0.2s ease; }
-    .tour-dot.active { width: 20px; border-radius: 99px; background: var(--signal); }
+    .tour-dots { display: flex; align-items: center; gap: 6px; }
+    .tour-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .tour-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--signal);
+    }
     .tour-card {
-      padding: 18px;
+      padding: 16px;
       border-radius: 16px;
       background: var(--glass-well);
       border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
-    .tour-step-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--signal); }
-    .tour-h { font-size: 16px; font-weight: 800; color: var(--ink); margin: 0; }
-    .tour-p { font-size: 13px; color: var(--ink-2); line-height: 1.65; margin: 0; }
-    .tour-badge-row { display: flex; align-items: center; gap: 8px; }
+    .tour-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .tour-step-icon {
-      width: 30px; height: 30px; border-radius: 10px;
-      background: var(--signal-soft); color: var(--signal);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: var(--mono); font-size: 12px; font-weight: 800; flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--signal);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tour-step-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .tour-h {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .tour-p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
     }
 
-    /* Granular Push Preference Toggles */
     .notify-check-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1040,71 +1668,37 @@
     .notify-check-item {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 10px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 12px;
       background: var(--glass-well);
       border: 1px solid var(--line);
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
       cursor: pointer;
-      user-select: none;
     }
-    .notify-check-item input[type="checkbox"] {
+    .notify-check-item input {
       width: 15px;
       height: 15px;
-      margin: 0;
       accent-color: var(--signal);
-      cursor: pointer;
-      flex-shrink: 0;
     }
     .notify-tip-box {
       padding: 10px 12px;
       border-radius: 12px;
       background: var(--glass-well);
-      border: 1px solid var(--line);
       font-size: 11.5px;
-      color: var(--ink-2);
       line-height: 1.55;
+      color: var(--ink-2);
     }
-    .chart-hint-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--ink-3);
-    }
-
-    .rules-ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
-    .rules-ol b { color: var(--ink); }
-    .kv-list { display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
-    .kv-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .log-box {
-      background: rgba(20, 20, 24, 0.92); color: #d4d4d8; font-family: var(--mono);
-      font-size: 11px; line-height: 1.5; padding: 12px 14px; border-radius: 13px;
-      max-height: 120px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
-    }
-    .log-box.has-err { color: #fca5a5; }
-    .confetti-cv { position: fixed; inset: 0; pointer-events: none; z-index: 62; }
   </style>
 </head>
 <body>
+  <noscript><div class="noscript-bar">本網頁需要開啟 JavaScript 才能運作。</div></noscript>
 
-  <!-- Toast Stack -->
   <div id="toast-container" class="toast-stack" aria-live="polite"></div>
-
-  <!-- In-App Browser Notice -->
-  <div id="inapp-browser-banner" class="notice-bar hidden">
-    <span>建議改用 Safari / Chrome 開啟，避免內建瀏覽器遺失下注紀錄與推播通知。</span>
-    <button id="btn-dismiss-inapp" type="button" style="font-weight:800;padding:2px 6px;">✕</button>
-  </div>
-
-  <!-- Fatal Fallback Notice -->
   <div id="fatal-error-banner" class="notice-bar is-err hidden"></div>
+  <div id="offline-network-banner" class="notice-bar is-offline hidden">目前處於離線狀態，顯示本機暫存資料</div>
+  <div id="inapp-browser-banner" class="notice-bar hidden">偵測到內建瀏覽器，建議改用 Safari 或 Chrome 開啟以獲得最佳體驗</div>
 
   <!-- ======================================================================= -->
   <!-- MASTHEAD                                                                -->
@@ -1114,7 +1708,7 @@
       <div class="brand-group">
         <span class="brand-dot" aria-hidden="true"></span>
         <h1 class="brand-title">今天要趕課</h1>
-        <button id="btn-cloud-status" type="button" class="sync-pill" title="檢視雲端連線狀態">
+        <button id="btn-open-diag" type="button" class="sync-pill" title="查看雲端連線狀態">
           <span id="cloud-status-dot" class="sync-dot"></span>
           <span id="cloud-status-text">連線中</span>
         </button>
@@ -1126,6 +1720,7 @@
           <span id="header-clock" class="mast-time">--:--:--</span>
         </div>
         <div class="mast-nav">
+          <button id="btn-toggle-theme" type="button" class="nav-pill" title="切換淺色／深色外觀">深色</button>
           <button id="btn-open-notify" type="button" class="nav-pill">通知</button>
           <button id="btn-open-rules" type="button" class="nav-pill">規則</button>
           <button id="btn-open-install" type="button" class="nav-pill is-accent">主畫面</button>
@@ -1172,7 +1767,7 @@
             </div>
             <div id="idle-punish-summary" class="hidden" style="font-size:12px;font-weight:700;color:var(--signal-dark);"></div>
             <div id="idle-reset-settled-row" class="hidden" style="border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span style="font-size:11.5px;color:var(--ink-2);">誤按開獎？滿 3 人可撤銷</span>
+              <span id="idle-reset-settled-text" style="font-size:11.5px;color:var(--ink-2);">誤按開獎？滿 3 人可撤銷</span>
               <button id="btn-reset-settled-idle" type="button" class="btn btn-soft" style="height:30px;font-size:11.5px;">撤銷誤開獎 (0/3)</button>
             </div>
           </div>
@@ -1204,7 +1799,7 @@
 
           <!-- 10-Minute Pre-Lock Blackout Notice (#12) -->
           <div id="blackout-bet-banner" class="blackout-notice hidden">
-            <span>暗盤保密中（12:30–12:40）：已隱藏他人預測，仍可修改自己的時間</span>
+            <span>暗盤保密中 · 他人預測時間已隱藏，12:40 封盤後立即公開</span>
           </div>
 
           <!-- Completed Ticket -->
@@ -1233,11 +1828,10 @@
                 <div id="my-bet-class" class="ticket-v" style="color:var(--signal);">13:10:00</div>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-2);">
-              <span id="my-bet-gap">課前準備 8 分 0 秒</span>
-              <span id="my-bet-odds" class="mono" style="font-weight:700;color:var(--ink);">賠率 --x · 勝率 --%</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-2);">
+              <span id="my-bet-gap">課前準備 8 分</span>
+              <span id="my-bet-odds" class="mono" style="font-weight:700;color:var(--ink);">區間賠率 --x · 勝率 --%</span>
             </div>
-            <div style="font-size:11.5px;color:var(--ink-3);">12:40 封盤前可修改時間</div>
           </div>
 
           <!-- Betting Form -->
@@ -1248,11 +1842,11 @@
                 <select id="seat-select" class="field-ctrl tnum"></select>
               </div>
               <div>
-                <label for="nickname-input" class="field-k">暱稱（選填）</label>
+                <label for="nickname-input" class="field-k">暱稱（選填 · 送出即鎖定）</label>
                 <input id="nickname-input" type="text" maxlength="20" placeholder="未填預設顯示座號" autocomplete="off" class="field-ctrl" />
               </div>
             </div>
-            <div id="identity-lock-hint" class="lock-note">送出後座號與暱稱即鎖定</div>
+            <div id="identity-lock-hint" class="lock-note hidden">座號與暱稱已鎖定，僅可修改時間</div>
 
             <!-- Dial 1: Arrival Time (Separate Range: 12:40:00 - 13:25:00) -->
             <div class="dial-card">
@@ -1315,7 +1909,7 @@
             </div>
 
             <!-- Live Draft Odds & Win Probability Preview -->
-            <div class="odds-preview-strip tnum">
+            <div id="odds-preview-strip" class="odds-preview-strip tnum">
               <span>目前試算賠率 <strong id="draft-odds-readout" class="mono" style="color:var(--ink);">--x</strong></span>
               <span>預估綜合勝率 <strong id="draft-prob-readout" class="mono" style="color:var(--signal);">--%</strong></span>
             </div>
@@ -1327,11 +1921,11 @@
           </form>
 
           <!-- Early Arrival Emergency Consensus Trigger (Open Phase) -->
-          <div id="early-arrived-box" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">
+          <div id="early-arrived-box" class="hidden" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <span style="font-size:12px;color:var(--ink-2);font-weight:600;">老師提早到？滿 3 人提前封盤</span>
-              <button id="btn-early-arrived" type="button" class="btn btn-soft tnum" style="height:34px;">
-                <span id="label-early-arrived">老師提早到了 (0/3)</span>
+              <span style="font-size:12px;color:var(--ink-2);font-weight:600;">老師提早進教室？</span>
+              <button id="btn-early-arrived" type="button" class="btn btn-soft tnum" style="height:32px;font-size:11.5px;">
+                <span id="label-early-arrived">提早到班通報 (0/3)</span>
               </button>
             </div>
             <div id="early-arrived-voters" class="hidden" style="font-size:11.5px;color:var(--ink-3);"></div>
@@ -1386,6 +1980,8 @@
             <button id="btn-report-cancel" type="button" class="btn btn-ghost tnum">今日無課／流局 (0/3)</button>
           </div>
 
+          <div id="my-live-rank-bar" class="my-live-rank-bar hidden tnum"></div>
+
           <div id="prob-list" class="scroll-box"></div>
         </div>
       </div>
@@ -1396,21 +1992,49 @@
           <div class="eyebrow">
             <span>全班預測名單</span>
           </div>
-          <span id="bets-list-count" class="card-meta tnum">0 / 38 人</span>
+          <span id="bets-list-count" class="card-meta tnum">已預測 0 / 38 人</span>
+        </div>
+
+        <div id="blackout-roster-notice" class="blackout-roster-card hidden">
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink);">暗盤保密中（12:30–12:40）</div>
+          <div style="font-size:11.5px;color:var(--ink-2);">已隱藏其他同學的預測時間與賠率，12:40 封盤後立即全班公開。</div>
         </div>
 
         <div id="class-sentiment-bar" class="sentiment-grid hidden tnum">
           <div class="sent-box">
-            <span class="mini-k">全班均猜進門 / 開課</span>
-            <div class="sent-v">
-              <span id="sent-avg-arr">--:--:--</span>
-              <span style="color:var(--ink-3);margin:0 2px;">/</span>
-              <span id="sent-avg-cls" style="color:var(--signal);">--:--:--</span>
+            <span class="mini-k">全班平均預測</span>
+            <div class="sent-lines">
+              <div class="sent-line">
+                <span class="sent-line-k">到教室</span>
+                <span id="sent-avg-arr" class="mono">--:--:--</span>
+              </div>
+              <div class="sent-line">
+                <span class="sent-line-k">開始上課</span>
+                <span id="sent-avg-cls" class="mono" style="color:var(--signal);">--:--:--</span>
+              </div>
             </div>
           </div>
           <div class="sent-box">
-            <span class="mini-k">最早～最晚進門預測</span>
-            <div id="sent-range" class="sent-sub mono">--</div>
+            <span class="mini-k">到教室預測區間</span>
+            <div id="sent-range" class="sent-lines">
+              <div class="sent-line">
+                <span class="sent-line-k">最早</span>
+                <span id="sent-earliest-arr" class="mono">--:--:--</span>
+              </div>
+              <div class="sent-line">
+                <span class="sent-line-k">最晚</span>
+                <span id="sent-latest-arr" class="mono">--:--:--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bets-toolbar" class="bets-toolbar hidden">
+          <input id="bets-search-input" type="text" maxlength="20" placeholder="搜尋座號或暱稱..." autocomplete="off" class="bets-search" aria-label="搜尋全班預測名單" />
+          <div id="seg-bets-sort" class="seg">
+            <button type="button" data-bsort="seat" class="bsort-btn seg-btn active">座號</button>
+            <button type="button" data-bsort="arrival" class="bsort-btn seg-btn">到教室</button>
+            <button type="button" data-bsort="odds" class="bsort-btn seg-btn">賠率</button>
           </div>
         </div>
 
@@ -1428,22 +2052,31 @@
             <span>排行榜</span>
           </div>
           <div id="seg-lb" class="seg">
-            <button type="button" data-lb="all" class="lb-tab seg-btn active">綜合</button>
-            <button type="button" data-lb="arrival" class="lb-tab seg-btn">到班</button>
-            <button type="button" data-lb="class" class="lb-tab seg-btn">開課</button>
-            <button type="button" data-lb="today" class="lb-tab seg-btn">今日</button>
-            <button type="button" data-lb="style" class="lb-tab seg-btn">風格</button>
+            <button type="button" data-lb="all" class="lb-tab seg-btn active">總積分</button>
+            <button type="button" data-lb="arrival" class="lb-tab seg-btn">猜到教室</button>
+            <button type="button" data-lb="class" class="lb-tab seg-btn">猜開課</button>
+            <button type="button" data-lb="today" class="lb-tab seg-btn">今日場</button>
+            <button type="button" data-lb="style" class="lb-tab seg-btn">預測風格</button>
           </div>
         </div>
 
+        <div class="lb-guide-bar">
+          <div class="lb-guide-top">
+            <span id="lb-tab-desc" style="font-weight:700;color:var(--ink);">累積總積分（分數越高越強）</span>
+            <button id="btn-toggle-lb-help" type="button" class="lb-help-btn">計分說明 ▾</button>
+          </div>
+          <div id="lb-formula-box" class="lb-formula-box hidden">
+            <div>• <b>單場排名規則：</b> 誰猜得最準（誤差秒數最小）誰就是第一名！若兩人誤差秒數完全相同，則由賠率較高者勝出。</div>
+            <div>• <b>積分與冷門加成：</b> 誤差越小基礎分越高（0 秒誤差為 100 分，單場前三名另有 +30／+15／+5 名次紅利）；僅在誤差 2 分鐘內才會解鎖冷門區間賠率加成（最高 +25 分）。</div>
+            <div>• <b>總積分排行：</b> 每次開獎的「到教室＋開始上課」綜合積分會一路累計，數字越大排名越前。</div>
+          </div>
+        </div>
+
+        <div id="lb-my-summary" class="lb-my-card hidden tnum"></div>
+
         <div id="lb-fun-awards" class="kpi-grid hidden"></div>
 
-        <div class="tbl-wrap">
-          <table class="tbl tnum">
-            <thead id="leaderboard-head"></thead>
-            <tbody id="leaderboard-body"></tbody>
-          </table>
-        </div>
+        <div id="leaderboard-list" class="lb-list tnum"></div>
       </div>
 
       <!-- 04 / DYNAMIC-SCALE INTERACTIVE STATS & HISTORY -->
@@ -1591,7 +2224,7 @@
   <!-- ======================================================================= -->
   <!-- MODAL: ADD TO HOME SCREEN                                               -->
   <!-- ======================================================================= -->
-  <div id="install-modal" class="mask hidden">
+  <div id="install-modal" class="mask hidden" role="dialog" aria-modal="true" aria-label="加到主畫面教學">
     <div class="dialog">
       <div class="dialog-head">
         <h3 class="dialog-title">加到主畫面</h3>
@@ -1611,7 +2244,7 @@
   <!-- ======================================================================= -->
   <!-- MODAL: RULES                                                            -->
   <!-- ======================================================================= -->
-  <div id="rules-modal" class="mask hidden">
+  <div id="rules-modal" class="mask hidden" role="dialog" aria-modal="true" aria-label="規則說明">
     <div class="dialog">
       <div class="dialog-head">
         <h3 class="dialog-title">規則說明</h3>
@@ -1620,8 +2253,8 @@
       <ol class="rules-ol">
         <li><b>開盤與精準到秒：</b>每週一、四、五 <b>11:00–12:40</b> 開放預測，時間精準到秒。<b>到教室區間為 12:40:00–13:25:00</b>，<b>開始上課區間為 12:40:00–13:30:00</b>（上課時間不可早於到教室）。</li>
         <li><b>座號鎖定與 10 分鐘暗盤：</b>送出後<b>座號與暱稱雙雙鎖定不可更改</b>；封盤前 10 分鐘（<b>12:30–12:40</b>）進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。</li>
-        <li><b>提早到班與三人通報：</b>開盤期間若老師提早到班，滿 <b>3 人點「老師提早到了」</b>即提前封盤；封盤後滿 <b>3 人通報</b>確認時間，誤按亦可發起撤銷。</li>
-        <li><b>秒級即時勝率與賠率排名：</b>系統以秒為單位即時重算勝率與動態賠率，開獎時以<b>「相加差異時間（到教室誤差＋開課誤差）」搭配「賠率」</b>計算綜合積分排名。</li>
+        <li><b>提早到班與三人通報：</b>開盤期間若老師提早到班，滿 <b>3 人點「提早到班通報」</b>即提前封盤；封盤後滿 <b>3 人通報</b>確認時間，誤按亦可發起撤銷。</li>
+        <li><b>秒級即時勝率與時間區間賠率：</b>系統以 <b>5 分鐘為一個時間區間</b>統計全班分佈計算動態賠率（<b>1.25x–8.50x</b>），越熱門的時段區間賠率越低、越少人選的冷門區間賠率越高；封盤後每秒依據實際時間與預測差時動態更新勝率（即使已過預測時間仍依相差秒數計算）。</li>
         <li><b>最後一名懲罰轉盤：</b>最終成績公布時，全員畫面同步轉動轉盤決定最後一名法則：「<b>安全</b>」、「<b>自願回答一題問題</b>」、「<b>大家今天有問題就要點他</b>」、「<b>今天要問一個問題</b>」。</li>
       </ol>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -1634,7 +2267,7 @@
   <!-- ======================================================================= -->
   <!-- MODAL: SETTLEMENT POPUP + LAST-PLACE PUNISHMENT WHEEL (#18)             -->
   <!-- ======================================================================= -->
-  <div id="settlement-modal" class="mask hidden">
+  <div id="settlement-modal" class="mask hidden" role="dialog" aria-modal="true" aria-label="開獎成績與懲罰轉盤">
     <canvas id="confetti-canvas" class="confetti-cv"></canvas>
     <div id="settlement-card" class="dialog" style="max-width:420px;">
       <div class="dialog-head">
@@ -1656,7 +2289,7 @@
   <!-- ======================================================================= -->
   <!-- MODAL: CLOUD CONNECTION DIAGNOSTICS                                     -->
   <!-- ======================================================================= -->
-  <div id="diag-modal" class="mask hidden">
+  <div id="diag-modal" class="mask hidden" role="dialog" aria-modal="true" aria-label="雲端連線狀態與診斷">
     <div class="dialog">
       <div class="dialog-head">
         <h3 class="dialog-title">雲端連線狀態</h3>
@@ -1687,9 +2320,23 @@
           <span style="color:var(--ink-2);font-weight:700;">伺服器對時</span>
           <span id="diag-offset" class="mono">校正中</span>
         </div>
+        <div class="kv-row">
+          <span style="color:var(--ink-2);font-weight:700;">同步延遲</span>
+          <span id="diag-rtt" class="mono">--</span>
+        </div>
+        <div class="kv-row">
+          <span style="color:var(--ink-2);font-weight:700;">顯示主題</span>
+          <span id="diag-theme" class="mono">跟隨系統</span>
+        </div>
       </div>
       <div id="diag-tip" class="callout hidden" style="margin-top:0;"></div>
+      <div id="diag-health-box" class="log-box hidden"></div>
       <div id="diag-errors" class="log-box">目前無錯誤紀錄</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button id="btn-health-check" type="button" class="btn btn-soft" style="height:38px;border-radius:12px;font-size:12px;">本機健康自檢</button>
+        <button id="btn-export-json" type="button" class="btn btn-soft" style="height:38px;border-radius:12px;font-size:12px;">匯出歷史 JSON</button>
+      </div>
+      <button id="btn-clear-cache" type="button" class="btn btn-soft" style="width:100%;height:38px;border-radius:12px;font-size:12px;color:var(--signal);">清除暫存快取（保留裝置 ID）</button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button id="btn-reconnect" type="button" class="btn btn-ink" style="height:44px;font-size:13px;">重新連線</button>
         <button id="btn-close-diag-2" type="button" class="btn btn-soft" style="height:44px;border-radius:13px;font-size:13px;">關閉</button>
@@ -1722,6 +2369,7 @@
       // =======================================================================
       var APP_ID = 'chem-rush-v1';
       var MAX_HISTORY_KEEP = 360;
+      var DEFAULT_ODDS = 2.20;
       var CACHE_SUMMARY_PREFIX = 'chem_cache_sum_v8_';
       var CACHE_BETS_KEY = 'chem_cache_bets_v8';
       var CACHE_SESSION_KEY = 'chem_cache_sess_v8';
@@ -1729,6 +2377,7 @@
       var TOUR_SEEN_KEY = 'chem_tour_seen_v2';
       var NOTIFY_PREF_KEY = 'chem_notify_enabled_v1';
       var NOTIFY_EVENTS_KEY = 'chem_notify_events_v1';
+      var THEME_PREF_KEY = 'chem_theme_pref_v1';
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
       // Exact 4 Punishment Wheel Rules (#18)
@@ -1748,9 +2397,9 @@
         },
         {
           icon: '02',
-          tag: 'STEP 02 / 04 · 分離區間與動態賠率',
-          title: '到教室與開課分開預測、動態賠率即時算',
-          desc: '「到教室」為 12:40:00–13:25:00，「開始上課」為 12:40:00–13:30:00。系統結合歷史落點與全班聚集密度計算動態賠率與每秒即時勝率。'
+          tag: 'STEP 02 / 04 · 時間區間賠率與相差秒數勝率',
+          title: '5 分鐘區間算賠率、相差時間算即時勝率',
+          desc: '「到教室」為 12:40:00–13:25:00，「開始上課」為 12:40:00–13:30:00。系統依 5 分鐘時間區間的全班人數分佈計算動態賠率（避免每個人都變超冷門），封盤後即使過了猜的時間仍依相差秒數即時更新勝率。'
         },
         {
           icon: '03',
@@ -1795,8 +2444,11 @@
       var retryTimer = null;
       var authTimeoutTimer = null;
       var watchdogTimer = null;
+      var bootSyncTimer = null;
+      var cacheClearTimer = null;
       var heartbeatTimer = null;
       var resizeTimer = null;
+      var connectStartedAt = 0;
       var lastBackgroundAt = 0;
       var rafPending = false;
       var deferredInstallPrompt = null;
@@ -1812,13 +2464,16 @@
         cloudStatus: 'connecting',
         retryCount: 0,
         lastSyncAt: null,
+        lastSyncRttMs: null,
         serverOffsetMs: 0,
         serverTimeSynced: false,
         errors: [],
         diagTip: '',
+        cacheClearArmed: false,
 
         session: null,
         sessionLoaded: false,
+        sessionBootTimedOut: false,
         betsToday: [],
         summary: { leaderboard: {}, history: [] },
 
@@ -1856,6 +2511,11 @@
         lastBlackoutPeriod: false,
         lastProbKey: '',
         lastChartKey: '',
+        themeMode: 'auto',
+        effectiveTheme: 'light',
+        betsSort: 'seat',
+        betsQuery: '',
+        lastFocusedEl: null,
         prevProbRanks: { arrival: {}, class: {}, combo: {} },
         oddsCache: { key: '', map: {} }
       };
@@ -2248,9 +2908,45 @@
         try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
       }
 
+      // Phase 5: Auto-prune outdated cache keys to prevent localStorage bloat
+      function pruneStaleLocalCache(currentSessionId) {
+        try {
+          var removeKeys = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (!k) continue;
+            if (/^chem_cache_(sum|bets|sess)_v[1-7]/.test(k)) {
+              removeKeys.push(k);
+            }
+          }
+          for (var j = 0; j < removeKeys.length; j++) localStorage.removeItem(removeKeys[j]);
+
+          var rawSess = localStorage.getItem(CACHE_SESSION_KEY);
+          if (rawSess) {
+            var se = JSON.parse(rawSess);
+            if (!se || se.sessionId !== currentSessionId) localStorage.removeItem(CACHE_SESSION_KEY);
+          }
+          var rawBets = localStorage.getItem(CACHE_BETS_KEY);
+          if (rawBets) {
+            var be = JSON.parse(rawBets);
+            if (!be || be.sessionId !== currentSessionId) localStorage.removeItem(CACHE_BETS_KEY);
+          }
+        } catch (_) {}
+      }
+
       function loadCache() {
         try {
           var sched = getActiveSched();
+          pruneStaleLocalCache(sched.sessionId);
+
+          var rawSess = localStorage.getItem(CACHE_SESSION_KEY);
+          if (rawSess) {
+            var se = JSON.parse(rawSess);
+            if (se && se.sessionId === sched.sessionId && se.data && typeof se.data === 'object') {
+              state.session = se.data;
+              state.sessionLoaded = true;
+            }
+          }
           var rawSum = localStorage.getItem(CACHE_SUMMARY_PREFIX + sched.summaryId);
           if (rawSum) {
             var s = JSON.parse(rawSum);
@@ -2267,19 +2963,204 @@
               state.betsLoaded = true;
             }
           }
-          // Restore today's cached session state so settled days do not flash the locked view
-          var rawSess = localStorage.getItem(CACHE_SESSION_KEY);
-          if (rawSess) {
-            var se = JSON.parse(rawSess);
-            if (se && se.sessionId === sched.sessionId && se.data && typeof se.data === 'object') {
-              state.session = se.data;
-            }
+        } catch (_) {}
+      }
+
+      function getDeviceEnv() {
+        var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+        var platform = (navigator && navigator.platform) ? navigator.platform : '';
+        var maxTouch = (navigator && navigator.maxTouchPoints) ? navigator.maxTouchPoints : 0;
+        var isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+        var isIPhone = /iPhone|iPod/i.test(ua);
+        var isIOS = isIPad || isIPhone;
+        var isAndroid = /Android/i.test(ua);
+        var isInApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|WeChat/i.test(ua);
+        var isStandalone = Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          (window.navigator && window.navigator.standalone === true)
+        );
+        return { isIOS: isIOS, isIPad: isIPad, isAndroid: isAndroid, isInApp: isInApp, isStandalone: isStandalone };
+      }
+
+      // Phase 4: Generate crisp PNG Apple Touch Icon & full PWA Manifest inside single file
+      function ensurePwaAssets() {
+        try {
+          var cv = document.createElement('canvas');
+          cv.width = 180;
+          cv.height = 180;
+          var ctx = cv.getContext('2d');
+          if (!ctx) return;
+
+          // Rounded dark background
+          var r = 40;
+          ctx.fillStyle = '#141416';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(180 - r, 0);
+          ctx.quadraticCurveTo(180, 0, 180, r);
+          ctx.lineTo(180, 180 - r);
+          ctx.quadraticCurveTo(180, 180, 180 - r, 180);
+          ctx.lineTo(r, 180);
+          ctx.quadraticCurveTo(0, 180, 0, 180 - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          // Clock dial ring + crimson center dot
+          ctx.strokeStyle = '#f4f4f6';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(90, 90, 48, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e03e2d';
+          ctx.beginPath();
+          ctx.arc(90, 90, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          var pngUrl = cv.toDataURL('image/png');
+          var touchLink = document.getElementById('apple-touch-icon-link');
+          if (touchLink && pngUrl) touchLink.setAttribute('href', pngUrl);
+
+          var manifestObj = {
+            name: '今天要趕課',
+            short_name: '今天要趕課',
+            description: '每週一、四、五 11:00–12:40 開放預測（精準到秒），動態賠率、秒級即時勝率與末名懲罰轉盤。',
+            start_url: window.location.pathname || '/',
+            scope: '/',
+            display: 'standalone',
+            background_color: '#eaebef',
+            theme_color: '#eaebef',
+            icons: [
+              { src: pngUrl, sizes: '180x180', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          var manUrl = URL.createObjectURL(blob);
+          var manLink = document.getElementById('pwa-manifest-link');
+          if (manLink) manLink.setAttribute('href', manUrl);
+        } catch (_) {}
+      }
+
+      // =======================================================================
+      // PHASE 6: ADAPTIVE THEME & CLASSROOM PANIC BLACKOUT ENGINE
+      // =======================================================================
+      function getSystemTheme() {
+        try {
+          return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        } catch (_) { return 'light'; }
+      }
+
+      function applyTheme(mode, persist) {
+        var nextMode = (mode === 'dark' || mode === 'light') ? mode : 'auto';
+        state.themeMode = nextMode;
+        if (persist) {
+          try { localStorage.setItem(THEME_PREF_KEY, nextMode); } catch (_) {}
+        }
+        var eff = nextMode === 'auto' ? getSystemTheme() : nextMode;
+        state.effectiveTheme = eff;
+        document.documentElement.setAttribute('data-theme', eff);
+
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', eff === 'dark' ? '#0e0f13' : '#eaebef');
+
+        var btn = document.getElementById('btn-toggle-theme');
+        if (btn) {
+          btn.textContent = eff === 'dark' ? '淺色' : '深色';
+          btn.setAttribute('aria-pressed', eff === 'dark' ? 'true' : 'false');
+        }
+        scheduleRender({ chart: true, diag: true });
+      }
+
+      function initTheme() {
+        var saved = 'auto';
+        try {
+          var v = localStorage.getItem(THEME_PREF_KEY);
+          if (v === 'dark' || v === 'light' || v === 'auto') saved = v;
+        } catch (_) {}
+        applyTheme(saved, false);
+        try {
+          if (window.matchMedia) {
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
+            var onSysChange = function () {
+              if (state.themeMode === 'auto') applyTheme('auto', false);
+            };
+            if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSysChange);
+            else if (typeof mq.addListener === 'function') mq.addListener(onSysChange);
           }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        var target = state.effectiveTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(target, true);
+        haptic('light');
+        toast(target === 'dark' ? '已切換為深色模式' : '已切換為淺色模式', 'info');
+      }
+
+      // =======================================================================
+      // PHASE 4: NETWORK RESILIENCE & PWA SERVICE WORKER REGISTRATION
+      // =======================================================================
+      function updateNetworkBanner() {
+        var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        var banner = document.getElementById('offline-network-banner');
+        if (banner) banner.classList.toggle('hidden', !offline);
+        if (offline && state.cloudStatus !== 'offline') {
+          state.cloudStatus = 'offline';
+          scheduleRender({ diag: true });
+        }
+      }
+
+      function registerAppServiceWorker() {
+        try {
+          if (!('serviceWorker' in navigator)) return;
+          var proto = window.location ? window.location.protocol : '';
+          var host = window.location ? window.location.hostname : '';
+          if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+
+          var swCode = [
+            "const CACHE_NAME = 'chem-bet-shell-v4';",
+            "self.addEventListener('install', (e) => { self.skipWaiting(); });",
+            "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', (e) => {",
+            "  if (e.request.method !== 'GET') return;",
+            "  const url = new URL(e.request.url);",
+            "  if (url.origin !== self.location.origin) return;",
+            "  e.respondWith(",
+            "    fetch(e.request).then((res) => {",
+            "      const copy = res.clone();",
+            "      caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});",
+            "      return res;",
+            "    }).catch(() => caches.match(e.request))",
+            "  );",
+            "});"
+          ].join('\n');
+
+          var blob = new Blob([swCode], { type: 'application/javascript' });
+          var swUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swUrl).catch(function () {});
         } catch (_) {}
       }
 
       function saveNotifyEventPrefs() {
         try { localStorage.setItem(NOTIFY_EVENTS_KEY, JSON.stringify(state.notifyPrefs)); } catch (_) {}
+      }
+
+      function loadNotifyPrefs() {
+        try {
+          var raw = localStorage.getItem(NOTIFY_EVENTS_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.notifyPrefs = {
+              open: parsed.open !== false,
+              blackout: parsed.blackout !== false,
+              lock: parsed.lock !== false,
+              settle: parsed.settle !== false
+            };
+          }
+        } catch (_) {}
       }
 
       function initNotifications() {
@@ -2458,6 +3339,14 @@
       function isArrivedConfirmed() { return getConfirmedArrSec() !== null; }
       function isClassConfirmed() { return getConfirmedClsSec() !== null; }
 
+      // Phase 5: Prevent flashing locked 0/3 screen before cloud session arrives on open days after 12:40
+      function isAwaitingSessionSync(now) {
+        if (state.practiceMode || state.sessionLoaded || state.sessionBootTimedOut) return false;
+        var t = now || getTaipeiNow();
+        var sched = getScheduleForDate(t.dateKey, t.weekday);
+        return Boolean(sched.isOpenDay && t.totalSec >= sched.closeSec);
+      }
+
       function isPreLockBlackout(now) {
         var t = now || getTaipeiNow();
         var sched = getScheduleForDate(t.dateKey, t.weekday);
@@ -2471,8 +3360,6 @@
         if (state.session && (state.session.settled || state.session.cancelled)) return 'idle';
         if (t.totalSec < sched.openSec) return 'idle';
         if (t.totalSec < sched.closeSec && !isArrivedConfirmed()) return 'open';
-        // Hold in idle/syncing state until today's live session doc is loaded so we never flash 0/3 locked view
-        if (!state.sessionLoaded && state.cloudStatus === 'connecting') return 'idle';
         return 'locked';
       }
 
@@ -2513,6 +3400,232 @@
           if (Object.prototype.hasOwnProperty.call(map, k) && map[k]) list.push(map[k].label || '同學');
         }
         return list;
+      }
+
+      // =======================================================================
+      // DYNAMIC ODDS, COMBINED SCORING & SECOND-LEVEL PROBABILITY ENGINE
+      // =======================================================================
+      function calcCombinedRoundScore(totalDiffSec, odds, rankIndex) {
+        var diff = Math.max(0, Number(totalDiffSec) || 0);
+        var o = Math.max(1.0, Number(odds) || DEFAULT_ODDS);
+        var rk = (rankIndex === undefined || rankIndex === null) ? -1 : Number(rankIndex);
+        // Base accuracy decays smoothly with total error seconds (0s -> 100 pts)
+        var base = 100 * Math.exp(-diff / 480);
+        // Top-3 accuracy bonus ensures the most accurate predictor stays at the top
+        var rankBonus = rk === 0 ? 30 : (rk === 1 ? 15 : (rk === 2 ? 5 : 0));
+        // Cold-odds bonus ONLY unlocks when prediction is genuinely accurate (within 120s)
+        var oddsBonus = 0;
+        if (diff <= 120 && o > 1) {
+          var precisionFactor = 1 - (diff / 120);
+          oddsBonus = Math.min(25, base * (o - 1) * 0.30 * precisionFactor);
+        }
+        return Math.round(base + rankBonus + oddsBonus);
+      }
+
+      function computeBetsOddsAndProb(bets, nowSec, sched, confirmedArrSec) {
+        if (!Array.isArray(bets) || !bets.length) return [];
+        var activeSched = sched || getActiveSched();
+        var n = bets.length;
+
+        // 1. 5-Minute Time-Interval Dynamic Odds (區間動態賠率)
+        // Group predictions into 5-minute (300s) buckets so classmates in the same
+        // time window share realistic popular/normal/cold odds instead of everyone being ultra-cold.
+        var INTERVAL_SEC = 300;
+        var arrMaxIdx = Math.max(0, Math.floor((activeSched.arrMaxSec - activeSched.arrMinSec - 1) / INTERVAL_SEC));
+        var clsMaxIdx = Math.max(0, Math.floor((activeSched.clsMaxSec - activeSched.clsMinSec - 1) / INTERVAL_SEC));
+
+        var arrBuckets = new Array(n);
+        var clsBuckets = new Array(n);
+        for (var b0 = 0; b0 < n; b0++) {
+          var ai0 = Number(bets[b0].arrivalSec);
+          var ci0 = Number(bets[b0].classSec);
+          arrBuckets[b0] = Math.min(arrMaxIdx, Math.max(0, Math.floor((ai0 - activeSched.arrMinSec) / INTERVAL_SEC)));
+          clsBuckets[b0] = Math.min(clsMaxIdx, Math.max(0, Math.floor((ci0 - activeSched.clsMinSec) / INTERVAL_SEC)));
+        }
+
+        var oddsList = new Array(n);
+        var heatLabels = new Array(n);
+
+        for (var i = 0; i < n; i++) {
+          var arrCluster = 0;
+          var clsCluster = 0;
+          for (var j = 0; j < n; j++) {
+            var dArrB = Math.abs(arrBuckets[i] - arrBuckets[j]);
+            if (dArrB === 0) arrCluster += 1.0;
+            else if (dArrB === 1) arrCluster += 0.25;
+
+            var dClsB = Math.abs(clsBuckets[i] - clsBuckets[j]);
+            if (dClsB === 0) clsCluster += 1.0;
+            else if (dClsB === 1) clsCluster += 0.25;
+          }
+
+          var arrShare = Math.min(1, arrCluster / n);
+          var clsShare = Math.min(1, clsCluster / n);
+          var rawShare = 0.5 * arrShare + 0.5 * clsShare;
+          // Small-sample prior prevents the first 1-2 bettors from getting extreme 1.25x or 8.50x
+          var effectiveShare = (rawShare * n + 0.38 * 2) / (n + 2);
+
+          var rawOdds = 1.25 + 7.25 * Math.pow(1 - effectiveShare, 2.3);
+          var roundedOdds = Math.round(Math.max(1.25, Math.min(8.50, rawOdds)) * 100) / 100;
+          oddsList[i] = roundedOdds;
+          heatLabels[i] = roundedOdds <= 2.75 ? '熱門區間' : (roundedOdds <= 4.99 ? '一般區間' : '冷門區間');
+        }
+
+        // 2. Prior window used strictly for live win probability integration
+        var targetWeekday = Number(getTaipeiNow().weekday);
+        var hist = (state.summary && Array.isArray(state.summary.history)) ? state.summary.history : [];
+        var priorWeight = 3;
+        var sumHistArr = priorWeight * activeSched.defaultArrSec;
+        var sumHistCls = priorWeight * activeSched.defaultClsSec;
+        var validHistWeight = priorWeight;
+        var arrSamples = [];
+        var clsSamples = [];
+
+        for (var h = 0; h < hist.length; h++) {
+          var ha = toSec(hist[h].a, null);
+          var hc = toSec(hist[h].c, null);
+          if (ha !== null && hc !== null) {
+            var w = (Number(hist[h].w) === targetWeekday) ? 1.6 : 1.0;
+            sumHistArr += ha * w;
+            sumHistCls += hc * w;
+            validHistWeight += w;
+            arrSamples.push(ha);
+            clsSamples.push(hc);
+          }
+        }
+        var muArr = sumHistArr / validHistWeight;
+        var muCls = sumHistCls / validHistWeight;
+
+        var sigma = 330;
+        if (arrSamples.length >= 3) {
+          var varSum = 0;
+          for (var si = 0; si < arrSamples.length; si++) {
+            var dA = arrSamples[si] - muArr;
+            var dC = clsSamples[si] - muCls;
+            varSum += 0.5 * (dA * dA + dC * dC);
+          }
+          var empStd = Math.sqrt(varSum / arrSamples.length);
+          sigma = Math.max(270, Math.min(420, Math.round(empStd)));
+        }
+
+        // 3. Time-Difference-Aware Live Win Probability Integration
+        // Evaluates |betSec - t| across [startT, endT] without clamping startT to maxSec,
+        // so even after current time passes a player's guessed time (or passes 13:25/13:30),
+        // win probability smoothly reflects smaller time difference rather than dropping to 0.0%.
+        function integrateTimeDiffProb(fieldKey, minSec, maxSec, mu, settledSec) {
+          var weights = new Array(n);
+          for (var k = 0; k < n; k++) weights[k] = 0;
+
+          if (settledSec !== null && settledSec !== undefined && !isNaN(Number(settledSec))) {
+            var target = Number(settledSec);
+            var bestDiff = Infinity;
+            for (var k0 = 0; k0 < n; k0++) {
+              var d0 = Math.abs(Number(bets[k0][fieldKey]) - target);
+              if (d0 < bestDiff) bestDiff = d0;
+            }
+            var winners = [];
+            for (var k1 = 0; k1 < n; k1++) {
+              if (Math.abs(Number(bets[k1][fieldKey]) - target) === bestDiff) winners.push(k1);
+            }
+            var share = winners.length ? (100 / winners.length) : 0;
+            for (var w0 = 0; w0 < winners.length; w0++) weights[winners[w0]] = share;
+            return weights;
+          }
+
+          var betSecs = new Array(n);
+          for (var bIdx = 0; bIdx < n; bIdx++) {
+            betSecs[bIdx] = Number(bets[bIdx][fieldKey]);
+          }
+
+          var startT = Math.max(minSec, Math.floor(Number(nowSec) || minSec));
+          var endT = Math.max(maxSec, startT + 300);
+          var stepT = 5;
+          var diffTau = 75; // 75s softness scale so close guesses retain realistic share
+          var stepShares = new Array(n);
+          var totalW = 0;
+
+          for (var t = startT; t <= endT; t += stepT) {
+            var z = (t - mu) / sigma;
+            var wSec = Math.exp(-0.5 * z * z) + 0.02;
+            totalW += wSec;
+
+            var minDiffAtT = Infinity;
+            for (var i0 = 0; i0 < n; i0++) {
+              var dCur = Math.abs(betSecs[i0] - t);
+              if (dCur < minDiffAtT) minDiffAtT = dCur;
+            }
+
+            var shareSum = 0;
+            for (var i1 = 0; i1 < n; i1++) {
+              var excess = Math.abs(betSecs[i1] - t) - minDiffAtT;
+              var prox = excess <= 0 ? 1.0 : Math.exp(-excess / diffTau);
+              stepShares[i1] = prox;
+              shareSum += prox;
+            }
+
+            if (shareSum > 0) {
+              var scale = wSec / shareSum;
+              for (var i2 = 0; i2 < n; i2++) {
+                weights[i2] += stepShares[i2] * scale;
+              }
+            }
+          }
+
+          if (totalW <= 0) {
+            var even = 100 / n;
+            for (var e0 = 0; e0 < n; e0++) weights[e0] = even;
+          } else {
+            for (var n0 = 0; n0 < n; n0++) weights[n0] = (weights[n0] / totalW) * 100;
+          }
+          return weights;
+        }
+
+        var hasConfirmedArr = confirmedArrSec !== null && confirmedArrSec !== undefined && !isNaN(Number(confirmedArrSec));
+        var arrProbs = integrateTimeDiffProb(
+          'arrivalSec',
+          activeSched.arrMinSec,
+          activeSched.arrMaxSec,
+          muArr,
+          hasConfirmedArr ? Number(confirmedArrSec) : null
+        );
+
+        var clsFloor = hasConfirmedArr
+          ? Math.max(activeSched.clsMinSec, Number(confirmedArrSec))
+          : Math.max(activeSched.clsMinSec, Math.floor(Number(nowSec) || activeSched.clsMinSec));
+        var clsProbs = integrateTimeDiffProb(
+          'classSec',
+          clsFloor,
+          activeSched.clsMaxSec,
+          muCls,
+          null
+        );
+
+        // 4. Combined Win Probability
+        var rawCombo = new Array(n);
+        var comboSum = 0;
+        for (var c0 = 0; c0 < n; c0++) {
+          if (hasConfirmedArr) {
+            var lockedArrErr = Math.abs(Number(bets[c0].arrivalSec) - Number(confirmedArrSec));
+            rawCombo[c0] = (clsProbs[c0] + 0.05) * Math.exp(-lockedArrErr / 300);
+          } else {
+            rawCombo[c0] = 0.45 * arrProbs[c0] + 0.55 * clsProbs[c0];
+          }
+          comboSum += rawCombo[c0];
+        }
+
+        var results = new Array(n);
+        for (var outIdx = 0; outIdx < n; outIdx++) {
+          var comboPct = comboSum > 0 ? (rawCombo[outIdx] / comboSum) * 100 : (100 / n);
+          results[outIdx] = {
+            bet: bets[outIdx],
+            odds: oddsList[outIdx],
+            heatLabel: heatLabels[outIdx],
+            arrProbPct: arrProbs[outIdx],
+            clsProbPct: clsProbs[outIdx],
+            comboProbPct: comboPct
+          };
+        }
+        return results;
       }
 
       // =======================================================================
@@ -2586,21 +3699,38 @@
         document.getElementById('fill-class').style.transform = 'scaleX(' + clsRatio.toFixed(4) + ')';
         document.getElementById('thumb-class').style.left = (clsRatio * 100).toFixed(2) + '%';
 
+        // Phase 4: Complete ARIA slider attributes for accessibility
+        var scArr = document.getElementById('scrubber-arr');
+        var scCls = document.getElementById('scrubber-cls');
+        if (scArr) {
+          scArr.setAttribute('aria-valuemin', String(sched.arrMinSec));
+          scArr.setAttribute('aria-valuemax', String(sched.arrMaxSec));
+          scArr.setAttribute('aria-valuenow', String(arr));
+          scArr.setAttribute('aria-valuetext', arrTxt);
+        }
+        if (scCls) {
+          scCls.setAttribute('aria-valuemin', String(sched.clsMinSec));
+          scCls.setAttribute('aria-valuemax', String(sched.clsMaxSec));
+          scCls.setAttribute('aria-valuenow', String(cls));
+          scCls.setAttribute('aria-valuetext', clsTxt);
+        }
+
         var gap = cls - arr;
         document.getElementById('warmup-gap-badge').textContent = gap === 0 ? '進門即開課' : ('課前準備 ' + fmtDurationSec(gap));
 
-        // Live draft odds & win prob preview (masked during 12:30-12:40 dark-pool blackout #12)
-        if (isPreLockBlackout()) {
-          document.getElementById('draft-odds-readout').textContent = '暗盤保密中';
-          document.getElementById('draft-prob-readout').textContent = '12:40 揭曉';
-        } else {
-          var mineNow = getMyBet();
+        // Live draft odds & win prob preview (hidden during 12:30-12:40 dark-pool blackout to keep UI clean)
+        var previewStrip = document.getElementById('odds-preview-strip');
+        var blackoutActive = isPreLockBlackout();
+        if (previewStrip) previewStrip.classList.toggle('hidden', blackoutActive);
+        if (!blackoutActive) {
+          var mineNow = state.practiceMode ? null : getMyBet();
           var simBets = state.betsToday.filter(function (b) { return !mineNow || Number(b.seat) !== Number(mineNow.seat); });
-          simBets.push({ seat: 99, nickname: 'draft', arrivalSec: arr, classSec: cls });
+          simBets.push({ seat: 999, nickname: 'draft', arrivalSec: arr, classSec: cls });
           var metrics = computeBetsOddsAndProb(simBets, Math.max(sched.arrMinSec, getTaipeiNow().totalSec), sched, null);
           var lastM = metrics[metrics.length - 1];
           if (lastM) {
-            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x（' + lastM.heatLabel + '）';
+            var maxPts = calcCombinedRoundScore(0, lastM.odds, 0);
+            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x（' + lastM.heatLabel + ' · 滿分' + maxPts + '）';
             document.getElementById('draft-prob-readout').textContent = lastM.comboProbPct.toFixed(1) + '%';
           }
         }
@@ -2762,6 +3892,10 @@
 
       function markSynced() {
         clearTimeout(watchdogTimer);
+        if (connectStartedAt > 0) {
+          state.lastSyncRttMs = Math.max(1, Date.now() - connectStartedAt);
+          connectStartedAt = 0;
+        }
         state.lastSyncAt = new Date();
         state.retryCount = 0;
         if (state.cloudStatus !== 'connected') {
@@ -2779,7 +3913,7 @@
         if (code === 'permission-denied') state.diagTip = '權限不足，請確認 Firestore Rules 設定。';
         else if (code === 'resource-exhausted') state.diagTip = '今日雲端讀取配額已達上限，隔日自動重置。';
         state.cloudStatus = navigator.onLine === false ? 'offline' : 'error';
-        scheduleRender({ clock: true, diag: true });
+        scheduleRender({ diag: true });
       }
 
       function scheduleAutoRetry() {
@@ -2928,12 +4062,14 @@
         if (!force && state.activeDateKey === now.dateKey && state.activeSummaryId === sched.summaryId && dataUnsubs.length) return;
 
         clearListeners();
-        var dayChanged = Boolean(state.activeDateKey && state.activeDateKey !== now.dateKey);
+        var dateChanged = state.activeDateKey !== null && state.activeDateKey !== now.dateKey;
         state.activeDateKey = now.dateKey;
         state.activeSummaryId = sched.summaryId;
-        if (dayChanged) {
+        connectStartedAt = Date.now();
+        if (dateChanged) {
           state.session = null;
           state.sessionLoaded = false;
+          state.sessionBootTimedOut = false;
         }
         state.lastProbKey = '';
         syncScheduleScales(sched);
@@ -2942,7 +4078,7 @@
           if (state.cloudStatus === 'connecting') {
             state.cloudStatus = 'slow';
             state.diagTip = '目前網路回應較慢，正在背景維持連線。';
-            scheduleRender({ clock: true, diag: true });
+            scheduleRender({ diag: true });
           }
         }, 8000);
 
@@ -2956,8 +4092,9 @@
           var incoming = snap.exists() ? snap.data() : null;
           state.session = incoming;
           state.sessionLoaded = true;
-          saveCache(CACHE_SESSION_KEY, { sessionId: sid, data: incoming });
+          clearTimeout(bootSyncTimer);
           state.dataVersion += 1;
+          saveCache(CACHE_SESSION_KEY, { sessionId: sid, data: incoming });
 
           var nowArr = getConfirmedArrSec();
           var nowCls = getConfirmedClsSec();
@@ -3192,21 +4329,25 @@
         var metrics = computeBetsOddsAndProb(normalized, sched.closeSec, sched, arrSec);
         var scored = metrics.map(function (m) {
           var totalDiffSec = Math.abs(m.bet.arrivalSec - arrSec) + Math.abs(m.bet.classSec - clsSec);
-          var comboScore = calcCombinedRoundScore(totalDiffSec, m.odds);
           return {
             seat: m.bet.seat,
             nickname: m.bet.nickname,
             totalDiffSec: totalDiffSec,
             odds: m.odds,
-            comboScore: comboScore
+            comboScore: 0
           };
         }).sort(function (a, b) {
-          return b.comboScore - a.comboScore || a.totalDiffSec - b.totalDiffSec || a.seat - b.seat;
+          // Accuracy always comes first; odds only breaks exact-second ties
+          return a.totalDiffSec - b.totalDiffSec || b.odds - a.odds || a.seat - b.seat;
         });
+
+        for (var si = 0; si < scored.length; si++) {
+          scored[si].comboScore = calcCombinedRoundScore(scored[si].totalDiffSec, scored[si].odds, si);
+        }
 
         var last = scored[scored.length - 1];
         var tiedLast = scored.filter(function (x) {
-          return x.comboScore === last.comboScore && x.totalDiffSec === last.totalDiffSec;
+          return x.totalDiffSec === last.totalDiffSec && x.odds === last.odds;
         });
         var targetDisplay = tiedLast.map(function (x) { return x.seat + '號 ' + x.nickname; }).join('、');
 
@@ -3259,153 +4400,172 @@
         var voterLabel = myBet
           ? (myBet.seat + '號 ' + myBet.nickname)
           : (saved.seat ? (saved.seat + '號 ' + (saved.nickname || '同學')) : '匿名同學');
-        var betsSnapshot = state.betsToday.slice();
 
-        runTxWithRetry(function (tx) {
-          return tx.get(sRef).then(function (snap) {
-            var base = snap.exists() ? snap.data() : {
-              dateKey: now.dateKey,
-              weekday: now.weekday,
-              arrReports: {},
-              clsReports: {},
-              cancelReports: {},
-              resetReports: {},
-              arrivalConfirmedSec: null,
-              classConfirmedSec: null,
-              settled: false,
-              cancelled: false,
-              summarySynced: false
-            };
-
-            if (type === 'resetSignal') {
-              var rMap = mergeObj(base.resetReports || {});
-              if (rMap[state.userId]) {
-                delete rMap[state.userId];
-                tx.set(sRef, mergeObj(base, { resetReports: rMap, updatedAt: getNowMs() }));
-                return { status: 'withdrawn_reset', count: Object.keys(rMap).length };
-              }
-              rMap[state.userId] = { at: getNowMs(), label: voterLabel + ' ' + fmtSec(currentSec) };
-              var rCnt = Object.keys(rMap).length;
-              if (rCnt >= 3) {
-                var wasSettled = Boolean(base.settled && !base.cancelled);
-                var wasSynced = Boolean(base.summarySynced);
-                if (wasSettled) {
-                  tx.set(sRef, mergeObj(base, {
-                    clsReports: {},
-                    resetReports: {},
-                    classConfirmedSec: null,
-                    classConfirmedMin: null,
-                    punishment: null,
-                    settled: false,
-                    cancelled: false,
-                    summarySynced: false,
-                    updatedAt: getNowMs()
-                  }));
-                  return { status: 'confirmed_reset_class', rollbackSummary: wasSynced };
-                } else {
-                  tx.set(sRef, mergeObj(base, {
-                    arrReports: {},
-                    clsReports: {},
-                    resetReports: {},
-                    arrivalConfirmedSec: null,
-                    arrivalConfirmedMin: null,
-                    classConfirmedSec: null,
-                    classConfirmedMin: null,
-                    punishment: null,
-                    settled: false,
-                    cancelled: false,
-                    summarySynced: false,
-                    updatedAt: getNowMs()
-                  }));
-                  return { status: 'confirmed_reset_arrival', rollbackSummary: false };
-                }
-              }
-              tx.set(sRef, mergeObj(base, { resetReports: rMap, updatedAt: getNowMs() }));
-              return { status: 'voted_reset', count: rCnt };
-            }
-
-            if (base.settled || base.cancelled) return { status: 'already_settled' };
-
-            if (type === 'cancel') {
-              var cMap = mergeObj(base.cancelReports || {});
-              if (cMap[state.userId]) {
-                delete cMap[state.userId];
-                tx.set(sRef, mergeObj(base, { cancelReports: cMap, updatedAt: getNowMs() }));
-                return { status: 'withdrawn', count: Object.keys(cMap).length };
-              }
-              cMap[state.userId] = { at: getNowMs(), label: voterLabel };
-              var cCnt = Object.keys(cMap).length;
-              var isCan = cCnt >= 3;
-              tx.set(sRef, mergeObj(base, {
-                cancelReports: cMap, cancelled: isCan, settled: isCan,
-                summarySynced: isCan ? true : Boolean(base.summarySynced), updatedAt: getNowMs()
-              }));
-              return { status: isCan ? 'confirmed_cancel' : 'voted', count: cCnt };
-            }
-
-            if (type === 'arrived') {
-              var curArr = base.arrivalConfirmedSec !== undefined ? base.arrivalConfirmedSec : (base.arrivalConfirmedMin !== undefined && base.arrivalConfirmedMin !== null ? base.arrivalConfirmedMin * 60 : null);
-              if (curArr !== null && curArr !== undefined) return { status: 'already_confirmed' };
-              var aMap = mergeObj(base.arrReports || {});
-              if (aMap[state.userId]) {
-                delete aMap[state.userId];
-                tx.set(sRef, mergeObj(base, { arrReports: aMap, updatedAt: getNowMs() }));
-                return { status: 'withdrawn', count: Object.keys(aMap).length };
-              }
-              aMap[state.userId] = { clockSec: currentSec, at: getNowMs(), label: voterLabel + ' (' + fmtSec(currentSec) + ')' };
-              var aKeys = Object.keys(aMap);
-              var aConfirmed = null;
-              if (aKeys.length >= 3) {
-                var aTimes = aKeys.map(function (k) { return toSec(aMap[k].clockSec !== undefined ? aMap[k].clockSec : aMap[k].clockMin, currentSec); });
-                aConfirmed = Math.max(sched.openSec, medianNum(aTimes));
-              }
-              tx.set(sRef, mergeObj(base, {
-                arrReports: aMap,
-                resetReports: {},
-                arrivalConfirmedSec: aConfirmed,
-                arrivalConfirmedMin: aConfirmed !== null ? Math.round(aConfirmed / 60) : null,
-                updatedAt: getNowMs()
-              }));
-              return { status: aConfirmed !== null ? 'confirmed_arrived' : 'voted', count: aKeys.length };
-            } else {
-              var effArr = base.arrivalConfirmedSec !== undefined && base.arrivalConfirmedSec !== null
-                ? Number(base.arrivalConfirmedSec)
-                : (base.arrivalConfirmedMin !== undefined && base.arrivalConfirmedMin !== null ? Number(base.arrivalConfirmedMin) * 60 : null);
-              if (effArr === null) return { status: 'need_arrival' };
-              var curCls = base.classConfirmedSec !== undefined ? base.classConfirmedSec : (base.classConfirmedMin !== undefined && base.classConfirmedMin !== null ? base.classConfirmedMin * 60 : null);
-              if (curCls !== null && curCls !== undefined) return { status: 'already_confirmed' };
-
-              var clMap = mergeObj(base.clsReports || {});
-              if (clMap[state.userId]) {
-                delete clMap[state.userId];
-                tx.set(sRef, mergeObj(base, { clsReports: clMap, updatedAt: getNowMs() }));
-                return { status: 'withdrawn', count: Object.keys(clMap).length };
-              }
-              clMap[state.userId] = { clockSec: currentSec, at: getNowMs(), label: voterLabel + ' (' + fmtSec(currentSec) + ')' };
-              var clKeys = Object.keys(clMap);
-              var clConfirmed = null;
-              var punishmentObj = null;
-              if (clKeys.length >= 3) {
-                var clTimes = clKeys.map(function (k) { return toSec(clMap[k].clockSec !== undefined ? clMap[k].clockSec : clMap[k].clockMin, currentSec); });
-                clConfirmed = Math.max(effArr, medianNum(clTimes));
-                punishmentObj = computePunishmentForSession(betsSnapshot, effArr, clConfirmed, sched);
-              }
-              var updated = mergeObj(base, {
-                clsReports: clMap,
-                resetReports: {},
-                arrivalConfirmedSec: effArr,
-                arrivalConfirmedMin: Math.round(effArr / 60),
-                classConfirmedSec: clConfirmed,
-                classConfirmedMin: clConfirmed !== null ? Math.round(clConfirmed / 60) : null,
-                punishment: punishmentObj,
-                settled: clConfirmed !== null,
-                cancelled: false,
-                summarySynced: false,
-                updatedAt: getNowMs()
+        // Phase 4: Ensure authoritative full class roster before 3rd classStart vote computes punishment wheel
+        var needAuthoritativeBets = (type === 'classStart') && (typeof fb.getDocs === 'function') && (!state.betsLoaded || getReportCount('classStart') >= 2);
+        var betsPrepPromise = needAuthoritativeBets
+          ? withTimeout(fb.getDocs(betsColRef(sid)), 5000, '同步名單').then(function (snap) {
+              var fresh = [];
+              snap.forEach(function (d) {
+                var v = d.data();
+                var s = v ? clampSeat(v.seat) : null;
+                if (!s) return;
+                var aS = clampArrSec(toSec(v.arrivalSec !== undefined ? v.arrivalSec : v.arrivalMin, sched.defaultArrSec), sched);
+                var cS = Math.max(aS, clampClsSec(toSec(v.classSec !== undefined ? v.classSec : v.classMin, sched.defaultClsSec), sched));
+                fresh.push({ seat: s, nickname: sanitizeNickname(v.nickname, s), arrivalSec: aS, classSec: cS });
               });
-              tx.set(sRef, updated);
-              return { status: clConfirmed !== null ? 'confirmed_class' : 'voted', count: clKeys.length, settledDoc: clConfirmed !== null ? updated : null };
-            }
+              fresh.sort(function (a, b) { return a.seat - b.seat; });
+              return fresh.length ? fresh : state.betsToday.slice();
+            }, function () { return state.betsToday.slice(); })
+          : Promise.resolve(state.betsToday.slice());
+
+        betsPrepPromise.then(function (betsSnapshot) {
+          return runTxWithRetry(function (tx) {
+            return tx.get(sRef).then(function (snap) {
+              var base = snap.exists() ? snap.data() : {
+                dateKey: now.dateKey,
+                weekday: now.weekday,
+                arrReports: {},
+                clsReports: {},
+                cancelReports: {},
+                resetReports: {},
+                arrivalConfirmedSec: null,
+                classConfirmedSec: null,
+                settled: false,
+                cancelled: false,
+                summarySynced: false
+              };
+
+              if (type === 'resetSignal') {
+                var rMap = mergeObj(base.resetReports || {});
+                if (rMap[state.userId]) {
+                  delete rMap[state.userId];
+                  tx.set(sRef, mergeObj(base, { resetReports: rMap, updatedAt: getNowMs() }));
+                  return { status: 'withdrawn_reset', count: Object.keys(rMap).length };
+                }
+                rMap[state.userId] = { at: getNowMs(), label: voterLabel + ' ' + fmtSec(currentSec) };
+                var rCnt = Object.keys(rMap).length;
+                if (rCnt >= 3) {
+                  var wasSettled = Boolean(base.settled && !base.cancelled);
+                  var wasSynced = Boolean(base.summarySynced);
+                  if (wasSettled) {
+                    tx.set(sRef, mergeObj(base, {
+                      clsReports: {},
+                      resetReports: {},
+                      classConfirmedSec: null,
+                      classConfirmedMin: null,
+                      punishment: null,
+                      settled: false,
+                      cancelled: false,
+                      summarySynced: false,
+                      updatedAt: getNowMs()
+                    }));
+                    return { status: 'confirmed_reset_class', rollbackSummary: wasSynced };
+                  } else {
+                    tx.set(sRef, mergeObj(base, {
+                      arrReports: {},
+                      clsReports: {},
+                      resetReports: {},
+                      arrivalConfirmedSec: null,
+                      arrivalConfirmedMin: null,
+                      classConfirmedSec: null,
+                      classConfirmedMin: null,
+                      punishment: null,
+                      settled: false,
+                      cancelled: false,
+                      summarySynced: false,
+                      updatedAt: getNowMs()
+                    }));
+                    return { status: 'confirmed_reset_arrival', rollbackSummary: false };
+                  }
+                }
+                tx.set(sRef, mergeObj(base, { resetReports: rMap, updatedAt: getNowMs() }));
+                return { status: 'voted_reset', count: rCnt };
+              }
+
+              if (base.settled || base.cancelled) return { status: 'already_settled' };
+
+              if (type === 'cancel') {
+                var cMap = mergeObj(base.cancelReports || {});
+                if (cMap[state.userId]) {
+                  delete cMap[state.userId];
+                  tx.set(sRef, mergeObj(base, { cancelReports: cMap, updatedAt: getNowMs() }));
+                  return { status: 'withdrawn', count: Object.keys(cMap).length };
+                }
+                cMap[state.userId] = { at: getNowMs(), label: voterLabel };
+                var cCnt = Object.keys(cMap).length;
+                var isCan = cCnt >= 3;
+                tx.set(sRef, mergeObj(base, {
+                  cancelReports: cMap, cancelled: isCan, settled: isCan,
+                  summarySynced: isCan ? true : Boolean(base.summarySynced), updatedAt: getNowMs()
+                }));
+                return { status: isCan ? 'confirmed_cancel' : 'voted', count: cCnt };
+              }
+
+              if (type === 'arrived') {
+                var curArr = base.arrivalConfirmedSec !== undefined ? base.arrivalConfirmedSec : (base.arrivalConfirmedMin !== undefined && base.arrivalConfirmedMin !== null ? base.arrivalConfirmedMin * 60 : null);
+                if (curArr !== null && curArr !== undefined) return { status: 'already_confirmed' };
+                var aMap = mergeObj(base.arrReports || {});
+                if (aMap[state.userId]) {
+                  delete aMap[state.userId];
+                  tx.set(sRef, mergeObj(base, { arrReports: aMap, updatedAt: getNowMs() }));
+                  return { status: 'withdrawn', count: Object.keys(aMap).length };
+                }
+                aMap[state.userId] = { clockSec: currentSec, at: getNowMs(), label: voterLabel + ' (' + fmtSec(currentSec) + ')' };
+                var aKeys = Object.keys(aMap);
+                var aConfirmed = null;
+                if (aKeys.length >= 3) {
+                  var aTimes = aKeys.map(function (k) { return toSec(aMap[k].clockSec !== undefined ? aMap[k].clockSec : aMap[k].clockMin, currentSec); });
+                  aConfirmed = Math.max(sched.openSec, medianNum(aTimes));
+                }
+                tx.set(sRef, mergeObj(base, {
+                  arrReports: aMap,
+                  resetReports: {},
+                  arrivalConfirmedSec: aConfirmed,
+                  arrivalConfirmedMin: aConfirmed !== null ? Math.round(aConfirmed / 60) : null,
+                  updatedAt: getNowMs()
+                }));
+                return { status: aConfirmed !== null ? 'confirmed_arrived' : 'voted', count: aKeys.length };
+              } else {
+                var effArr = base.arrivalConfirmedSec !== undefined && base.arrivalConfirmedSec !== null
+                  ? Number(base.arrivalConfirmedSec)
+                  : (base.arrivalConfirmedMin !== undefined && base.arrivalConfirmedMin !== null ? Number(base.arrivalConfirmedMin) * 60 : null);
+                if (effArr === null) return { status: 'need_arrival' };
+                var curCls = base.classConfirmedSec !== undefined ? base.classConfirmedSec : (base.classConfirmedMin !== undefined && base.classConfirmedMin !== null ? base.classConfirmedMin * 60 : null);
+                if (curCls !== null && curCls !== undefined) return { status: 'already_confirmed' };
+
+                var clMap = mergeObj(base.clsReports || {});
+                if (clMap[state.userId]) {
+                  delete clMap[state.userId];
+                  tx.set(sRef, mergeObj(base, { clsReports: clMap, updatedAt: getNowMs() }));
+                  return { status: 'withdrawn', count: Object.keys(clMap).length };
+                }
+                clMap[state.userId] = { clockSec: currentSec, at: getNowMs(), label: voterLabel + ' (' + fmtSec(currentSec) + ')' };
+                var clKeys = Object.keys(clMap);
+                var clConfirmed = null;
+                var punishmentObj = null;
+                if (clKeys.length >= 3) {
+                  var clTimes = clKeys.map(function (k) { return toSec(clMap[k].clockSec !== undefined ? clMap[k].clockSec : clMap[k].clockMin, currentSec); });
+                  clConfirmed = Math.max(effArr, medianNum(clTimes));
+                  punishmentObj = computePunishmentForSession(betsSnapshot, effArr, clConfirmed, sched);
+                }
+                var updated = mergeObj(base, {
+                  clsReports: clMap,
+                  resetReports: {},
+                  arrivalConfirmedSec: effArr,
+                  arrivalConfirmedMin: Math.round(effArr / 60),
+                  classConfirmedSec: clConfirmed,
+                  classConfirmedMin: clConfirmed !== null ? Math.round(clConfirmed / 60) : null,
+                  punishment: punishmentObj,
+                  settled: clConfirmed !== null,
+                  cancelled: false,
+                  summarySynced: false,
+                  updatedAt: getNowMs()
+                });
+                tx.set(sRef, updated);
+                return { status: clConfirmed !== null ? 'confirmed_class' : 'voted', count: clKeys.length, settledDoc: clConfirmed !== null ? updated : null };
+              }
+            });
           });
         }).then(function (out) {
           state.submittingReport = false;
@@ -3536,9 +4696,6 @@
             var arrErrSec = Math.abs(arrDiffSec);
             var clsErrSec = Math.abs(m.bet.classSec - clsSec);
             var totalDiffSec = arrErrSec + clsErrSec;
-            var comboScore = calcCombinedRoundScore(totalDiffSec, m.odds);
-            var arrScore = calcCombinedRoundScore(arrErrSec * 2, m.odds);
-            var clsScore = calcCombinedRoundScore(clsErrSec * 2, m.odds);
             return {
               seat: m.bet.seat,
               nickname: m.bet.nickname,
@@ -3547,23 +4704,43 @@
               arrErrSec: arrErrSec,
               clsErrSec: clsErrSec,
               totalDiffSec: totalDiffSec,
-              comboScore: comboScore,
-              arrScore: arrScore,
-              clsScore: clsScore
+              comboScore: 0,
+              arrScore: 0,
+              clsScore: 0
             };
           }).sort(function (a, b) {
-            return b.comboScore - a.comboScore || a.totalDiffSec - b.totalDiffSec || a.seat - b.seat;
+            // Most accurate prediction ALWAYS ranks #1; odds breaks exact ties
+            return a.totalDiffSec - b.totalDiffSec || b.odds - a.odds || a.seat - b.seat;
           });
+
+          var arrRankMap = {};
+          var clsRankMap = {};
+          ranked.slice().sort(function (a, b) { return a.arrErrSec - b.arrErrSec || b.odds - a.odds || a.seat - b.seat; }).forEach(function (item, idx) {
+            arrRankMap[item.seat] = idx;
+          });
+          ranked.slice().sort(function (a, b) { return a.clsErrSec - b.clsErrSec || b.odds - a.odds || a.seat - b.seat; }).forEach(function (item, idx) {
+            clsRankMap[item.seat] = idx;
+          });
+
+          for (var rkIdx = 0; rkIdx < ranked.length; rkIdx++) {
+            var item = ranked[rkIdx];
+            item.comboScore = calcCombinedRoundScore(item.totalDiffSec, item.odds, rkIdx);
+            item.arrScore = calcCombinedRoundScore(item.arrErrSec * 2, item.odds, arrRankMap[item.seat]);
+            item.clsScore = calcCombinedRoundScore(item.clsErrSec * 2, item.odds, clsRankMap[item.seat]);
+          }
 
           var top5 = {};
           for (var ri = 0; ri < Math.min(5, ranked.length); ri++) top5[String(ranked[ri].seat)] = true;
-          var bestScore = ranked.length ? ranked[0].comboScore : -1;
+          var bestDiffSec = ranked.length ? ranked[0].totalDiffSec : Infinity;
+          var bestOdds = ranked.length ? ranked[0].odds : 0;
           var winSeats = {};
           for (var wi = 0; wi < ranked.length; wi++) {
-            if (ranked[wi].comboScore === bestScore) winSeats[String(ranked[wi].seat)] = true;
+            if (ranked[wi].totalDiffSec === bestDiffSec && ranked[wi].odds === bestOdds) winSeats[String(ranked[wi].seat)] = true;
           }
           var winner = ranked.length ? (ranked[0].seat + '號 ' + ranked[0].nickname) : '';
-          var punishInfo = settledDoc.punishment ? (settledDoc.punishment.targetSeat + '號 ' + settledDoc.punishment.targetName + '：' + settledDoc.punishment.ruleText) : '';
+          var punishInfo = settledDoc.punishment
+            ? ((settledDoc.punishment.targetDisplay || (settledDoc.punishment.targetSeat + '號 ' + settledDoc.punishment.targetName)) + ' → ' + settledDoc.punishment.ruleText)
+            : '';
 
           return runTxWithRetry(function (tx) {
             return tx.get(sumRef).then(function (snap) {
@@ -3638,7 +4815,7 @@
                   arrScore: (Number(prev.arrScore) || 0) + r.arrScore,
                   clsScore: (Number(prev.clsScore) || 0) + r.clsScore,
                   allScore: prevComboScore + r.comboScore,
-                  oddsSum: (Number(prev.oddsSum) || (Number(prev.games) || 0) * 2.2) + r.odds,
+                  oddsSum: (Number(prev.oddsSum) || (Number(prev.games) || 0) * DEFAULT_ODDS) + r.odds,
                   exactHits: (Number(prev.exactHits) || 0) + (exactHit ? 1 : 0),
                   top5Streak: top5[sk] ? ((Number(prev.top5Streak) || 0) + 1) : 0,
                   arrBiasSec: prevBiasSec + r.arrDiffSec,
@@ -3771,11 +4948,11 @@
           sel.disabled = true;
           nickInput.value = myBet.nickname;
           nickInput.disabled = true;
-          if (lockHint) lockHint.textContent = '座號與暱稱已鎖定，僅可修改時間';
+          if (lockHint) lockHint.classList.remove('hidden');
         } else {
           sel.disabled = false;
           nickInput.disabled = false;
-          if (lockHint) lockHint.textContent = '送出後座號與暱稱即鎖定';
+          if (lockHint) lockHint.classList.add('hidden');
           var curSeat = clampSeat(sel.value);
           if (!curSeat || (!state.practiceMode && takenSet[curSeat])) {
             if (firstFree !== null) sel.value = firstFree;
@@ -3905,6 +5082,41 @@
           if (el && !el.classList.contains('hidden')) { open = true; break; }
         }
         document.body.classList.toggle('modal-open', open);
+        if (!open && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          try { state.lastFocusedEl.focus(); } catch (_) {}
+          state.lastFocusedEl = null;
+        }
+      }
+
+      function rememberFocusForModal() {
+        try {
+          if (document.activeElement && document.activeElement !== document.body) {
+            state.lastFocusedEl = document.activeElement;
+          }
+        } catch (_) {}
+      }
+
+      // Phase 4: Trap keyboard Tab focus inside active modal dialog for accessibility
+      function handleModalFocusTrap(e) {
+        if (e.key !== 'Tab') return;
+        var ids = ['tour-modal', 'settlement-modal', 'notify-modal', 'install-modal', 'rules-modal', 'diag-modal'];
+        var activeModal = null;
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (el && !el.classList.contains('hidden')) { activeModal = el; break; }
+        }
+        if (!activeModal) return;
+        var focusables = activeModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
 
       function closeSettlementModal() {
@@ -3990,19 +5202,22 @@
           var diffSec = isArr
             ? Math.abs(m.bet.arrivalSec - arrSec)
             : (Math.abs(m.bet.arrivalSec - arrSec) + Math.abs(m.bet.classSec - clsSec));
-          var score = isArr
-            ? calcCombinedRoundScore(diffSec * 2, m.odds)
-            : calcCombinedRoundScore(diffSec, m.odds);
           return {
             seat: m.bet.seat,
             nickname: m.bet.nickname,
             diffSec: diffSec,
             odds: m.odds,
-            score: score
+            score: 0
           };
         }).sort(function (a, b) {
-          return b.score - a.score || a.diffSec - b.diffSec || a.seat - b.seat;
+          // Most accurate prediction ALWAYS ranks #1; odds breaks exact ties
+          return a.diffSec - b.diffSec || b.odds - a.odds || a.seat - b.seat;
         });
+
+        for (var rk = 0; rk < ranked.length; rk++) {
+          var multDiff = isArr ? ranked[rk].diffSec * 2 : ranked[rk].diffSec;
+          ranked[rk].score = calcCombinedRoundScore(multDiff, ranked[rk].odds, rk);
+        }
 
         var meHtml = '<div style="padding:11px;border-radius:12px;background:var(--glass-well);font-size:12px;color:var(--ink-2);text-align:center;">本裝置本場未下注</div>';
         if (myBet) {
@@ -4014,9 +5229,9 @@
               '<div style="font-size:12px;font-weight:700;color:var(--ink-2);">' + me.seat + '號 ' + esc(me.nickname) + '</div>' +
               '<div style="font-size:28px;font-weight:800;letter-spacing:-0.03em;margin:3px 0 10px;">第 ' + (idx + 1) + ' 名 <span style="font-size:13px;color:var(--ink-3);font-weight:600;">/ ' + bets.length + ' 人</span></div>' +
               '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
-                '<div style="background:rgba(255,255,255,0.88);border-radius:10px;padding:7px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">' + (isArr ? '到班差時' : '相加差時') + '</div><div class="mono" style="font-size:13px;font-weight:700;">' + fmtDurationSec(me.diffSec) + '</div></div>' +
-                '<div style="background:rgba(255,255,255,0.88);border-radius:10px;padding:7px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">賠率</div><div class="mono" style="font-size:13px;font-weight:700;">' + me.odds.toFixed(2) + 'x</div></div>' +
-                '<div style="background:rgba(255,255,255,0.88);border-radius:10px;padding:7px;"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">綜合積分</div><div class="mono" style="font-size:13px;font-weight:800;color:var(--signal);">' + me.score + ' 分</div></div>' +
+                '<div class="settlement-stat-box"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">' + (isArr ? '到班差時' : '相加差時') + '</div><div class="mono" style="font-size:13px;font-weight:700;">' + fmtDurationSec(me.diffSec) + '</div></div>' +
+                '<div class="settlement-stat-box"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">賠率</div><div class="mono" style="font-size:13px;font-weight:700;">' + me.odds.toFixed(2) + 'x</div></div>' +
+                '<div class="settlement-stat-box"><div style="font-size:10px;font-weight:700;color:var(--ink-3);">綜合積分</div><div class="mono" style="font-size:13px;font-weight:800;color:var(--signal);">' + me.score + ' 分</div></div>' +
               '</div></div>';
           }
         }
@@ -4049,7 +5264,7 @@
 
         var topHtml = '';
         if (ranked.length) {
-          topHtml = '<div class="tnum"><div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:5px;">' + (isArr ? '目前前三名（差時＋賠率）' : '本場前三名（相加差時＋賠率）') + '</div>' +
+          topHtml = '<div class="tnum"><div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:5px;">' + (isArr ? '目前前三名（誤差最小優先）' : '本場前三名（相加差時最小優先）') + '</div>' +
             ranked.slice(0, 3).map(function (r, k) {
               return '<div class="row-item">' +
                 '<span style="font-weight:700;"><span class="rk ' + (k === 0 ? 'top-1' : 'top') + '" style="margin-right:7px;">' + (k + 1) + '</span><span class="mono" style="color:var(--ink-3);margin-right:4px;">' + r.seat + '號</span>' + esc(r.nickname) + '</span>' +
@@ -4059,6 +5274,7 @@
         }
 
         body.innerHTML = meHtml + wheelHtml + topHtml;
+        rememberFocusForModal();
         modal.classList.remove('hidden');
         syncModalLock();
         launchConfetti();
@@ -4155,6 +5371,7 @@
             '</div>' +
             '<div id="wheel-verdict-box" class="wheel-verdict">轉盤轉動中...</div>' +
           '</div>';
+        rememberFocusForModal();
         modal.classList.remove('hidden');
         syncModalLock();
 
@@ -4202,9 +5419,12 @@
       }
 
       function openOnboardingTour() {
+        rememberFocusForModal();
         renderTourStep(0);
         document.getElementById('tour-modal').classList.remove('hidden');
         syncModalLock();
+        var nextBtn = document.getElementById('btn-tour-next');
+        if (nextBtn) setTimeout(function () { try { nextBtn.focus(); } catch (_) {} }, 30);
       }
 
       function finishOnboardingTour() {
@@ -4252,6 +5472,7 @@
       function triggerNativeInstall() {
         if (!deferredInstallPrompt) {
           var env = getDeviceEnv();
+          rememberFocusForModal();
           document.getElementById('install-modal').classList.remove('hidden');
           renderInstallGuide(env.isIOS ? 'ios' : (env.isAndroid ? 'android' : 'desktop'));
           updateInstallUI();
@@ -4297,6 +5518,15 @@
         else if (state.serverOffsetMs === 0) offEl.textContent = '已校正（準確）';
         else offEl.textContent = '已校正 (' + (state.serverOffsetMs > 0 ? '+' : '') + (state.serverOffsetMs / 1000).toFixed(1) + '秒)';
 
+        var rttEl = document.getElementById('diag-rtt');
+        if (rttEl) rttEl.textContent = state.lastSyncRttMs ? (state.lastSyncRttMs + ' ms') : '--';
+
+        var themeEl = document.getElementById('diag-theme');
+        if (themeEl) {
+          var modeTxt = state.themeMode === 'auto' ? '跟隨系統' : '手動鎖定';
+          themeEl.textContent = (state.effectiveTheme === 'dark' ? '深色' : '淺色') + '（' + modeTxt + '）';
+        }
+
         var tip = document.getElementById('diag-tip');
         tip.textContent = state.diagTip;
         tip.classList.toggle('hidden', !state.diagTip);
@@ -4306,12 +5536,101 @@
         errBox.className = state.errors.length ? 'log-box has-err' : 'log-box';
       }
 
+      // Phase 4–6: Built-in Self-Diagnostics, Safe Cache Reset & JSON Backup Export
+      function runHealthSelfCheck() {
+        var env = getDeviceEnv();
+        var storageOk = false;
+        try {
+          localStorage.setItem('__chem_health_test', '1');
+          storageOk = localStorage.getItem('__chem_health_test') === '1';
+          localStorage.removeItem('__chem_health_test');
+        } catch (_) {}
+        var domCriticalIds = ['view-idle', 'view-open', 'view-locked', 'bets-list', 'prob-list', 'statsChart'];
+        var domMissing = domCriticalIds.filter(function (id) { return !document.getElementById(id); });
+
+        var checks = [
+          '核心引擎：' + (typeof getDeviceEnv === 'function' && typeof computeBetsOddsAndProb === 'function' && !domMissing.length ? '正常（階段四完成就緒）' : ('異常 ' + domMissing.join(','))),
+          '顯示主題：' + (state.effectiveTheme === 'dark' ? '深色毛玻璃' : '淺色毛玻璃') + '（模式：' + state.themeMode + '）',
+          '離線快取：' + (('serviceWorker' in navigator) ? '支援 PWA Service Worker' : '僅支援 localStorage 快取'),
+          '本機儲存：' + (storageOk ? '可讀寫（已保留裝置 ID）' : '受限（無痕或隱私模式）'),
+          '裝置環境：' + (env.isIOS ? 'iOS' : (env.isAndroid ? 'Android' : '桌面')) + (env.isStandalone ? ' · 主畫面 PWA' : ' · 瀏覽器') + (env.isInApp ? '（內建瀏覽器）' : ''),
+          '雲端同步：' + state.cloudStatus + (state.sessionLoaded ? '（今日場次已載入）' : '（場次同步中）') + (state.lastSyncRttMs ? (' · ' + state.lastSyncRttMs + 'ms') : ''),
+          '資料概況：今日 ' + state.betsToday.length + ' 筆下注 · 歷史 ' + (state.summary.history || []).length + ' 場 · 排行 ' + Object.keys(state.summary.leaderboard || {}).length + ' 人',
+          '推播權限：' + (('Notification' in window) ? Notification.permission : '不支援')
+        ];
+        var box = document.getElementById('diag-health-box');
+        if (box) {
+          box.textContent = checks.join('\n');
+          box.classList.remove('hidden');
+        }
+        toast('本機健康自檢完成', 'success');
+      }
+
+      function handleClearCacheClick() {
+        var btn = document.getElementById('btn-clear-cache');
+        if (!state.cacheClearArmed) {
+          state.cacheClearArmed = true;
+          if (btn) btn.textContent = '再點一次確認清除快取（保留裝置 ID）';
+          clearTimeout(cacheClearTimer);
+          cacheClearTimer = setTimeout(function () {
+            state.cacheClearArmed = false;
+            if (btn) btn.textContent = '清除暫存快取（保留裝置 ID）';
+          }, 4000);
+          return;
+        }
+        clearTimeout(cacheClearTimer);
+        state.cacheClearArmed = false;
+        if (btn) btn.textContent = '清除暫存快取（保留裝置 ID）';
+
+        try {
+          var sched = getActiveSched();
+          localStorage.removeItem(CACHE_SUMMARY_PREFIX + sched.summaryId);
+          localStorage.removeItem(CACHE_BETS_KEY);
+          localStorage.removeItem(CACHE_SESSION_KEY);
+          localStorage.removeItem(CACHE_PRACTICE_DRAFT_KEY);
+        } catch (_) {}
+
+        state.session = null;
+        state.sessionLoaded = false;
+        state.betsToday = [];
+        state.betsLoaded = false;
+        state.lastViewKey = '';
+        state.lastProbKey = '';
+        toast('已清除本機暫存快取，正在重新同步雲端資料...', 'success');
+        connectCloud();
+      }
+
+      function exportHistoryJson() {
+        try {
+          var now = getTaipeiNow();
+          var payload = {
+            exportedAt: new Date(getNowMs()).toISOString(),
+            dateKey: now.dateKey,
+            historyCount: (state.summary.history || []).length,
+            leaderboard: state.summary.leaderboard || {},
+            history: state.summary.history || []
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = '今天要趕課_歷史統計_' + now.dateKey + '.json';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+          toast('已匯出歷史統計備份檔 (.json)', 'success');
+        } catch (_) {
+          toast('匯出失敗，請稍後再試', 'warn');
+        }
+      }
+
       function renderClockAndViews() {
         var now = getTaipeiNow();
         var sched = getScheduleForDate(now.dateKey, now.weekday);
         syncScheduleScales(sched);
 
         var phase = getPhase(now);
+        var awaitingSync = isAwaitingSessionSync(now);
         var blackoutNow = isPreLockBlackout(now);
 
         if (phase !== 'idle' && state.practiceMode) {
@@ -4332,84 +5651,71 @@
         }
 
         var activeView = state.practiceMode ? 'open' : phase;
-        var settled = Boolean(state.session && state.session.settled);
-        var cancelled = Boolean(state.session && state.session.cancelled);
-        var awaitingSession = Boolean(sched.isOpenDay && now.totalSec >= sched.closeSec && !state.sessionLoaded && state.cloudStatus === 'connecting' && !settled && !cancelled);
-        var viewKey = activeView + '_' + (state.practiceMode ? 'p' : 'r') + '_' + (settled ? '1' : '0') + '_' + (cancelled ? '1' : '0') + '_' + (blackoutNow ? 'b1' : 'b0') + '_' + (awaitingSession ? 'w1' : 'w0');
+        var viewKey = activeView + '|' + (state.practiceMode ? '1' : '0') + '|' + (awaitingSync ? '1' : '0') + '|' + (blackoutNow ? '1' : '0') + '|' + state.dataVersion;
+
         if (state.lastViewKey !== viewKey) {
-          var prevView = state.lastViewKey.split('_')[0];
-          var prevPhase = state.lastPhase;
-          var prevBlackout = state.lastBlackoutPeriod;
           state.lastViewKey = viewKey;
-          state.lastPhase = phase;
-          state.lastBlackoutPeriod = blackoutNow;
+          document.getElementById('view-idle').classList.toggle('hidden', activeView !== 'idle');
+          document.getElementById('view-open').classList.toggle('hidden', activeView !== 'open');
+          document.getElementById('view-locked').classList.toggle('hidden', activeView !== 'locked');
 
-          var vIdle = document.getElementById('view-idle');
-          var vOpen = document.getElementById('view-open');
-          var vLocked = document.getElementById('view-locked');
-          vIdle.classList.toggle('hidden', activeView !== 'idle');
-          vOpen.classList.toggle('hidden', activeView !== 'open');
-          vLocked.classList.toggle('hidden', activeView !== 'locked');
+          if (activeView === 'idle') {
+            var settledOk = Boolean(state.session && state.session.settled && !state.session.cancelled);
+            var cancelledOk = Boolean(state.session && state.session.cancelled);
+            var sumBox = document.getElementById('idle-today-summary');
+            var punishBox = document.getElementById('idle-punish-summary');
 
-          if (prevView && prevView !== activeView) {
-            if (activeView === 'idle') pulseAnim(vIdle, 'panel-anim');
-            else if (activeView === 'open') pulseAnim(vOpen, 'panel-anim');
-            else if (activeView === 'locked') pulseAnim(vLocked, 'panel-anim');
-          }
-
-          if (prevPhase && prevPhase !== 'open' && phase === 'open') {
-            applyPracticeDraftToForm(true);
-          }
-
-          if (prevBlackout !== blackoutNow) {
-            renderTimePickers();
-            scheduleRender({ bets: true });
-          }
-
-          if (phase === 'idle' && !state.practiceMode) {
-            if (awaitingSession) {
-              document.getElementById('idle-eyebrow-text').textContent = '連線同步中';
-              document.getElementById('idle-title').textContent = '正在讀取今日場次狀態…';
-              document.getElementById('idle-sub').textContent = '正在與雲端確認今日是否已開獎，請稍候。';
-              document.getElementById('idle-today-summary').classList.add('hidden');
-            } else {
-              document.getElementById('idle-eyebrow-text').textContent = cancelled ? '今日流局' : (settled ? '今日已開獎' : '休盤中');
-              document.getElementById('idle-title').textContent = cancelled ? '今日無課 · 已流局' : (settled ? '今日已開獎' : '等待下次開盤');
-              document.getElementById('idle-sub').textContent = '每週一、四、五 11:00–12:40 開放預測。';
-
-              var sum = document.getElementById('idle-today-summary');
-              if (settled && !cancelled) {
-                sum.classList.remove('hidden');
-                document.getElementById('idle-arr-time').textContent = fmtSec(getConfirmedArrSec());
-                document.getElementById('idle-cls-time').textContent = fmtSec(getConfirmedClsSec());
-                var pSum = document.getElementById('idle-punish-summary');
-                if (state.session && state.session.punishment) {
-                  var pWho2 = state.session.punishment.targetDisplay || (state.session.punishment.targetSeat + '號 ' + state.session.punishment.targetName);
-                  pSum.textContent = '末名轉盤結果：' + pWho2 + ' → ' + state.session.punishment.ruleText;
-                  pSum.classList.remove('hidden');
-                } else {
-                  pSum.classList.add('hidden');
-                }
-              } else {
-                sum.classList.add('hidden');
+            if (settledOk) {
+              document.getElementById('idle-eyebrow-text').textContent = '今日已開獎';
+              document.getElementById('idle-title').textContent = '今日成績已公布';
+              document.getElementById('idle-sub').textContent = '老師已開始上課，可隨時回顧排名與末名懲罰轉盤。';
+              sumBox.classList.remove('hidden');
+              document.getElementById('idle-arr-time').textContent = fmtSec(getConfirmedArrSec());
+              document.getElementById('idle-cls-time').textContent = fmtSec(getConfirmedClsSec());
+              var pInfo = state.session.punishment;
+              if (pInfo && punishBox) {
+                var pTarget = pInfo.targetDisplay || (pInfo.targetSeat + '號 ' + pInfo.targetName);
+                punishBox.textContent = '末名懲罰轉盤：' + pTarget + ' → ' + pInfo.ruleText;
+                punishBox.classList.remove('hidden');
+              } else if (punishBox) {
+                punishBox.classList.add('hidden');
               }
+            } else if (cancelledOk) {
+              document.getElementById('idle-eyebrow-text').textContent = '今日流局';
+              document.getElementById('idle-title').textContent = '今日無課／已流局';
+              document.getElementById('idle-sub').textContent = '已滿 3 人確認本場流局，不計入排行榜積分。';
+              sumBox.classList.add('hidden');
+            } else if (sched.isOpenDay && now.totalSec < sched.openSec) {
+              document.getElementById('idle-eyebrow-text').textContent = '今日待開盤';
+              document.getElementById('idle-title').textContent = '今日 11:00 準時開盤';
+              document.getElementById('idle-sub').textContent = '開盤時段 11:00–12:40（精準到秒），封盤前 10 分鐘進入暗盤保密。';
+              sumBox.classList.add('hidden');
+            } else {
+              document.getElementById('idle-eyebrow-text').textContent = '休盤中';
+              document.getElementById('idle-title').textContent = '等待下次開盤';
+              document.getElementById('idle-sub').textContent = '每週一、四、五 11:00–12:40 開放預測。';
+              sumBox.classList.add('hidden');
             }
-          }
-
-          if (activeView === 'open') {
-            document.getElementById('open-eyebrow-text').textContent = state.practiceMode ? '休盤測試模式' : '開盤預測中';
-            document.getElementById('btn-exit-practice').classList.toggle('hidden', !state.practiceMode);
+          } else if (activeView === 'open') {
+            document.getElementById('open-eyebrow-text').textContent = state.practiceMode
+              ? '操作測試中（不寫入雲端）'
+              : (blackoutNow ? '暗盤保密預測中' : '開盤預測中');
             document.getElementById('btn-practice-wheel').classList.toggle('hidden', !state.practiceMode);
+            document.getElementById('btn-exit-practice').classList.toggle('hidden', !state.practiceMode);
             document.getElementById('open-lock-countdown').classList.toggle('hidden', state.practiceMode);
             document.getElementById('blackout-bet-banner').classList.toggle('hidden', !blackoutNow);
-            document.getElementById('early-arrived-box').classList.toggle('hidden', state.practiceMode);
-            scheduleRender({ bets: true, reports: true });
+            document.getElementById('early-arrived-box').classList.toggle('hidden', state.practiceMode || now.totalSec < sched.openSec);
+          } else if (activeView === 'locked' && awaitingSync) {
+            document.getElementById('report-step-hint').textContent = '正在同步今日開獎狀態，請稍候...';
           }
 
-          if (activeView === 'locked') {
-            syncSegGlider(document.getElementById('seg-prob'));
-            scheduleRender({ reports: true, probs: true });
-          }
+          scheduleRender({ bets: true, reports: true, probs: true });
+        }
+
+        if (state.lastBlackoutPeriod !== blackoutNow) {
+          state.lastBlackoutPeriod = blackoutNow;
+          renderTimePickers();
+          scheduleRender({ bets: true });
         }
 
         if (activeView === 'idle') {
@@ -4452,44 +5758,59 @@
           document.getElementById('btn-submit-bet').textContent = state.practiceMode ? '測試送出' : (state.editingBet ? '更新時間' : '送出預測');
 
           if (showTicket && myBet) {
-            document.getElementById('my-bet-seat-label').textContent = myBet.seat + ' 號 · ' + myBet.nickname + (state.practiceMode ? '（測試中）' : '（座號與暱稱已鎖定）');
+            document.getElementById('my-bet-seat-label').textContent = myBet.seat + ' 號 · ' + myBet.nickname;
             document.getElementById('my-bet-arrival').textContent = fmtSec(myBet.arrivalSec);
             document.getElementById('my-bet-class').textContent = fmtSec(myBet.classSec);
             var wu = Math.max(0, Number(myBet.classSec) - Number(myBet.arrivalSec));
             document.getElementById('my-bet-gap').textContent = wu === 0 ? '進門即開課' : ('課前準備 ' + fmtDurationSec(wu));
             var myM = null;
             if (!blackoutNow) {
-              var ticketMetrics = computeBetsOddsAndProb(state.betsToday, Math.max(sched.arrMinSec, now.totalSec), sched, null);
-              for (var ti = 0; ti < ticketMetrics.length; ti++) {
-                if (Number(ticketMetrics[ti].bet.seat) === Number(myBet.seat)) { myM = ticketMetrics[ti]; break; }
+              if (state.practiceMode) {
+                var pSim = state.betsToday.slice();
+                pSim.push({ seat: 999, nickname: myBet.nickname, arrivalSec: myBet.arrivalSec, classSec: myBet.classSec });
+                var pMetrics = computeBetsOddsAndProb(pSim, Math.max(sched.arrMinSec, now.totalSec), sched, null);
+                myM = pMetrics[pMetrics.length - 1] || null;
+              } else {
+                var ticketMetrics = computeBetsOddsAndProb(state.betsToday, Math.max(sched.arrMinSec, now.totalSec), sched, null);
+                for (var ti = 0; ti < ticketMetrics.length; ti++) {
+                  if (Number(ticketMetrics[ti].bet.seat) === Number(myBet.seat)) { myM = ticketMetrics[ti]; break; }
+                }
               }
             }
             document.getElementById('my-bet-odds').textContent = blackoutNow
-              ? '暗盤保密中 · 12:40 揭曉賠率'
-              : (myM ? ('賠率 ' + myM.odds.toFixed(2) + 'x · 勝率 ' + myM.comboProbPct.toFixed(1) + '%') : '賠率計算中');
+              ? '暗盤保密中 · 12:40 公開'
+              : (myM ? (myM.heatLabel + ' ' + myM.odds.toFixed(2) + 'x · 勝率 ' + myM.comboProbPct.toFixed(1) + '%') : '賠率計算中');
           }
         }
 
         var bets = state.betsToday;
         var countEl = document.getElementById('bets-list-count');
         var sentBar = document.getElementById('class-sentiment-bar');
+        var blackoutRosterCard = document.getElementById('blackout-roster-notice');
+        var toolbar = document.getElementById('bets-toolbar');
         var listEl = document.getElementById('bets-list');
+        if (!listEl) return;
 
         if (!bets.length) {
-          countEl.textContent = '0 / 38 人';
-          sentBar.classList.add('hidden');
-          listEl.innerHTML = '<div class="empty-cell">尚無同學預測</div>';
+          if (countEl) countEl.textContent = '已預測 0 / 38 人';
+          if (sentBar) sentBar.classList.add('hidden');
+          if (blackoutRosterCard) blackoutRosterCard.classList.add('hidden');
+          if (toolbar) toolbar.classList.add('hidden');
+          listEl.innerHTML = '<div class="empty-cell">目前還沒有同學送出預測</div>';
           return;
         }
 
-        countEl.textContent = bets.length + ' / 38 人' + (blackoutNow ? ' · 暗盤中' : '');
-        sentBar.classList.remove('hidden');
+        if (countEl) countEl.textContent = '已預測 ' + bets.length + ' / 38 人';
+        if (sentBar) sentBar.classList.toggle('hidden', blackoutNow);
+        if (blackoutRosterCard) blackoutRosterCard.classList.toggle('hidden', !blackoutNow);
+        if (toolbar) toolbar.classList.remove('hidden');
 
-        if (blackoutNow) {
-          document.getElementById('sent-avg-arr').textContent = '**:**:**';
-          document.getElementById('sent-avg-cls').textContent = '**:**:**';
-          document.getElementById('sent-range').textContent = '12:30–12:40 暗盤保密，封盤揭曉';
-        } else {
+        var sortSeg = document.getElementById('seg-bets-sort');
+        if (sortSeg) sortSeg.classList.toggle('hidden', blackoutNow);
+
+        var earliestEl = document.getElementById('sent-earliest-arr');
+        var latestEl = document.getElementById('sent-latest-arr');
+        if (!blackoutNow) {
           var sumA = 0, sumC = 0, minA = 999999, maxA = 0;
           for (var i = 0; i < bets.length; i++) {
             var a = Number(bets[i].arrivalSec);
@@ -4500,7 +5821,8 @@
           }
           document.getElementById('sent-avg-arr').textContent = fmtSec(Math.round(sumA / bets.length));
           document.getElementById('sent-avg-cls').textContent = fmtSec(Math.round(sumC / bets.length));
-          document.getElementById('sent-range').textContent = fmtSec(minA) + ' ～ ' + fmtSec(maxA);
+          if (earliestEl) earliestEl.textContent = fmtSec(minA);
+          if (latestEl) latestEl.textContent = fmtSec(maxA);
         }
 
         var metricMap = {};
@@ -4510,24 +5832,69 @@
         }
 
         var mySeat = (myBet && !state.practiceMode) ? Number(myBet.seat) : null;
-        listEl.innerHTML = bets.map(function (b) {
+        var q = String(state.betsQuery || '').trim().toLowerCase();
+        var viewBets = bets.filter(function (b) {
+          if (!q) return true;
+          return String(b.seat).indexOf(q) !== -1 || String(b.nickname || '').toLowerCase().indexOf(q) !== -1;
+        });
+
+        var effSort = blackoutNow ? 'seat' : state.betsSort;
+        if (effSort === 'arrival') {
+          viewBets.sort(function (a, b) { return a.arrivalSec - b.arrivalSec || a.seat - b.seat; });
+        } else if (effSort === 'odds') {
+          viewBets.sort(function (a, b) {
+            var oa = metricMap[Number(a.seat)] ? metricMap[Number(a.seat)].odds : 0;
+            var ob = metricMap[Number(b.seat)] ? metricMap[Number(b.seat)].odds : 0;
+            return ob - oa || a.seat - b.seat;
+          });
+        } else {
+          viewBets.sort(function (a, b) { return a.seat - b.seat; });
+        }
+
+        if (!viewBets.length) {
+          listEl.innerHTML = '<div class="empty-cell">找不到符合「' + esc(state.betsQuery) + '」的同學</div>';
+          return;
+        }
+
+        listEl.innerHTML = viewBets.map(function (b) {
           var isMe = mySeat !== null && Number(b.seat) === mySeat;
           var hideDetail = blackoutNow && !isMe;
-          var m = metricMap[Number(b.seat)];
-          var rightHtml = hideDetail
-            ? '<span class="mono shrink-0" style="font-size:12px;color:var(--ink-3);font-weight:700;">**:**:** → **:**:**</span>'
-            : '<div style="display:flex;align-items:center;gap:6px;" class="shrink-0">' +
-                (m ? ('<span class="odds-tag">' + m.odds.toFixed(2) + 'x</span>') : '') +
-                '<span class="mono" style="font-size:11.5px;font-weight:700;">' + fmtSec(b.arrivalSec) + ' → <span style="color:var(--signal);">' + fmtSec(b.classSec) + '</span></span>' +
-              '</div>';
 
-          return '<div class="row-item tnum ' + (isMe ? 'is-me' : '') + '">' +
-            '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
-              '<span class="mono shrink-0" style="width:26px;font-size:11.5px;font-weight:700;color:var(--ink-3);">' + b.seat + '號</span>' +
-              '<span class="truncate" style="font-weight:' + (isMe ? '800' : '600') + ';">' + esc(b.nickname) + '</span>' +
-              (isMe ? '<span class="me-chip">我</span>' : '') +
+          // Compact single-line check-in row for other classmates during dark-pool
+          if (hideDetail) {
+            return '<div class="bet-compact-row tnum">' +
+              '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+                '<span class="mono shrink-0" style="font-size:12px;font-weight:700;color:var(--ink-3);">' + b.seat + '號</span>' +
+                '<span class="truncate" style="font-weight:600;">' + esc(b.nickname) + '</span>' +
+              '</div>' +
+              '<span class="bet-submitted-tag shrink-0">已送出</span>' +
+            '</div>';
+          }
+
+          var m = metricMap[Number(b.seat)];
+          var wuSec = Math.max(0, Number(b.classSec) - Number(b.arrivalSec));
+          var gapLabel = wuSec === 0 ? '進門即上課' : ('準備 ' + fmtDurationSec(wuSec));
+
+          var topRightHtml = blackoutNow
+            ? '<span class="odds-tag shrink-0">僅自己可見</span>'
+            : (m ? ('<span class="odds-tag shrink-0">' + m.heatLabel + ' ' + m.odds.toFixed(2) + 'x</span>') : '');
+
+          var bottomHtml = '<div class="bet-row-metrics">' +
+            '<span class="bet-metric-pill">到教室 <strong>' + fmtSec(b.arrivalSec) + '</strong></span>' +
+            '<span class="bet-metric-pill is-class">上課 <strong>' + fmtSec(b.classSec) + '</strong></span>' +
+            '<span class="bet-gap-note">' + gapLabel + '</span>' +
+          '</div>';
+
+          return '<div class="bet-card-row tnum ' + (isMe ? 'is-me' : '') + '">' +
+            '<div class="bet-row-top">' +
+              '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+                '<span class="mono shrink-0" style="font-size:12px;font-weight:700;color:var(--ink-3);">' + b.seat + '號</span>' +
+                '<span class="truncate" style="font-weight:' + (isMe ? '800' : '700') + ';">' + esc(b.nickname) + '</span>' +
+                (isMe ? '<span class="me-chip">我</span>' : '') +
+              '</div>' +
+              topRightHtml +
             '</div>' +
-            rightHtml +
+            bottomHtml +
           '</div>';
         }).join('');
       }
@@ -4545,39 +5912,45 @@
         var vRst = hasVotedReport('resetSignal');
         var busy = state.submittingReport;
         var settledNow = Boolean(state.session && state.session.settled && !state.session.cancelled);
-
-        // Open-phase early arrival emergency consensus button
+        // Early arrival emergency consensus button
         var btnEarly = document.getElementById('btn-early-arrived');
         var lblEarly = document.getElementById('label-early-arrived');
         var earlyVoters = document.getElementById('early-arrived-voters');
         if (btnEarly && lblEarly) {
           btnEarly.disabled = busy || arrDone;
           btnEarly.className = vArr ? 'btn btn-signal-soft tnum' : 'btn btn-soft tnum';
-          btnEarly.style.height = '34px';
-          lblEarly.textContent = vArr ? ('撤回提早到班通報 (' + arrC + '/3)') : ('老師提早到了 (' + arrC + '/3)');
+          btnEarly.style.height = '32px';
+          btnEarly.style.fontSize = '11.5px';
+          lblEarly.textContent = vArr ? ('撤回通報 (' + arrC + '/3)') : ('提早到班通報 (' + arrC + '/3)');
         }
         if (earlyVoters) {
           var earlyLabels = getReportLabels('arrived');
           if (earlyLabels.length && !arrDone) {
-            earlyVoters.textContent = '已通報老師提早到：' + earlyLabels.join('、');
+            earlyVoters.textContent = '已通報提早到：' + earlyLabels.join('、');
             earlyVoters.classList.remove('hidden');
           } else {
             earlyVoters.classList.add('hidden');
           }
         }
 
-        // Idle-phase false-settlement undo bar (#4)
+        // Idle-phase false-settlement undo bar (#4) with real-name voter list
         var idleResetRow = document.getElementById('idle-reset-settled-row');
+        var idleResetTxt = document.getElementById('idle-reset-settled-text');
         var btnResetIdle = document.getElementById('btn-reset-settled-idle');
         var modalResetWrap = document.getElementById('modal-reset-settled-wrap');
+        var modalResetTxt = document.getElementById('modal-reset-settled-text');
         var btnResetModal = document.getElementById('btn-reset-settled-modal');
+        var rstVotersAll = getReportLabels('resetSignal');
+        var rstVoterSuffix = rstVotersAll.length ? ('（已申請：' + rstVotersAll.join('、') + '）') : '';
         if (idleResetRow && btnResetIdle) {
           idleResetRow.classList.toggle('hidden', !settledNow);
+          if (idleResetTxt) idleResetTxt.textContent = '誤按開獎？滿 3 人可撤銷' + rstVoterSuffix;
           btnResetIdle.disabled = busy;
           btnResetIdle.textContent = vRst ? ('撤回開獎撤銷 (' + rstC + '/3)') : ('撤銷誤開獎 (' + rstC + '/3)');
         }
         if (modalResetWrap && btnResetModal) {
           modalResetWrap.classList.toggle('hidden', !settledNow);
+          if (modalResetTxt) modalResetTxt.textContent = '誤按「開始上課」開獎？滿 3 人可撤銷結算' + rstVoterSuffix;
           btnResetModal.disabled = busy;
           btnResetModal.textContent = vRst ? ('撤回申請 (' + rstC + '/3)') : ('撤銷開獎 (' + rstC + '/3)');
         }
@@ -4698,6 +6071,32 @@
         var myBet = getMyBet();
         var mySeat = myBet ? Number(myBet.seat) : null;
 
+        // Phase 6: Pinned personal live rank summary above the scrollable list
+        var myRankBar = document.getElementById('my-live-rank-bar');
+        if (myRankBar) {
+          var myIdx = -1;
+          if (mySeat !== null) {
+            for (var mi2 = 0; mi2 < rows.length; mi2++) {
+              if (Number(rows[mi2].bet.seat) === mySeat) { myIdx = mi2; break; }
+            }
+          }
+          if (myIdx >= 0) {
+            var myR = rows[myIdx];
+            var myPrevRk = prevRankMap[String(myR.bet.seat)];
+            var myDeltaTxt = '';
+            if (myPrevRk && myPrevRk !== (myIdx + 1)) {
+              var md = myPrevRk - (myIdx + 1);
+              myDeltaTxt = md > 0 ? (' <span class="rank-delta up">↑' + md + '</span>') : (' <span class="rank-delta down">↓' + Math.abs(md) + '</span>');
+            }
+            myRankBar.innerHTML =
+              '<span>我的即時排名 <strong class="mono" style="color:var(--signal);">#' + (myIdx + 1) + '</strong> / ' + rows.length + myDeltaTxt + '</span>' +
+              '<span class="mono">賠率 ' + myR.odds.toFixed(2) + 'x · 勝率 <strong style="color:var(--signal);">' + myR.prob.toFixed(1) + '%</strong></span>';
+            myRankBar.classList.remove('hidden');
+          } else {
+            myRankBar.classList.add('hidden');
+          }
+        }
+
         el.innerHTML = rows.map(function (r, idx) {
           var isMe = mySeat !== null && Number(r.bet.seat) === mySeat;
           var pctStr = r.prob.toFixed(1) + '%';
@@ -4714,6 +6113,16 @@
           var predTimeStr = mode === 'arrival'
             ? fmtSec(r.bet.arrivalSec)
             : (mode === 'class' ? fmtSec(r.bet.classSec) : (fmtShortSec(r.bet.arrivalSec) + '→' + fmtShortSec(r.bet.classSec)));
+          var diffRefSec = mode === 'arrival'
+            ? Math.abs(Number(r.bet.arrivalSec) - now.totalSec)
+            : (mode === 'class'
+              ? Math.abs(Number(r.bet.classSec) - now.totalSec)
+              : (confirmedArr !== null
+                ? (Math.abs(Number(r.bet.arrivalSec) - confirmedArr) + Math.abs(Number(r.bet.classSec) - now.totalSec))
+                : (Math.abs(Number(r.bet.arrivalSec) - now.totalSec) + Math.abs(Number(r.bet.classSec) - now.totalSec))));
+          var timeSubStr = (mode === 'arrival' && confirmedArr !== null)
+            ? (predTimeStr + ' · 差' + fmtDurationSec(Math.abs(Number(r.bet.arrivalSec) - confirmedArr)))
+            : (predTimeStr + ' · 差' + fmtDurationSec(diffRefSec));
 
           return '<div class="prob-row tnum ' + (isMe ? 'is-me' : '') + '">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
@@ -4726,7 +6135,7 @@
               '</div>' +
               '<div style="display:flex;align-items:center;gap:6px;" class="shrink-0">' +
                 '<span class="odds-tag">' + r.odds.toFixed(2) + 'x</span>' +
-                '<span class="mono" style="font-size:11px;color:var(--ink-3);">' + predTimeStr + '</span>' +
+                '<span class="mono" style="font-size:11px;color:var(--ink-3);">' + timeSubStr + '</span>' +
                 '<span class="mono" style="width:48px;text-align:right;font-size:12.5px;font-weight:800;color:' + (idx === 0 ? 'var(--signal)' : 'var(--ink)') + ';">' + pctStr + '</span>' +
               '</div>' +
             '</div>' +
@@ -4740,54 +6149,112 @@
         var now = getTaipeiNow();
         var sched = getScheduleForDate(now.dateKey, now.weekday);
         var tab = state.lbTab;
-        var head = document.getElementById('leaderboard-head');
-        var body = document.getElementById('leaderboard-body');
+        var descEl = document.getElementById('lb-tab-desc');
+        var myCard = document.getElementById('lb-my-summary');
         var awards = document.getElementById('lb-fun-awards');
+        var listEl = document.getElementById('leaderboard-list');
         var myBet = getMyBet();
         var saved = loadSavedProfile();
         var mySeat = myBet ? Number(myBet.seat) : clampSeat(saved.seat);
         var list = Object.values(state.summary.leaderboard || {});
 
+        var tabDescriptions = {
+          all: '累積總積分：每次猜「到教室＋開課」的得分加總（分數越高越強）',
+          arrival: '只比「猜老師幾點到教室」的累積得分（分數越高越強）',
+          class: '只比「猜幾點開始上課」的累積得分（分數越高越強）',
+          today: '今天這一場的單場排名（誤差秒數越小越前面，同秒數比賠率）',
+          style: '分析全班的預測習慣：誰最神準、誰愛猜老師早到或遲到'
+        };
+        if (descEl) descEl.textContent = tabDescriptions[tab] || tabDescriptions.all;
+
         if (tab === 'today') {
           awards.classList.add('hidden');
-          head.innerHTML = '<tr><th style="width:30px;">#</th><th>座號</th><th>同學</th><th class="ta-r">賠率</th><th class="ta-r">相加差時</th><th class="ta-r">綜合積分</th></tr>';
 
           if (!state.session || !state.session.settled || state.session.cancelled) {
-            body.innerHTML = '<tr><td colspan="6" class="empty-cell">今日尚未開獎</td></tr>';
+            if (myCard) myCard.classList.add('hidden');
+            listEl.innerHTML = '<div class="empty-cell">今日尚未開獎，開獎後會立即顯示本場排名</div>';
             return;
           }
           if (!state.betsToday.length) {
-            body.innerHTML = '<tr><td colspan="6" class="empty-cell">今日無預測紀錄</td></tr>';
+            if (myCard) myCard.classList.add('hidden');
+            listEl.innerHTML = '<div class="empty-cell">今日無預測紀錄</div>';
             return;
           }
           var aS = getConfirmedArrSec();
           var cS = getConfirmedClsSec();
           var metrics = computeBetsOddsAndProb(state.betsToday, sched.closeSec, sched, aS);
           var rows = metrics.map(function (m) {
-            var diffSec = Math.abs(m.bet.arrivalSec - aS) + Math.abs(m.bet.classSec - cS);
-            var score = calcCombinedRoundScore(diffSec, m.odds);
-            return { seat: m.bet.seat, nickname: m.bet.nickname, odds: m.odds, diffSec: diffSec, score: score };
-          }).sort(function (x, y) { return y.score - x.score || x.diffSec - y.diffSec || x.seat - y.seat; });
+            var arrErr = Math.abs(m.bet.arrivalSec - aS);
+            var clsErr = Math.abs(m.bet.classSec - cS);
+            var diffSec = arrErr + clsErr;
+            return {
+              seat: m.bet.seat,
+              nickname: m.bet.nickname,
+              odds: m.odds,
+              arrErr: arrErr,
+              clsErr: clsErr,
+              diffSec: diffSec,
+              score: 0
+            };
+          }).sort(function (x, y) { return x.diffSec - y.diffSec || y.odds - x.odds || x.seat - y.seat; });
 
-          body.innerHTML = rows.map(function (r, idx) {
+          for (var tIdx = 0; tIdx < rows.length; tIdx++) {
+            rows[tIdx].score = calcCombinedRoundScore(rows[tIdx].diffSec, rows[tIdx].odds, tIdx);
+          }
+
+          var myTodayIdx = -1;
+          if (mySeat !== null) {
+            for (var ti = 0; ti < rows.length; ti++) {
+              if (Number(rows[ti].seat) === mySeat) { myTodayIdx = ti; break; }
+            }
+          }
+          if (myCard) {
+            if (myTodayIdx >= 0) {
+              var mt = rows[myTodayIdx];
+              myCard.innerHTML =
+                '<div>' +
+                  '<div style="font-size:11px;font-weight:700;color:var(--ink-2);">我的今日成績（' + mt.seat + '號 ' + esc(mt.nickname) + '）</div>' +
+                  '<div style="font-size:16px;font-weight:800;margin-top:2px;">第 <span class="mono" style="color:var(--signal);">' + (myTodayIdx + 1) + '</span> 名 <span style="font-size:12px;font-weight:600;color:var(--ink-2);">/ 共 ' + rows.length + ' 人</span></div>' +
+                  '<div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">總誤差 ' + fmtDurationSec(mt.diffSec) + ' · 賠率 ' + mt.odds.toFixed(2) + 'x</div>' +
+                '</div>' +
+                '<div class="lb-row-right">' +
+                  '<div class="lb-score-val is-top">' + mt.score + ' 分</div>' +
+                  '<div class="lb-score-unit">本場得分</div>' +
+                '</div>';
+              myCard.classList.remove('hidden');
+            } else {
+              myCard.classList.add('hidden');
+            }
+          }
+
+          listEl.innerHTML = rows.map(function (r, idx) {
             var isMe = mySeat !== null && Number(r.seat) === mySeat;
-            return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
-              '<td><span class="rk ' + (idx === 0 ? 'top-1' : (idx < 3 ? 'top' : '')) + '">' + (idx + 1) + '</span></td>' +
-              '<td class="mono" style="color:var(--ink-3);">' + r.seat + '號</td>' +
-              '<td style="font-weight:' + (isMe ? '800' : '600') + ';">' + esc(r.nickname) + (isMe ? '<span class="me-chip">我</span>' : '') + '</td>' +
-              '<td class="ta-r mono">' + r.odds.toFixed(2) + 'x</td>' +
-              '<td class="ta-r mono">' + fmtDurationSec(r.diffSec) + '</td>' +
-              '<td class="ta-r mono" style="font-weight:800;color:' + (idx === 0 ? 'var(--signal)' : 'var(--ink)') + ';">' + r.score + '</td>' +
-            '</tr>';
+            return '<div class="lb-row ' + (isMe ? 'is-me' : '') + '">' +
+              '<div class="lb-row-left">' +
+                '<span class="rk shrink-0 ' + (idx === 0 ? 'top-1' : (idx < 3 ? 'top' : '')) + '">' + (idx + 1) + '</span>' +
+                '<div class="lb-row-info">' +
+                  '<div class="lb-row-name">' +
+                    '<span class="mono" style="font-size:12px;color:var(--ink-3);">' + r.seat + '號</span>' +
+                    '<span style="font-weight:' + (isMe ? '800' : '700') + ';">' + esc(r.nickname) + '</span>' +
+                    (isMe ? '<span class="me-chip">我</span>' : '') +
+                  '</div>' +
+                  '<div class="lb-row-sub">到班差 ' + fmtDurationSec(r.arrErr) + ' · 開課差 ' + fmtDurationSec(r.clsErr) + ' · 賠率 ' + r.odds.toFixed(2) + 'x</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lb-row-right">' +
+                '<div class="lb-score-val ' + (idx === 0 ? 'is-top' : '') + '">' + r.score + ' 分</div>' +
+                '<div class="lb-score-unit">本場得分</div>' +
+              '</div>' +
+            '</div>';
           }).join('');
           return;
         }
 
         if (tab === 'style') {
-          head.innerHTML = '<tr><th>座號</th><th>同學</th><th>風格</th><th class="ta-r">到班偏差</th><th class="ta-r">連進前五</th></tr>';
+          if (myCard) myCard.classList.add('hidden');
           if (!list.length) {
             awards.classList.add('hidden');
-            body.innerHTML = '<tr><td colspan="5" class="empty-cell">累積開獎後自動分析</td></tr>';
+            listEl.innerHTML = '<div class="empty-cell">累積開獎紀錄後，這裡會自動分析全班的預測風格</div>';
             return;
           }
           var enriched = list.map(function (u) {
@@ -4796,11 +6263,11 @@
             var biasSec = u.arrBiasSec !== undefined ? Number(u.arrBiasSec) : Math.round((Number(u.arrBias) || 0) * 60);
             var avgDiffSec = Math.round(totalDiff / g);
             var avgBiasSec = Math.round(biasSec / g);
-            var title = '穩健派';
-            if (avgDiffSec <= 150) title = '精準預言';
-            else if (avgBiasSec <= -150) title = '極度樂觀';
-            else if (avgBiasSec >= 150) title = '極度悲觀';
-            else if (avgDiffSec >= 600) title = '隨緣猜測';
+            var title = '穩健保守派';
+            if (avgDiffSec <= 150) title = '神準預言家';
+            else if (avgBiasSec <= -150) title = '樂觀派（愛猜早到）';
+            else if (avgBiasSec >= 150) title = '悲觀派（愛猜晚到）';
+            else if (avgDiffSec >= 600) title = '隨緣憑感覺';
             return mergeObj(u, { avgDiffSec: avgDiffSec, avgBiasSec: avgBiasSec, title: title });
           });
 
@@ -4811,34 +6278,52 @@
 
           awards.classList.remove('hidden');
           awards.innerHTML =
-            '<div class="kpi-cell"><span class="kpi-k">神準王</span><span class="kpi-v" style="font-size:14px;">' + sharp.seat + '號 ' + esc(sharp.nickname) + '</span><span class="kpi-s">均差 ' + fmtDurationSec(sharp.avgDiffSec) + '</span></div>' +
-            '<div class="kpi-cell"><span class="kpi-k">班級反指標</span><span class="kpi-v" style="font-size:14px;">' + jinx.seat + '號 ' + esc(jinx.nickname) + '</span><span class="kpi-s">均差 ' + fmtDurationSec(jinx.avgDiffSec) + '</span></div>' +
-            '<div class="kpi-cell"><span class="kpi-k">最樂觀（偏早）</span><span class="kpi-v" style="font-size:14px;">' + opti.seat + '號 ' + esc(opti.nickname) + '</span><span class="kpi-s">' + (opti.avgBiasSec <= 0 ? ('早 ' + fmtDurationSec(Math.abs(opti.avgBiasSec))) : '均衡') + '</span></div>' +
-            '<div class="kpi-cell"><span class="kpi-k">最悲觀（偏晚）</span><span class="kpi-v" style="font-size:14px;">' + pess.seat + '號 ' + esc(pess.nickname) + '</span><span class="kpi-s">' + (pess.avgBiasSec > 0 ? ('晚 ' + fmtDurationSec(pess.avgBiasSec)) : '均衡') + '</span></div>';
+            '<div class="kpi-cell"><span class="kpi-k">神準王（誤差最小）</span><span class="kpi-v" style="font-size:14px;">' + sharp.seat + '號 ' + esc(sharp.nickname) + '</span><span class="kpi-s">平均只差 ' + fmtDurationSec(sharp.avgDiffSec) + '</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-k">班級反指標（誤差最大）</span><span class="kpi-v" style="font-size:14px;">' + jinx.seat + '號 ' + esc(jinx.nickname) + '</span><span class="kpi-s">平均誤差 ' + fmtDurationSec(jinx.avgDiffSec) + '</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-k">最樂觀（愛猜早到）</span><span class="kpi-v" style="font-size:14px;">' + opti.seat + '號 ' + esc(opti.nickname) + '</span><span class="kpi-s">' + (opti.avgBiasSec < 0 ? ('平均猜早 ' + fmtDurationSec(Math.abs(opti.avgBiasSec))) : '預測很均衡') + '</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-k">最悲觀（愛猜晚到）</span><span class="kpi-v" style="font-size:14px;">' + pess.seat + '號 ' + esc(pess.nickname) + '</span><span class="kpi-s">' + (pess.avgBiasSec > 0 ? ('平均猜晚 ' + fmtDurationSec(pess.avgBiasSec)) : '預測很均衡') + '</span></div>';
 
           enriched.sort(function (a, b) { return a.avgDiffSec - b.avgDiffSec || a.seat - b.seat; });
-          body.innerHTML = enriched.map(function (u) {
+          listEl.innerHTML = enriched.map(function (u, idx) {
             var isMe = mySeat !== null && Number(u.seat) === mySeat;
-            var biasStr = u.avgBiasSec === 0 ? '準點' : (u.avgBiasSec < 0 ? ('早 ' + fmtDurationSec(Math.abs(u.avgBiasSec))) : ('晚 ' + fmtDurationSec(u.avgBiasSec)));
-            return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
-              '<td class="mono" style="color:var(--ink-3);">' + u.seat + '號</td>' +
-              '<td style="font-weight:' + (isMe ? '800' : '600') + ';">' + esc(u.nickname) + (isMe ? '<span class="me-chip">我</span>' : '') + '</td>' +
-              '<td><span class="badge ' + (u.title === '精準預言' ? 'ok' : (u.title === '隨緣猜測' ? 'sig' : '')) + '">' + u.title + '</span></td>' +
-              '<td class="ta-r mono">' + biasStr + '</td>' +
-              '<td class="ta-r mono" style="font-weight:700;">' + (Number(u.top5Streak) || 0) + ' 連</td>' +
-            '</tr>';
+            var biasStr = u.avgBiasSec === 0
+              ? '預測超準點（偏差 0 秒）'
+              : (u.avgBiasSec < 0
+                ? ('習慣猜得比實際早 ' + fmtDurationSec(Math.abs(u.avgBiasSec)))
+                : ('習慣猜得比實際晚 ' + fmtDurationSec(u.avgBiasSec)));
+            var streakStr = (Number(u.top5Streak) || 0) > 0 ? (' · 連續 ' + u.top5Streak + ' 場前五名') : '';
+            var badgeCls = u.title === '神準預言家' ? 'ok' : (u.title === '隨緣憑感覺' ? 'sig' : '');
+            return '<div class="lb-row ' + (isMe ? 'is-me' : '') + '">' +
+              '<div class="lb-row-left">' +
+                '<span class="rk shrink-0 ' + (idx === 0 ? 'top-1' : (idx < 3 ? 'top' : '')) + '">' + (idx + 1) + '</span>' +
+                '<div class="lb-row-info">' +
+                  '<div class="lb-row-name">' +
+                    '<span class="mono" style="font-size:12px;color:var(--ink-3);">' + u.seat + '號</span>' +
+                    '<span style="font-weight:' + (isMe ? '800' : '700') + ';">' + esc(u.nickname) + '</span>' +
+                    (isMe ? '<span class="me-chip">我</span>' : '') +
+                    '<span class="badge ' + badgeCls + '">' + u.title + '</span>' +
+                  '</div>' +
+                  '<div class="lb-row-sub">' + biasStr + streakStr + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lb-row-right">' +
+                '<div class="lb-score-val ' + (idx === 0 ? 'is-top' : '') + '">' + fmtDurationSec(u.avgDiffSec) + '</div>' +
+                '<div class="lb-score-unit">每場平均誤差</div>' +
+              '</div>' +
+            '</div>';
           }).join('');
           return;
         }
 
         awards.classList.add('hidden');
-        head.innerHTML = '<tr><th style="width:30px;">#</th><th>座號</th><th>同學</th><th class="ta-r">場次</th><th class="ta-r">均差 / 均賠</th><th class="ta-r">綜合積分</th></tr>';
 
         if (!list.length) {
-          body.innerHTML = '<tr><td colspan="6" class="empty-cell">尚無排行榜紀錄</td></tr>';
+          if (myCard) myCard.classList.add('hidden');
+          listEl.innerHTML = '<div class="empty-cell">尚無排行榜紀錄，完成一場開獎後就會自動計分</div>';
           return;
         }
 
+        var scoreUnitLabel = tab === 'arrival' ? '猜到教室積分' : (tab === 'class' ? '猜開課積分' : '累積總積分');
         var scored = list.map(function (u) {
           var g = Math.max(1, Number(u.games) || 1);
           var cScore = u.comboScore !== undefined ? Number(u.comboScore) : (Number(u.allScore) || 0);
@@ -4847,20 +6332,54 @@
           var avgDiffSec = tab === 'arrival'
             ? Math.round(((Number(u.arrErr) || 0) * 60) / g)
             : (tab === 'class' ? Math.round(((Number(u.clsErr) || 0) * 60) / g) : Math.round(totalDiffSec / g));
-          var avgOdds = u.oddsSum !== undefined ? (Number(u.oddsSum) / g) : 2.20;
+          var avgOdds = u.oddsSum !== undefined ? (Number(u.oddsSum) / g) : DEFAULT_ODDS;
           return mergeObj(u, { score: Math.round(score), avgDiffSec: avgDiffSec, avgOdds: avgOdds });
         }).sort(function (a, b) { return b.score - a.score || a.avgDiffSec - b.avgDiffSec || a.seat - b.seat; });
 
-        body.innerHTML = scored.map(function (u, idx) {
+        var myIdx = -1;
+        if (mySeat !== null) {
+          for (var mi = 0; mi < scored.length; mi++) {
+            if (Number(scored[mi].seat) === mySeat) { myIdx = mi; break; }
+          }
+        }
+        if (myCard) {
+          if (myIdx >= 0) {
+            var me = scored[myIdx];
+            myCard.innerHTML =
+              '<div>' +
+                '<div style="font-size:11px;font-weight:700;color:var(--ink-2);">我的目前戰績（' + me.seat + '號 ' + esc(me.nickname) + '）</div>' +
+                '<div style="font-size:16px;font-weight:800;margin-top:2px;">第 <span class="mono" style="color:var(--signal);">' + (myIdx + 1) + '</span> 名 <span style="font-size:12px;font-weight:600;color:var(--ink-2);">/ 共 ' + scored.length + ' 人</span></div>' +
+                '<div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">已玩 ' + me.games + ' 場 · 平均誤差 ' + fmtDurationSec(me.avgDiffSec) + '</div>' +
+              '</div>' +
+              '<div class="lb-row-right">' +
+                '<div class="lb-score-val is-top">' + me.score + ' 分</div>' +
+                '<div class="lb-score-unit">' + scoreUnitLabel + '</div>' +
+              '</div>';
+            myCard.classList.remove('hidden');
+          } else {
+            myCard.classList.add('hidden');
+          }
+        }
+
+        listEl.innerHTML = scored.map(function (u, idx) {
           var isMe = mySeat !== null && Number(u.seat) === mySeat;
-          return '<tr class="' + (isMe ? 'is-me' : '') + '">' +
-            '<td><span class="rk ' + (idx === 0 ? 'top-1' : (idx < 3 ? 'top' : '')) + '">' + (idx + 1) + '</span></td>' +
-            '<td class="mono" style="color:var(--ink-3);">' + u.seat + '號</td>' +
-            '<td style="font-weight:' + (isMe ? '800' : '600') + ';">' + esc(u.nickname) + (isMe ? '<span class="me-chip">我</span>' : '') + '</td>' +
-            '<td class="ta-r mono" style="color:var(--ink-2);">' + u.games + '</td>' +
-            '<td class="ta-r mono">' + fmtDurationSec(u.avgDiffSec) + ' · ' + u.avgOdds.toFixed(2) + 'x</td>' +
-            '<td class="ta-r mono" style="font-weight:800;color:' + (idx === 0 ? 'var(--signal)' : 'var(--ink)') + ';">' + u.score + '</td>' +
-          '</tr>';
+          return '<div class="lb-row ' + (isMe ? 'is-me' : '') + '">' +
+            '<div class="lb-row-left">' +
+              '<span class="rk shrink-0 ' + (idx === 0 ? 'top-1' : (idx < 3 ? 'top' : '')) + '">' + (idx + 1) + '</span>' +
+              '<div class="lb-row-info">' +
+                '<div class="lb-row-name">' +
+                  '<span class="mono" style="font-size:12px;color:var(--ink-3);">' + u.seat + '號</span>' +
+                  '<span style="font-weight:' + (isMe ? '800' : '700') + ';">' + esc(u.nickname) + '</span>' +
+                  (isMe ? '<span class="me-chip">我</span>' : '') +
+                '</div>' +
+                '<div class="lb-row-sub">玩過 ' + u.games + ' 場 · 平均誤差 ' + fmtDurationSec(u.avgDiffSec) + ' · 平均賠率 ' + u.avgOdds.toFixed(2) + 'x</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lb-row-right">' +
+              '<div class="lb-score-val ' + (idx === 0 ? 'is-top' : '') + '">' + u.score + ' 分</div>' +
+              '<div class="lb-score-unit">' + scoreUnitLabel + '</div>' +
+            '</div>' +
+          '</div>';
         }).join('');
       }
 
@@ -4889,6 +6408,14 @@
         var ctx = canvas.getContext('2d');
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
+
+        var isDark = state.effectiveTheme === 'dark';
+        var cInk = isDark ? '#f3f4f8' : '#141416';
+        var cInk2 = isDark ? '#b4b7c5' : '#52525a';
+        var cInk3 = isDark ? '#838699' : '#8a8a93';
+        var cSig = isDark ? '#f05242' : '#e03e2d';
+        var cGrid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,17,20,0.06)';
+        var cDotBg = isDark ? '#191a21' : '#ffffff';
 
         chartHitPoints = [];
         var scaleBadge = document.getElementById('chart-scale-badge');
@@ -4926,12 +6453,12 @@
 
         // Top legend
         ctx.font = 'bold 11px -apple-system, sans-serif';
-        ctx.fillStyle = '#141416';
+        ctx.fillStyle = cInk;
         ctx.beginPath(); ctx.arc(w - 134, 9, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#52525a'; ctx.fillText('到教室', w - 125, 13);
-        ctx.fillStyle = '#e03e2d';
+        ctx.fillStyle = cInk2; ctx.fillText('到教室', w - 125, 13);
+        ctx.fillStyle = cSig;
         ctx.beginPath(); ctx.arc(w - 68, 9, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#52525a'; ctx.fillText('開始上課', w - 59, 13);
+        ctx.fillStyle = cInk2; ctx.fillText('開始上課', w - 59, 13);
 
         var padL = 46, padR = 14, padT = 26, padB = 26;
         var plotW = w - padL - padR;
@@ -4944,10 +6471,10 @@
         for (var yTick = minY; yTick <= maxY + 1; yTick += stepSec) {
           var y = yOf(yTick);
           if (y < padT - 4 || y > padT + plotH + 4) continue;
-          ctx.strokeStyle = 'rgba(17,17,20,0.06)';
+          ctx.strokeStyle = cGrid;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-          ctx.fillStyle = '#8a8a93';
+          ctx.fillStyle = cInk3;
           ctx.fillText(fmtShortSec(yTick), padL - 6, y + 3);
         }
 
@@ -4956,7 +6483,7 @@
           var yBase = yOf(sched.baselineSec);
           ctx.save();
           ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = 'rgba(224,62,45,0.34)';
+          ctx.strokeStyle = isDark ? 'rgba(240,82,66,0.45)' : 'rgba(224,62,45,0.34)';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(padL, yBase); ctx.lineTo(w - padR, yBase); ctx.stroke();
           ctx.restore();
@@ -4975,7 +6502,7 @@
           ctx.lineTo(xOf(c0), yOf(toSec(recent[c0].c, sched.defaultClsSec)));
         }
         ctx.closePath();
-        ctx.fillStyle = 'rgba(224,62,45,0.06)';
+        ctx.fillStyle = isDark ? 'rgba(240,82,66,0.12)' : 'rgba(224,62,45,0.06)';
         ctx.fill();
 
         function drawSeries(key, color, fallback) {
@@ -4992,7 +6519,7 @@
           for (var j = 0; j < n; j++) {
             var px = xOf(j), py = yOf(toSec(recent[j][key], fallback));
             var isHover = j === hoverIdx;
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = cDotBg;
             ctx.beginPath(); ctx.arc(px, py, isHover ? 5.2 : 3.5, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = color;
             ctx.lineWidth = isHover ? 2.6 : 2;
@@ -5000,12 +6527,12 @@
           }
         }
 
-        drawSeries('a', '#141416', sched.defaultArrSec);
-        drawSeries('c', '#e03e2d', sched.defaultClsSec);
+        drawSeries('a', cInk, sched.defaultArrSec);
+        drawSeries('c', cSig, sched.defaultClsSec);
 
         // X labels + hit points
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#8a8a93';
+        ctx.fillStyle = cInk3;
         ctx.font = '600 10px ui-monospace, monospace';
         var stepX = Math.max(1, Math.ceil(n / 6));
         for (var k = 0; k < n; k++) {
@@ -5021,7 +6548,7 @@
           var hp = chartHitPoints[hoverIdx];
           ctx.save();
           ctx.setLineDash([3, 3]);
-          ctx.strokeStyle = 'rgba(20,20,22,0.35)';
+          ctx.strokeStyle = isDark ? 'rgba(243,244,248,0.35)' : 'rgba(20,20,22,0.35)';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(hp.x, padT); ctx.lineTo(hp.x, padT + plotH); ctx.stroke();
           ctx.restore();
@@ -5031,9 +6558,9 @@
           ctx.font = 'bold 10px ui-monospace, monospace';
           var tw = ctx.measureText(tipTxt).width + 14;
           var tx = Math.max(padL, Math.min(w - padR - tw, hp.x - tw / 2));
-          ctx.fillStyle = 'rgba(20, 20, 24, 0.90)';
+          ctx.fillStyle = isDark ? 'rgba(243, 244, 248, 0.94)' : 'rgba(20, 20, 24, 0.90)';
           ctx.fillRect(tx, 2, tw, 18);
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = isDark ? '#141416' : '#ffffff';
           ctx.textAlign = 'left';
           ctx.fillText(tipTxt, tx + 7, 14);
         }
@@ -5051,6 +6578,13 @@
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
 
+        var isDark = state.effectiveTheme === 'dark';
+        var cInk = isDark ? '#f3f4f8' : '#141416';
+        var cInk2 = isDark ? '#b4b7c5' : '#52525a';
+        var cInk3 = isDark ? '#838699' : '#8a8a93';
+        var cSig = isDark ? '#f05242' : '#e03e2d';
+        var cGrid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,17,20,0.06)';
+
         var maxVal = 2;
         for (var m = 0; m < wkStats.length; m++) {
           if (wkStats[m].avgLateMin > maxVal) maxVal = wkStats[m].avgLateMin;
@@ -5061,10 +6595,10 @@
         if (scaleBadge) scaleBadge.textContent = '比例尺 0–' + maxMin + ' 分';
 
         ctx.font = 'bold 11px -apple-system, sans-serif';
-        ctx.fillStyle = '#141416'; ctx.fillRect(w - 168, 4, 9, 9);
-        ctx.fillStyle = '#52525a'; ctx.fillText('平均遲到', w - 155, 12);
-        ctx.fillStyle = '#e03e2d'; ctx.fillRect(w - 94, 4, 9, 9);
-        ctx.fillStyle = '#52525a'; ctx.fillText('平均課前準備', w - 81, 12);
+        ctx.fillStyle = cInk; ctx.fillRect(w - 168, 4, 9, 9);
+        ctx.fillStyle = cInk2; ctx.fillText('平均遲到', w - 155, 12);
+        ctx.fillStyle = cSig; ctx.fillRect(w - 94, 4, 9, 9);
+        ctx.fillStyle = cInk2; ctx.fillText('平均課前準備', w - 81, 12);
 
         var padL = 38, padR = 12, padT = 26, padB = 26;
         var plotW = w - padL - padR, plotH = h - padT - padB;
@@ -5074,9 +6608,9 @@
         for (var i = 0; i <= 4; i++) {
           var v = Math.round((maxMin / 4) * i * 10) / 10;
           var y = padT + (1 - v / maxMin) * plotH;
-          ctx.strokeStyle = 'rgba(17,17,20,0.06)';
+          ctx.strokeStyle = cGrid;
           ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-          ctx.fillStyle = '#8a8a93';
+          ctx.fillStyle = cInk3;
           ctx.fillText(v + 'm', padL - 5, y + 3);
         }
 
@@ -5086,9 +6620,9 @@
           var s = wkStats[k], cx = padL + gW * (k + 0.5);
           var h1 = (s.avgLateMin / maxMin) * plotH;
           var h2 = (s.avgWuMin / maxMin) * plotH;
-          ctx.fillStyle = '#141416'; ctx.fillRect(cx - barW - 3, padT + plotH - h1, barW, h1);
-          ctx.fillStyle = '#e03e2d'; ctx.fillRect(cx + 3, padT + plotH - h2, barW, h2);
-          ctx.fillStyle = '#141416'; ctx.font = 'bold 11.5px -apple-system, sans-serif';
+          ctx.fillStyle = cInk; ctx.fillRect(cx - barW - 3, padT + plotH - h1, barW, h1);
+          ctx.fillStyle = cSig; ctx.fillRect(cx + 3, padT + plotH - h2, barW, h2);
+          ctx.fillStyle = cInk; ctx.font = 'bold 11.5px -apple-system, sans-serif';
           ctx.fillText(s.label, cx, h - 8);
         }
       }
@@ -5255,13 +6789,17 @@
             var wu = Math.max(0, cS - aS);
             var wk = WEEKDAY_ZH[Number(h.w)] ? WEEKDAY_ZH[Number(h.w)].replace('星期', '') : '';
             var winTag = h.t ? ('<span class="truncate" style="font-weight:700;max-width:110px;font-size:11.5px;">#1 ' + esc(h.t) + '</span>') : '';
-            return '<div class="row-item" style="padding:8px 4px;">' +
-              '<div style="display:flex;align-items:center;gap:6px;font-size:11.5px;flex-wrap:wrap;">' +
-                '<span class="mono" style="font-weight:700;color:var(--ink-2);">' + esc(h.l || '') + (wk ? ('(' + wk + ')') : '') + '</span>' +
-                '<span class="mono" style="font-weight:700;">' + fmtSec(aS) + '</span>' +
-                '<span style="color:var(--ink-3);">→</span>' +
-                '<span class="mono" style="color:var(--signal);font-weight:700;">' + fmtSec(cS) + '</span>' +
-                '<span style="color:var(--ink-3);">課前準備 ' + fmtDurationSec(wu) + '</span>' +
+            var punishLine = h.p ? ('<div style="font-size:11px;color:var(--signal-dark);font-weight:600;margin-top:2px;">轉盤：' + esc(h.p) + '</div>') : '';
+            return '<div class="row-item" style="padding:8px 4px;align-items:flex-start;">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="display:flex;align-items:center;gap:6px;font-size:11.5px;flex-wrap:wrap;">' +
+                  '<span class="mono" style="font-weight:700;color:var(--ink-2);">' + esc(h.l || '') + (wk ? ('(' + wk + ')') : '') + '</span>' +
+                  '<span class="mono" style="font-weight:700;">' + fmtSec(aS) + '</span>' +
+                  '<span style="color:var(--ink-3);">→</span>' +
+                  '<span class="mono" style="color:var(--signal);font-weight:700;">' + fmtSec(cS) + '</span>' +
+                  '<span style="color:var(--ink-3);">課前準備 ' + fmtDurationSec(wu) + '</span>' +
+                '</div>' +
+                punishLine +
               '</div>' + winTag + '</div>';
           }).join('');
         } else {
@@ -5325,109 +6863,20 @@
           })(lbBtns[i]);
         }
 
-        var chBtns = document.querySelectorAll('.chart-tab');
-        for (var c = 0; c < chBtns.length; c++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              state.chartTab = btn.getAttribute('data-chart') || 'ALL';
-              chartHoverIdx = -1;
-              for (var j = 0; j < chBtns.length; j++) chBtns[j].classList.toggle('active', chBtns[j] === btn);
-              syncSegGlider(document.getElementById('seg-chart'));
-              scheduleRender({ chart: true });
-            });
-          })(chBtns[c]);
-        }
-
-        var mdBtns = document.querySelectorAll('.chart-mode-btn');
-        for (var m = 0; m < mdBtns.length; m++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              state.chartMode = btn.getAttribute('data-chart-mode') || 'line';
-              chartHoverIdx = -1;
-              for (var j = 0; j < mdBtns.length; j++) mdBtns[j].classList.toggle('active', mdBtns[j] === btn);
-              syncSegGlider(document.getElementById('seg-mode'));
-              scheduleRender({ chart: true });
-            });
-          })(mdBtns[m]);
-        }
-
-        var instBtns = document.querySelectorAll('.inst-tab');
-        for (var t = 0; t < instBtns.length; t++) {
-          (function (btn) {
-            btn.addEventListener('click', function () { renderInstallGuide(btn.getAttribute('data-inst-tab') || 'ios'); });
-          })(instBtns[t]);
-        }
-
-        document.getElementById('btn-open-install').addEventListener('click', triggerNativeInstall);
-        document.getElementById('btn-native-install').addEventListener('click', triggerNativeInstall);
-        document.getElementById('btn-close-install').addEventListener('click', closeAllModals);
-        document.getElementById('btn-close-install-2').addEventListener('click', closeAllModals);
-        document.getElementById('install-modal').addEventListener('click', function (e) { if (e.target && e.target.id === 'install-modal') closeAllModals(); });
-
-        document.getElementById('btn-open-rules').addEventListener('click', function () {
-          document.getElementById('rules-modal').classList.remove('hidden');
-          syncModalLock();
-        });
-        document.getElementById('btn-replay-tour').addEventListener('click', function () {
-          closeAllModals();
-          openOnboardingTour();
-        });
-        document.getElementById('btn-close-rules').addEventListener('click', closeAllModals);
-        document.getElementById('btn-close-rules-2').addEventListener('click', closeAllModals);
-        document.getElementById('rules-modal').addEventListener('click', function (e) { if (e.target && e.target.id === 'rules-modal') closeAllModals(); });
-
-        document.getElementById('btn-cloud-status').addEventListener('click', function () {
-          renderDiag();
-          document.getElementById('diag-modal').classList.remove('hidden');
-          syncModalLock();
-        });
-        document.getElementById('btn-close-diag').addEventListener('click', closeAllModals);
-        document.getElementById('btn-close-diag-2').addEventListener('click', closeAllModals);
-        document.getElementById('btn-reconnect').addEventListener('click', function () { connectCloud(); toast('正在重新連線...', 'info'); });
-        document.getElementById('diag-modal').addEventListener('click', function (e) { if (e.target && e.target.id === 'diag-modal') closeAllModals(); });
-
-        document.getElementById('btn-close-modal').addEventListener('click', closeSettlementModal);
-        document.getElementById('btn-close-modal-x').addEventListener('click', closeSettlementModal);
-        document.getElementById('settlement-modal').addEventListener('click', function (e) { if (e.target && e.target.id === 'settlement-modal') closeSettlementModal(); });
-
-        document.getElementById('btn-dismiss-inapp').addEventListener('click', function () {
-          document.getElementById('inapp-browser-banner').classList.add('hidden');
-        });
-
-        // Interactive hover/touch inspection on dynamic-scale trend chart (#6)
-        var statsCanvas = document.getElementById('statsChart');
-        if (statsCanvas) {
-          var inspectChartAt = function (clientX) {
-            if (state.chartMode !== 'line' || !chartHitPoints.length) return;
-            var rect = statsCanvas.getBoundingClientRect();
-            if (!rect || rect.width <= 0) return;
-            var relX = clientX - rect.left;
-            var bestIdx = 0;
-            var bestDist = Infinity;
-            for (var hi = 0; hi < chartHitPoints.length; hi++) {
-              var dist = Math.abs(chartHitPoints[hi].x - relX);
-              if (dist < bestDist) { bestDist = dist; bestIdx = hi; }
-            }
-            if (bestIdx !== chartHoverIdx) {
-              chartHoverIdx = bestIdx;
-              scheduleRender({ chart: true });
-            }
-          };
-          statsCanvas.addEventListener('mousemove', function (e) { inspectChartAt(e.clientX); });
-          statsCanvas.addEventListener('touchstart', function (e) {
-            if (e.touches && e.touches.length) inspectChartAt(e.touches[0].clientX);
-          }, { passive: true });
-          statsCanvas.addEventListener('touchmove', function (e) {
-            if (e.touches && e.touches.length) inspectChartAt(e.touches[0].clientX);
-          }, { passive: true });
-          statsCanvas.addEventListener('mouseleave', function () {
-            if (chartHoverIdx !== -1) { chartHoverIdx = -1; scheduleRender({ chart: true }); }
+        var btnLbHelp = document.getElementById('btn-toggle-lb-help');
+        var lbFormulaBox = document.getElementById('lb-formula-box');
+        if (btnLbHelp && lbFormulaBox) {
+          btnLbHelp.addEventListener('click', function () {
+            var opening = lbFormulaBox.classList.contains('hidden');
+            lbFormulaBox.classList.toggle('hidden', !opening);
+            btnLbHelp.textContent = opening ? '收起說明 ▴' : '計分說明 ▾';
           });
         }
 
         // Push Notifications (#17)
         var notifyModal = document.getElementById('notify-modal');
         document.getElementById('btn-open-notify').addEventListener('click', function () {
+          rememberFocusForModal();
           updateNotifyUI();
           notifyModal.classList.remove('hidden');
           syncModalLock();
@@ -5463,34 +6912,159 @@
           })(notifyCheckPairs[nci]);
         }
 
-        // First-Time Onboarding Tour (#16) — Click + Mobile Swipe Support
+        // Phase 6: Theme Toggle, Panic Blackout & Live Bets Search/Sort
+        var themeBtn = document.getElementById('btn-toggle-theme');
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+        // Phase 6: Theme Toggle & Live Bets Search/Sort
+        var themeBtn = document.getElementById('btn-toggle-theme');
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+        // Chart Tabs, Modes & Interactive Scrubbing
+        var chartTabs = document.querySelectorAll('.chart-tab');
+        for (var ct = 0; ct < chartTabs.length; ct++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              state.chartTab = btn.getAttribute('data-chart') || 'ALL';
+              chartHoverIdx = -1;
+              for (var j = 0; j < chartTabs.length; j++) chartTabs[j].classList.toggle('active', chartTabs[j] === btn);
+              syncSegGlider(document.getElementById('seg-chart'));
+              scheduleRender({ chart: true });
+            });
+          })(chartTabs[ct]);
+        }
+
+        var chartModeBtns = document.querySelectorAll('.chart-mode-btn');
+        for (var cm = 0; cm < chartModeBtns.length; cm++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              state.chartMode = btn.getAttribute('data-chart-mode') || 'line';
+              chartHoverIdx = -1;
+              for (var j = 0; j < chartModeBtns.length; j++) chartModeBtns[j].classList.toggle('active', chartModeBtns[j] === btn);
+              syncSegGlider(document.getElementById('seg-mode'));
+              scheduleRender({ chart: true });
+            });
+          })(chartModeBtns[cm]);
+        }
+
+        var statsCv = document.getElementById('statsChart');
+        if (statsCv) {
+          var updateChartHover = function (clientX) {
+            if (state.chartMode !== 'line' || !chartHitPoints.length) return;
+            var rect = statsCv.getBoundingClientRect();
+            if (!rect || rect.width <= 0) return;
+            var x = clientX - rect.left;
+            var bestIdx = 0;
+            var bestDist = Infinity;
+            for (var i = 0; i < chartHitPoints.length; i++) {
+              var d = Math.abs(chartHitPoints[i].x - x);
+              if (d < bestDist) { bestDist = d; bestIdx = i; }
+            }
+            if (chartHoverIdx !== bestIdx) {
+              chartHoverIdx = bestIdx;
+              scheduleRender({ chart: true });
+            }
+          };
+          statsCv.addEventListener('mousemove', function (e) { updateChartHover(e.clientX); });
+          statsCv.addEventListener('mouseleave', function () {
+            if (chartHoverIdx !== -1) { chartHoverIdx = -1; scheduleRender({ chart: true }); }
+          });
+          statsCv.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches.length) updateChartHover(e.touches[0].clientX);
+          }, { passive: true });
+          statsCv.addEventListener('touchmove', function (e) {
+            if (e.touches && e.touches.length) updateChartHover(e.touches[0].clientX);
+          }, { passive: true });
+        }
+
+        // Modals: Tour, Rules, Install, Settlement, Diagnostics
         var tourModal = document.getElementById('tour-modal');
-        var tourDialog = document.getElementById('tour-dialog');
         document.getElementById('btn-skip-tour').addEventListener('click', finishOnboardingTour);
-        document.getElementById('btn-tour-prev').addEventListener('click', function () {
-          if (state.tourStep > 0) renderTourStep(state.tourStep - 1);
-        });
+        document.getElementById('btn-tour-prev').addEventListener('click', function () { renderTourStep(state.tourStep - 1); });
         document.getElementById('btn-tour-next').addEventListener('click', function () {
           if (state.tourStep < TOUR_STEPS.length - 1) renderTourStep(state.tourStep + 1);
           else finishOnboardingTour();
         });
         tourModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'tour-modal') finishOnboardingTour(); });
-        if (tourDialog) {
-          var tourTouchX = 0;
-          tourDialog.addEventListener('touchstart', function (e) {
-            if (e.touches && e.touches.length) tourTouchX = e.touches[0].clientX;
-          }, { passive: true });
-          tourDialog.addEventListener('touchend', function (e) {
-            if (!e.changedTouches || !e.changedTouches.length) return;
-            var dx = e.changedTouches[0].clientX - tourTouchX;
-            if (Math.abs(dx) > 44) {
-              if (dx < 0 && state.tourStep < TOUR_STEPS.length - 1) renderTourStep(state.tourStep + 1);
-              else if (dx > 0 && state.tourStep > 0) renderTourStep(state.tourStep - 1);
-            }
-          }, { passive: true });
+
+        var rulesModal = document.getElementById('rules-modal');
+        document.getElementById('btn-open-rules').addEventListener('click', function () {
+          rememberFocusForModal();
+          rulesModal.classList.remove('hidden');
+          syncModalLock();
+        });
+        document.getElementById('btn-close-rules').addEventListener('click', closeAllModals);
+        document.getElementById('btn-close-rules-2').addEventListener('click', closeAllModals);
+        document.getElementById('btn-replay-tour').addEventListener('click', function () {
+          rulesModal.classList.add('hidden');
+          openOnboardingTour();
+        });
+        rulesModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'rules-modal') closeAllModals(); });
+
+        var installModal = document.getElementById('install-modal');
+        document.getElementById('btn-open-install').addEventListener('click', function () {
+          var env = getDeviceEnv();
+          rememberFocusForModal();
+          installModal.classList.remove('hidden');
+          renderInstallGuide(env.isIOS ? 'ios' : (env.isAndroid ? 'android' : 'desktop'));
+          updateInstallUI();
+          syncModalLock();
+        });
+        document.getElementById('btn-close-install').addEventListener('click', closeAllModals);
+        document.getElementById('btn-close-install-2').addEventListener('click', closeAllModals);
+        document.getElementById('btn-native-install').addEventListener('click', triggerNativeInstall);
+        installModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'install-modal') closeAllModals(); });
+        var instTabs = document.querySelectorAll('.inst-tab');
+        for (var it = 0; it < instTabs.length; it++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              renderInstallGuide(btn.getAttribute('data-inst-tab') || 'ios');
+            });
+          })(instTabs[it]);
+        }
+
+        var settleModal = document.getElementById('settlement-modal');
+        document.getElementById('btn-close-modal').addEventListener('click', closeSettlementModal);
+        document.getElementById('btn-close-modal-x').addEventListener('click', closeSettlementModal);
+        settleModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'settlement-modal') closeSettlementModal(); });
+
+        var diagModal = document.getElementById('diag-modal');
+        document.getElementById('btn-open-diag').addEventListener('click', function () {
+          rememberFocusForModal();
+          renderDiag();
+          diagModal.classList.remove('hidden');
+          syncModalLock();
+        });
+        document.getElementById('btn-close-diag').addEventListener('click', closeAllModals);
+        document.getElementById('btn-close-diag-2').addEventListener('click', closeAllModals);
+        document.getElementById('btn-reconnect').addEventListener('click', function () { connectCloud(); toast('正在重新連線...', 'info'); });
+        document.getElementById('btn-health-check').addEventListener('click', runHealthSelfCheck);
+        document.getElementById('btn-export-json').addEventListener('click', exportHistoryJson);
+        document.getElementById('btn-clear-cache').addEventListener('click', handleClearCacheClick);
+        diagModal.addEventListener('click', function (e) { if (e.target && e.target.id === 'diag-modal') closeAllModals(); });
+
+        var betsSearch = document.getElementById('bets-search-input');
+        if (betsSearch) {
+          betsSearch.addEventListener('input', function () {
+            state.betsQuery = this.value || '';
+            scheduleRender({ bets: true });
+          });
+        }
+
+        var bsortBtns = document.querySelectorAll('.bsort-btn');
+        for (var bs = 0; bs < bsortBtns.length; bs++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              state.betsSort = btn.getAttribute('data-bsort') || 'seat';
+              for (var j = 0; j < bsortBtns.length; j++) bsortBtns[j].classList.toggle('active', bsortBtns[j] === btn);
+              syncSegGlider(document.getElementById('seg-bets-sort'));
+              scheduleRender({ bets: true });
+            });
+          })(bsortBtns[bs]);
         }
 
         document.addEventListener('keydown', function (e) {
+          handleModalFocusTrap(e);
           var tourOpen = !document.getElementById('tour-modal').classList.contains('hidden');
           if (tourOpen) {
             if (e.key === 'ArrowRight') {
@@ -5503,27 +7077,56 @@
             }
             return;
           }
-          if (e.key === 'Escape') closeAllModals();
+          if (e.key === 'Escape' && document.body.classList.contains('modal-open')) {
+            closeAllModals();
+          }
         });
 
-        window.addEventListener('resize', function () {
+        // Phase 4: Online / Offline network listeners & responsive viewport resize
+        window.addEventListener('online', function () {
+          updateNetworkBanner();
+          syncServerTime();
+          connectCloud();
+          toast('網路已恢復，正在同步最新資料', 'success');
+        });
+        window.addEventListener('offline', function () {
+          updateNetworkBanner();
+          toast('網路已中斷，目前瀏覽本機快取', 'warn');
+        });
+
+        var handleViewportResize = function () {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(function () {
             syncAllSegGliders();
             scheduleRender({ chart: true });
           }, 120);
+        };
+        window.addEventListener('resize', handleViewportResize, { passive: true });
+        window.addEventListener('orientationchange', handleViewportResize, { passive: true });
+
+        window.addEventListener('pagehide', function () {
+          if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+          if (wheelAnimId) cancelAnimationFrame(wheelAnimId);
         });
 
-        window.addEventListener('online', function () { toast('網路已恢復', 'success'); connectCloud(); });
-        window.addEventListener('offline', function () { state.cloudStatus = 'offline'; scheduleRender({ clock: true, diag: true }); });
+        window.addEventListener('pageshow', function (e) {
+          if (e && e.persisted) {
+            startHeartbeat();
+            syncServerTime();
+            scheduleRender({ clock: true, bets: true, reports: true, probs: true, chart: true });
+          }
+        });
 
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'hidden') lastBackgroundAt = Date.now();
-          else if (document.visibilityState === 'visible') {
-            var away = lastBackgroundAt ? (Date.now() - lastBackgroundAt) : 0;
-            lastBackgroundAt = 0;
-            if (away > 12000) { syncServerTime(); connectCloud(); }
-            else scheduleRender({ clock: true, bets: true, reports: true, probs: true });
+        // Phase 5 & 6: Cross-tab state sync for notification, theme & onboarding status
+        window.addEventListener('storage', function (e) {
+          if (!e || !e.key) return;
+          if (e.key === NOTIFY_PREF_KEY || e.key === NOTIFY_EVENTS_KEY) {
+            initNotifications();
+          } else if (e.key === THEME_PREF_KEY) {
+            applyTheme(e.newValue || 'auto', false);
+          } else if (e.key === TOUR_SEEN_KEY && e.newValue === '1') {
+            document.getElementById('tour-modal').classList.add('hidden');
+            syncModalLock();
           }
         });
 
@@ -5557,6 +7160,10 @@
         var env = getDeviceEnv();
         if (env.isInApp) document.getElementById('inapp-browser-banner').classList.remove('hidden');
 
+        ensurePwaAssets();
+        registerAppServiceWorker();
+        updateNetworkBanner();
+        initTheme();
         loadCache();
         initForm();
         initNotifications();
@@ -5564,6 +7171,15 @@
         initSegGliders();
         updateInstallUI();
         syncServerTime();
+
+        // Phase 5: Safe fallback timer so offline first-time visits won't stay stuck on syncing screen
+        clearTimeout(bootSyncTimer);
+        bootSyncTimer = setTimeout(function () {
+          if (!state.sessionLoaded) {
+            state.sessionBootTimedOut = true;
+            scheduleRender({ clock: true, reports: true, probs: true });
+          }
+        }, 5500);
 
         scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, chart: true, diag: true });
         startHeartbeat();

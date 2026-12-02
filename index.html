@@ -916,40 +916,38 @@
     }
 
     .dial-card {
-      padding: 15px;
+      padding: 13px 14px;
       border-radius: var(--r-well);
       background: var(--well);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-well);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .dial-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
+    .dial-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .dial-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
     }
 
-    .dial-sub {
-      font-size: 11.5px;
-      color: var(--ink-3);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
     .dial-warn {
+      font-size: 11px;
       color: var(--signal);
       font-weight: 700;
       opacity: 0;
@@ -1067,21 +1065,21 @@
       padding: 0 2px;
     }
 
-    .step-row-6 {
+    .step-row-4 {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-top: 2px;
     }
 
     .step-btn {
       height: 36px;
-      padding: 0 2px;
+      padding: 0 4px;
       border-radius: 9px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
       font-family: var(--mono);
-      font-size: clamp(10px, 2.7vw, 11.5px);
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
     }
@@ -1093,7 +1091,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 11px;
       background: var(--well);
       border: 1px solid var(--line-strong);
@@ -1101,6 +1099,26 @@
       font-weight: 700;
       color: var(--ink-2);
     }
+
+    .odds-preview-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .odds-curve-toggle {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    .odds-curve-toggle:hover { background: var(--well-hover); color: var(--ink); }
 
     .odds-curve-card {
       padding: 12px 14px;
@@ -1850,73 +1868,6 @@
       font-weight: 600;
     }
 
-    .log-box {
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--well);
-      border: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11px;
-      line-height: 1.5;
-      color: var(--ink-2);
-      white-space: pre-wrap;
-      word-break: break-all;
-      max-height: 120px;
-      overflow-y: auto;
-    }
-    .log-box.has-err {
-      background: var(--signal-soft);
-      color: var(--signal);
-      border-color: var(--signal-border);
-    }
-
-    .recalc-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--well);
-      border: 1px solid var(--line-strong);
-    }
-    .recalc-status {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-2);
-      line-height: 1.5;
-    }
-    .recalc-table-wrap {
-      max-height: 210px;
-      overflow-y: auto;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 4px 8px;
-    }
-    .recalc-delta-up { color: var(--ok); font-weight: 800; }
-    .recalc-delta-down { color: var(--signal); font-weight: 800; }
-    .recalc-delta-flat { color: var(--ink-3); font-weight: 600; }
-
-    .recalc-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink);
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      cursor: pointer;
-    }
-    .recalc-filter-row input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--signal);
-      flex-shrink: 0;
-    }
-
     .rules-ol {
       margin: 0;
       padding-left: 18px;
@@ -2086,7 +2037,7 @@
       <div class="brand-group">
         <span class="brand-dot" aria-hidden="true"></span>
         <h1 class="brand-title">今天要趕課</h1>
-        <button id="btn-open-diag" type="button" class="sync-pill" title="查看雲端連線狀態">
+        <button id="btn-open-diag" type="button" class="sync-pill" title="連線狀態">
           <span id="cloud-status-dot" class="sync-dot"></span>
           <span id="cloud-status-text">連線中</span>
         </button>
@@ -2215,7 +2166,7 @@
                 <select id="seat-select" class="field-ctrl tnum"></select>
               </div>
               <div>
-                <label for="nickname-input" class="field-k">暱稱（選填 · 送出即鎖定）</label>
+                <label for="nickname-input" class="field-k">暱稱（選填）</label>
                 <input id="nickname-input" type="text" maxlength="20" placeholder="未填預設顯示座號" autocomplete="off" class="field-ctrl" />
               </div>
             </div>
@@ -2223,9 +2174,8 @@
 
             <div class="dial-card">
               <div class="dial-head">
-                <div>
-                  <div class="dial-title">到教室時間</div>
-                  <div id="arr-range-hint" class="dial-sub tnum">12:40:00–13:30:00</div>
+                <div class="dial-title-row">
+                  <span class="dial-title">到教室時間</span>
                 </div>
                 <span id="readout-arrival" class="dial-readout tnum">13:02:00</span>
               </div>
@@ -2239,27 +2189,22 @@
                 </div>
               </div>
               <div id="scale-arr" class="scrubber-scale tnum">
-                <span>12:40</span><span>12:52</span><span>13:05</span><span>13:17</span><span>13:30</span>
+                <span>12:40</span><span>13:05</span><span>13:30</span>
               </div>
-              <div class="step-row-6 tnum">
+              <div class="step-row-4 tnum">
                 <button type="button" data-target="arr" data-delta="-30" class="step-btn">−30秒</button>
-                <button type="button" data-target="arr" data-delta="-5" class="step-btn">−5秒</button>
                 <button type="button" data-target="arr" data-delta="-1" class="step-btn">−1秒</button>
                 <button type="button" data-target="arr" data-delta="1" class="step-btn">+1秒</button>
-                <button type="button" data-target="arr" data-delta="5" class="step-btn">+5秒</button>
                 <button type="button" data-target="arr" data-delta="30" class="step-btn">+30秒</button>
               </div>
             </div>
 
             <div class="dial-card">
               <div class="dial-head">
-                <div>
-                  <div class="dial-title">開始上課時間</div>
-                  <div class="dial-sub tnum">
-                    <span id="cls-range-hint">12:40:00–13:30:00</span>
-                    <span id="warmup-gap-badge" class="badge">課前準備 8分</span>
-                    <span id="constraint-hint" class="dial-warn">不可早於到教室</span>
-                  </div>
+                <div class="dial-title-row">
+                  <span class="dial-title">開始上課時間</span>
+                  <span id="warmup-gap-badge" class="badge tnum">課前準備 8分</span>
+                  <span id="constraint-hint" class="dial-warn">不可早於到教室</span>
                 </div>
                 <span id="readout-class" class="dial-readout is-signal tnum">13:10:00</span>
               </div>
@@ -2273,24 +2218,26 @@
                 </div>
               </div>
               <div id="scale-cls" class="scrubber-scale tnum">
-                <span>12:40</span><span>12:52</span><span>13:05</span><span>13:17</span><span>13:30</span>
+                <span>12:40</span><span>13:05</span><span>13:30</span>
               </div>
-              <div class="step-row-6 tnum">
+              <div class="step-row-4 tnum">
                 <button type="button" data-target="cls" data-delta="-30" class="step-btn">−30秒</button>
-                <button type="button" data-target="cls" data-delta="-5" class="step-btn">−5秒</button>
                 <button type="button" data-target="cls" data-delta="-1" class="step-btn">−1秒</button>
                 <button type="button" data-target="cls" data-delta="1" class="step-btn">+1秒</button>
-                <button type="button" data-target="cls" data-delta="5" class="step-btn">+5秒</button>
                 <button type="button" data-target="cls" data-delta="30" class="step-btn">+30秒</button>
               </div>
             </div>
 
             <div id="odds-preview-strip" class="odds-preview-strip tnum">
-              <span>目前賠率 <strong id="draft-odds-readout" class="mono" style="color:var(--ink);">--x</strong></span>
-              <span>預估勝率 <strong id="draft-prob-readout" class="mono" style="color:var(--signal);">--%</strong></span>
+              <div class="odds-preview-metrics">
+                <span>賠率 <strong id="draft-odds-readout" class="mono" style="color:var(--ink);">--x</strong></span>
+                <span id="draft-heat-badge" class="badge">--</span>
+                <span>勝率 <strong id="draft-prob-readout" class="mono" style="color:var(--signal);">--%</strong></span>
+              </div>
+              <button id="btn-toggle-odds-curve" type="button" class="odds-curve-toggle">賠率曲線 ▾</button>
             </div>
 
-            <div id="odds-curve-card" class="odds-curve-card">
+            <div id="odds-curve-card" class="odds-curve-card hidden">
               <div class="odds-curve-head">
                 <b>平滑動態賠率曲線</b>
                 <span id="odds-curve-sub">12:40–13:30 連續分布預覽</span>
@@ -2455,7 +2402,7 @@
           <div id="lb-formula-box" class="lb-formula-box hidden">
             <div>• <b>單場排名規則：</b>以「到班誤差秒數＋開課誤差秒數」最小者獲勝；完全同秒視為並列，賠率不影響名次先後。</div>
             <div>• <b>連續準度基礎分：</b>依總誤差秒數 $D$ 連續計算（$100 \div (1 + (D/600)^{1.5})$），0 秒誤差為 100 分，誤差越小分數越高。</div>
-            <div>• <b>歷史平滑賠率與防反超封頂：</b>動態賠率（1.25x–8.50x）融合當場群眾核密度與過往歷史場次分布（最高 25% 歷史權重，首場無歷史加成），對應給予 0%–5% 積分微調加成；且設有前一名動態封頂（最高至前一名減 0.01 分），四捨五入後最多與前一名同分並列，絕不反超。</div>
+            <div>• <b>歷史到班平滑賠率與防反超封頂：</b>動態賠率（1.25x–8.50x）融合當場群眾核密度與過往歷史到班／開課時間分布（最高 40% 歷史權重，首場無歷史加成），對應給予 0%–5% 積分微調加成；且設有前一名動態封頂（最高至前一名減 0.01 分），四捨五入後最多與前一名同分並列，絕不反超。</div>
           </div>
         </div>
 
@@ -2625,7 +2572,7 @@
         <li><b>開放與預測時間：</b>每週一、四、五 11:00–12:40 開放提交預測（精準到秒）。「到教室時間」與「開始上課時間」皆可預測 12:40:00–13:30:00，且開課不可早於到教室。</li>
         <li><b>暗盤與封盤：</b>12:30 起進入封盤前 10 分鐘暗盤保密期（隱藏他人預測），12:40 準時封盤並公開全班名單。送出後座號與暱稱鎖定，封盤前皆可修改預測時間。</li>
         <li><b>排名結算：</b>以「到教室誤差秒數＋開始上課誤差秒數」總和最小者獲勝；完全同秒視為並列。動態賠率僅影響積分微調，不改變名次先後。</li>
-        <li><b>歷史平滑賠率與防反超計分：</b>依全班預測密度並融入過往歷史場次分布（最高 25% 歷史權重，首場無歷史加成）平滑計算 1.25x–8.50x 動態賠率；單場以誤差秒數計算連續準度基礎分（滿分 100），再依賠率給予最高 +5% 微調加成，並以「前一名得分 − 0.01」封頂，確保最高賠率四捨五入最多追平前一名而不反超。</li>
+        <li><b>歷史到班平滑賠率與防反超計分：</b>依全班預測密度並融入過往歷史到班時間與開課分布（最高 40% 歷史權重，首場無歷史加成）平滑計算 1.25x–8.50x 動態賠率；單場以誤差秒數計算連續準度基礎分（滿分 100），再依賠率給予最高 +5% 微調加成，並以「前一名得分 − 0.01」封頂，確保最高賠率四捨五入最多追平前一名而不反超。</li>
         <li><b>三人通報與懲罰轉盤：</b>老師提早到班、進教室、開始上課、流局或誤按撤銷，皆需滿 3 人實名通報確認；本場總誤差最大者將啟動末名懲罰轉盤。</li>
       </ol>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -2699,24 +2646,24 @@
       <div id="diag-tip" class="callout hidden"></div>
       <div id="diag-health-box" class="log-box hidden"></div>
       <div id="diag-errors" class="log-box">目前無錯誤紀錄</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button id="btn-health-check" type="button" class="btn btn-soft" style="height:38px;border-radius:11px;font-size:12px;">本機健康自檢</button>
-        <button id="btn-export-json" type="button" class="btn btn-soft" style="height:38px;border-radius:11px;font-size:12px;">匯出歷史 JSON</button>
+  <!-- 彈窗 6：連線狀態 -->
+  <div id="diag-modal" class="mask hidden" role="dialog" aria-modal="true" aria-label="連線狀態">
+    <div class="dialog">
+      <div class="dialog-head">
+        <h3 class="dialog-title">連線狀態</h3>
+        <button id="btn-close-diag" type="button" class="dialog-close">✕</button>
       </div>
-      <button id="btn-recalc-preview" type="button" class="btn btn-soft" style="width:100%;height:38px;border-radius:11px;font-size:12px;">重算歷史賠率與積分（先預覽）</button>
-      <div id="recalc-panel" class="recalc-panel hidden tnum">
-        <div id="recalc-status" class="recalc-status">準備讀取雲端歷史場次...</div>
-        <label class="recalc-filter-row">
-          <input id="recalc-exclude-anomalies" type="checkbox" checked />
-          <span>自動剔除異常測試場次（非 11:30–15:30 區間之極端時間）</span>
-        </label>
-        <div id="recalc-table-wrap" class="recalc-table-wrap hidden"></div>
-        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;">
-          <button id="btn-recalc-cancel" type="button" class="btn btn-soft" style="height:38px;border-radius:10px;font-size:12px;">關閉預覽</button>
-          <button id="btn-recalc-apply" type="button" class="btn btn-signal" style="height:38px;border-radius:10px;font-size:12px;" disabled>確認覆寫雲端排行</button>
+      <div class="kv-list tnum">
+        <div class="kv-row">
+          <span style="color:var(--ink-2);font-weight:700;">同步狀態</span>
+          <strong id="diag-status">連線中</strong>
+        </div>
+        <div class="kv-row">
+          <span style="color:var(--ink-2);font-weight:700;">最後同步</span>
+          <span id="diag-lastsync" class="mono">--:--:--</span>
         </div>
       </div>
-      <button id="btn-clear-cache" type="button" class="btn btn-soft" style="width:100%;height:38px;border-radius:11px;font-size:12px;color:var(--signal);">清除暫存快取（保留裝置 ID）</button>
+      <div id="diag-tip" class="callout hidden"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button id="btn-reconnect" type="button" class="btn btn-ink" style="height:44px;font-size:13px;">重新連線</button>
         <button id="btn-close-diag-2" type="button" class="btn btn-soft" style="height:44px;border-radius:11px;font-size:13px;">關閉</button>
@@ -2751,9 +2698,10 @@
       var ODDS_MIN = 1.25;
       var ODDS_MAX = 8.50;
       var ODDS_SIGMA_SEC = 180;
-      var ODDS_HIST_SIGMA_SEC = 240;
-      var ODDS_HIST_MAX_WEIGHT = 0.25;
-      var ODDS_HIST_RAMP_GAMES = 5;
+      var ODDS_HIST_ARR_SIGMA_SEC = 210;
+      var ODDS_HIST_CLS_SIGMA_SEC = 240;
+      var ODDS_HIST_MAX_WEIGHT = 0.40;
+      var ODDS_HIST_RAMP_GAMES = 3;
       var SCORE_HALF_LIFE_SEC = 600;
       var MAX_ODDS_BONUS_RATE = 0.05;
 
@@ -2784,13 +2732,13 @@
           icon: '01',
           tag: 'STEP 01 / 04 · 精準到秒開盤與暗盤',
           title: '每週一、四、五 11:00–12:40 開放預測',
-          desc: '拖曳游標滑桿（10 秒吸附）或按「±30秒／±5秒／±1秒」微調秒數。送出後座號與暱稱雙鎖定；封盤前 10 分鐘（12:30–12:40）將進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。'
+          desc: '拖曳游標滑桿（10 秒吸附）或按「±30秒／±1秒」微調秒數。送出後座號與暱稱雙鎖定；封盤前 10 分鐘（12:30–12:40）將進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。'
         },
         {
           icon: '02',
           tag: 'STEP 02 / 04 · 統一預測至 13:30 與即時勝率',
-          title: '歷史平滑賠率、時間推移算即時勝率',
-          desc: '「到教室」與「開始上課」皆可預測 12:40:00–13:30:00。系統採高斯核密度融合過往歷史場次分布（首場無歷史加成）計算無斷層的平滑動態賠率；封盤後會隨實際時鐘推進自動排除已過去的時間點，即時更新每個人奪冠機率。'
+          title: '歷史到班平滑賠率、時間推移算即時勝率',
+          desc: '「到教室」與「開始上課」皆可預測 12:40:00–13:30:00。系統融合全班預測密度與過往歷史到班時間分布計算平滑動態賠率；封盤後會隨實際時鐘推進自動排除已過去的時間點，即時更新每個人奪冠機率。'
         },
         {
           icon: '03',
@@ -2836,11 +2784,8 @@
       var authTimeoutTimer = null;
       var watchdogTimer = null;
       var bootSyncTimer = null;
-      var cacheClearTimer = null;
-      var recalcArmTimer = null;
       var heartbeatTimer = null;
       var resizeTimer = null;
-      var connectStartedAt = 0;
       var rafPending = false;
       var deferredInstallPrompt = null;
 
@@ -2864,16 +2809,10 @@
         cloudStatus: 'connecting',
         retryCount: 0,
         lastSyncAt: null,
-        lastSyncRttMs: null,
         serverOffsetMs: 0,
         serverTimeSynced: false,
-        errors: [],
         diagTip: '',
-        cacheClearArmed: false,
-        recalcBusy: false,
-        recalcApplyArmed: false,
-        recalcDraft: null,
-        recalcLoadedRounds: null,
+        showOddsCurve: false,
 
         session: null,
         sessionLoaded: false,
@@ -3871,14 +3810,20 @@
 
       function calcHistKernelDensity(arrSec, clsSec, validHist) {
         if (!validHist || !validHist.length) return 0;
-        var twoSigmaSq = 2 * ODDS_HIST_SIGMA_SEC * ODDS_HIST_SIGMA_SEC;
-        var sum = 0;
+        var twoSigArrSq = 2 * ODDS_HIST_ARR_SIGMA_SEC * ODDS_HIST_ARR_SIGMA_SEC;
+        var twoSigClsSq = 2 * ODDS_HIST_CLS_SIGMA_SEC * ODDS_HIST_CLS_SIGMA_SEC;
+        var arrSum = 0;
+        var clsSum = 0;
         for (var i = 0; i < validHist.length; i++) {
           var dA = arrSec - validHist[i].a;
           var dC = clsSec - validHist[i].c;
-          sum += Math.exp(-(dA * dA + dC * dC) / twoSigmaSq);
+          arrSum += Math.exp(-(dA * dA) / twoSigArrSq);
+          clsSum += Math.exp(-(dC * dC) / twoSigClsSq);
         }
-        return Math.min(1, sum / validHist.length);
+        var arrDensity = Math.min(1, arrSum / validHist.length);
+        var clsDensity = Math.min(1, clsSum / validHist.length);
+        /* 以歷史到班時間為主（65%），結合歷史開課時間（35%） */
+        return Math.min(1, arrDensity * 0.65 + clsDensity * 0.35);
       }
 
       function calcOddsFromDensities(effectiveCrowdShare, histDensity, validHistCount) {
@@ -4094,24 +4039,18 @@
         var arrSpan = sched.arrMaxSec - sched.arrMinSec;
         var arrTicks = [
           fmtShortSec(sched.arrMinSec),
-          fmtShortSec(sched.arrMinSec + Math.round(arrSpan * 0.25)),
           fmtShortSec(sched.arrMinSec + Math.round(arrSpan * 0.5)),
-          fmtShortSec(sched.arrMinSec + Math.round(arrSpan * 0.75)),
           fmtShortSec(sched.arrMaxSec)
         ];
         document.getElementById('scale-arr').innerHTML = arrTicks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
-        document.getElementById('arr-range-hint').textContent = fmtSec(sched.arrMinSec) + '–' + fmtSec(sched.arrMaxSec);
 
         var clsSpan = sched.clsMaxSec - sched.clsMinSec;
         var clsTicks = [
           fmtShortSec(sched.clsMinSec),
-          fmtShortSec(sched.clsMinSec + Math.round(clsSpan * 0.25)),
           fmtShortSec(sched.clsMinSec + Math.round(clsSpan * 0.5)),
-          fmtShortSec(sched.clsMinSec + Math.round(clsSpan * 0.75)),
           fmtShortSec(sched.clsMaxSec)
         ];
         document.getElementById('scale-cls').innerHTML = clsTicks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
-        document.getElementById('cls-range-hint').textContent = fmtSec(sched.clsMinSec) + '–' + fmtSec(sched.clsMaxSec);
         renderTimePickers();
       }
 
@@ -4298,16 +4237,10 @@
         var curveCard = document.getElementById('odds-curve-card');
         var blackoutActive = isPreLockBlackout();
         if (previewStrip) previewStrip.classList.toggle('hidden', blackoutActive);
-        if (curveCard) curveCard.classList.toggle('hidden', blackoutActive);
+        if (curveCard) curveCard.classList.toggle('hidden', blackoutActive || !state.showOddsCurve);
 
         if (!blackoutActive) {
           var validHist = getValidPriorHistory(sched.sessionId);
-          var curveSub = document.getElementById('odds-curve-sub');
-          if (curveSub) {
-            curveSub.textContent = validHist.length > 0
-              ? ('12:40–13:30 連續分布（含 ' + validHist.length + ' 場歷史因子）')
-              : '12:40–13:30 連續分布（首場無歷史因子）';
-          }
           var mineNow = state.practiceMode ? null : getMyBet();
           var simBets = state.betsToday.filter(function (b) {
             return !mineNow || Number(b.seat) !== Number(mineNow.seat);
@@ -4315,11 +4248,20 @@
           var chartBets = simBets.slice();
           simBets.push({ seat: 999, nickname: 'draft', arrivalSec: arr, classSec: cls });
           var metrics = computeBetsOddsAndProb(simBets, sched.arrMinSec, sched, null, validHist);
-          drawOddsTimeChart(sched, chartBets, arr, cls, validHist);
+          if (state.showOddsCurve) {
+            var curveSub = document.getElementById('odds-curve-sub');
+            if (curveSub) {
+              curveSub.textContent = validHist.length > 0
+                ? ('12:40–13:30 連續分布（含 ' + validHist.length + ' 場歷史到班分布）')
+                : '12:40–13:30 連續分布（首場無歷史資料）';
+            }
+            drawOddsTimeChart(sched, chartBets, arr, cls, validHist);
+          }
           var lastM = metrics[metrics.length - 1];
           if (lastM) {
-            var maxPts = calcCombinedRoundScore(0, lastM.odds);
-            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x（' + lastM.heatLabel + ' · 0誤差 ' + formatScoreNum(maxPts) + '分）';
+            document.getElementById('draft-odds-readout').textContent = lastM.odds.toFixed(2) + 'x';
+            var heatBadge = document.getElementById('draft-heat-badge');
+            if (heatBadge) heatBadge.textContent = lastM.heatLabel;
             document.getElementById('draft-prob-readout').textContent = lastM.comboProbPct.toFixed(1) + '%';
           }
         }
@@ -4495,10 +4437,6 @@
 
       function markSynced() {
         clearTimeout(watchdogTimer);
-        if (connectStartedAt > 0) {
-          state.lastSyncRttMs = Math.max(1, Date.now() - connectStartedAt);
-          connectStartedAt = 0;
-        }
         state.lastSyncAt = new Date();
         state.retryCount = 0;
         if (state.cloudStatus !== 'connected') {
@@ -4510,10 +4448,7 @@
 
       function logCloudError(src, err) {
         var code = (err && err.code) ? err.code : 'error';
-        var msg = (err && err.message) ? err.message : String(err);
-        state.errors.unshift('[' + fmtClock(getTaipeiNow().totalSec) + '] ' + src + ' (' + code + '): ' + msg);
-        if (state.errors.length > 15) state.errors.pop();
-        if (code === 'permission-denied') state.diagTip = '權限不足，請確認 Firestore Rules 設定。';
+        if (code === 'permission-denied') state.diagTip = '權限不足，請稍後再試。';
         else if (code === 'resource-exhausted') state.diagTip = '今日雲端讀取配額已達上限，隔日自動重置。';
         state.cloudStatus = navigator.onLine === false ? 'offline' : 'error';
         scheduleRender({ diag: true });
@@ -4685,7 +4620,6 @@
         var dateChanged = state.activeDateKey !== null && state.activeDateKey !== now.dateKey;
         state.activeDateKey = now.dateKey;
         state.activeSummaryId = sched.summaryId;
-        connectStartedAt = Date.now();
 
         if (dateChanged) {
           state.session = null;
@@ -7163,7 +7097,7 @@
             var cS = toSec(records[j].c, baselineSec);
             sA += aS;
             sC += cS;
-            sL += Math.max(0, cS - baselineSec);
+            sL += Math.max(0, aS - baselineSec);
             sW += Math.max(0, cS - aS);
           }
           document.getElementById('stat-avg-arrival').textContent = fmtSec(Math.round(sA / records.length));
@@ -7202,7 +7136,7 @@
                 var cS = toSec(sub[k].c, baselineSec);
                 a += aS;
                 c += cS;
-                l += Math.max(0, cS - baselineSec);
+                l += Math.max(0, aS - baselineSec);
               }
               return '<tr><td><b>' + d.name + '</b></td><td>' + sub.length + '</td><td class="mono">' + fmtSec(Math.round(a / sub.length)) + '</td><td class="mono" style="color:var(--signal);">' + fmtSec(Math.round(c / sub.length)) + '</td><td class="ta-r mono">' + (l / sub.length / 60).toFixed(1) + '分</td></tr>';
             }).join('') + '</tbody></table></div>';
@@ -7279,10 +7213,8 @@
           histEl.innerHTML = allRecords.slice().reverse().slice(0, 30).map(function (h) {
             var haS = toSec(h.a, baselineSec);
             var hcS = toSec(h.c, baselineSec);
-            var anomalous = isAnomalousSessionTime(haS, hcS);
             return '<div class="row-item">' +
               '<div><span class="mono" style="font-weight:700;">' + esc(h.l) + '</span> <span style="font-size:12px;color:var(--ink-2);">到' + fmtSec(haS) + ' · 課' + fmtSec(hcS) + '</span>' +
-              (anomalous ? ' <span class="badge sig">異常測試時間</span>' : '') +
               (h.p ? ('<div style="font-size:11px;color:var(--signal);">懲罰轉盤：' + esc(h.p) + '</div>') : '') + '</div>' +
               '<span class="badge ok truncate" style="max-width:130px;">' + esc(h.t || '--') + '</span>' +
             '</div>';
@@ -7291,7 +7223,7 @@
       }
 
       /* ========================================================================
-         21. 雲端診斷與健康自檢渲染 (Diagnostics & Health Check)
+         21. 連線狀態顯示 (Connection Status Renderer)
          ======================================================================== */
       function renderDiag() {
         var dot = document.getElementById('cloud-status-dot');
@@ -7299,7 +7231,7 @@
         var dStatus = document.getElementById('diag-status');
         var map = {
           connected: ['ok', '即時', '已連線（即時同步中）'],
-          connecting: ['', '連線中', '正在建立安全連線...'],
+          connecting: ['', '連線中', '正在建立連線...'],
           slow: ['slow', '慢速', '連線較慢（背景重試中）'],
           offline: ['slow', '離線', '目前處於離線模式'],
           error: ['err', '重試中', '連線中斷，系統正自動重連']
@@ -7309,29 +7241,9 @@
         txt.textContent = item[1];
         dStatus.textContent = item[2];
 
-        var uidStr = state.userId || '初始化中';
-        if (state.authFallback) uidStr += '（本機識別）';
-        document.getElementById('diag-uid').textContent = uidStr;
-        document.getElementById('diag-session').textContent = state.activeDateKey || '--';
         document.getElementById('diag-lastsync').textContent = state.lastSyncAt
           ? fmtClock(getTaipeiNow(state.lastSyncAt).totalSec)
           : '尚未完成同步';
-
-        var offEl = document.getElementById('diag-offset');
-        if (offEl) {
-          if (!state.serverTimeSynced) offEl.textContent = '校正中';
-          else if (state.serverOffsetMs === 0) offEl.textContent = '已對齊 (±1.5秒內)';
-          else offEl.textContent = (state.serverOffsetMs > 0 ? '+' : '') + (state.serverOffsetMs / 1000).toFixed(1) + ' 秒';
-        }
-
-        var rttEl = document.getElementById('diag-rtt');
-        if (rttEl) rttEl.textContent = state.lastSyncRttMs ? (state.lastSyncRttMs + ' ms') : '--';
-
-        var themeEl = document.getElementById('diag-theme');
-        if (themeEl) {
-          var modeTxt = state.themeMode === 'auto' ? '跟隨系統' : '手動切換';
-          themeEl.textContent = modeTxt + '（目前：' + (state.effectiveTheme === 'dark' ? '深色' : '淺色') + '）';
-        }
 
         var tipEl = document.getElementById('diag-tip');
         if (state.diagTip) {
@@ -7340,536 +7252,6 @@
         } else {
           tipEl.classList.add('hidden');
         }
-
-        var errEl = document.getElementById('diag-errors');
-        if (state.errors.length) {
-          errEl.textContent = state.errors.join('\n');
-          errEl.classList.add('has-err');
-        } else {
-          errEl.textContent = '目前無錯誤紀錄';
-          errEl.classList.remove('has-err');
-        }
-      }
-
-      function runSelfHealthCheck() {
-        var box = document.getElementById('diag-health-box');
-        if (!box) return;
-        var storageOk = false;
-        try {
-          localStorage.setItem('__chem_probe', '1');
-          storageOk = localStorage.getItem('__chem_probe') === '1';
-          localStorage.removeItem('__chem_probe');
-        } catch (_) {}
-
-        var now = getTaipeiNow();
-        var sched = getScheduleForDate(now.dateKey, now.weekday);
-        var phase = getPhase(now);
-        var validHist = getValidPriorHistory(sched.sessionId);
-        var notifStat = ('Notification' in window) ? Notification.permission : 'unsupported';
-        var lines = [
-          '【本機系統健康自檢報告】',
-          '• 網路連線：' + (navigator.onLine === false ? '離線 (Offline)' : '在線 (Online)'),
-          '• 雲端狀態：' + state.cloudStatus + (state.lastSyncRttMs ? (' (' + state.lastSyncRttMs + 'ms)') : ''),
-          '• 本機快取：' + (storageOk ? '正常可讀寫' : '受限（無痕模式或已停用）'),
-          '• 台北時鐘：' + now.fullDateWeekday + ' ' + fmtClock(now.totalSec) + '（階段：' + phase + '）',
-          '• 預測區間：到教室 ' + fmtShortSec(sched.arrMinSec) + '–' + fmtShortSec(sched.arrMaxSec) + ' / 開課 ' + fmtShortSec(sched.clsMinSec) + '–' + fmtShortSec(sched.clsMaxSec),
-          '• 歷史賠率因子：有效歷史 ' + validHist.length + ' 場（目前權重 ' + (validHist.length > 0 ? Math.round(ODDS_HIST_MAX_WEIGHT * Math.min(1, validHist.length / ODDS_HIST_RAMP_GAMES) * 100) : 0) + '%）',
-          '• 推播權限：' + notifStat + '（開關：' + (state.notifyEnabled ? '啟用' : '關閉') + '）',
-          '• 今日資料：預測名單 ' + state.betsToday.length + ' 筆 / 歷史 ' + (state.summary.history ? state.summary.history.length : 0) + ' 場'
-        ];
-        box.textContent = lines.join('\n');
-        box.classList.remove('hidden');
-        haptic('light');
-        toast('已完成本機系統健康自檢', 'info');
-      }
-
-      function exportHistoryJson() {
-        var now = getTaipeiNow();
-        var payload = {
-          exportedAt: new Date().toISOString(),
-          taipeiTime: now.fullDateWeekday + ' ' + fmtClock(now.totalSec),
-          appId: APP_ID,
-          session: state.session || null,
-          betsToday: state.betsToday || [],
-          summary: state.summary || { leaderboard: {}, history: [] }
-        };
-        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = '今天要趕課_歷史備份_' + now.dateKey + '.json';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 300);
-        haptic('success');
-        toast('已匯出歷史紀錄 JSON 備份檔', 'success');
-      }
-
-      function handleClearLocalCache() {
-        var btn = document.getElementById('btn-clear-cache');
-        if (!state.cacheClearArmed) {
-          state.cacheClearArmed = true;
-          clearTimeout(cacheClearTimer);
-          if (btn) btn.textContent = '再次點擊確認清除本機快取（3秒內）';
-          toast('請再按一次確認清除暫存快取', 'warn');
-          cacheClearTimer = setTimeout(function () {
-            state.cacheClearArmed = false;
-            if (btn) btn.textContent = '清除暫存快取（保留裝置 ID）';
-          }, 3200);
-          return;
-        }
-        state.cacheClearArmed = false;
-        clearTimeout(cacheClearTimer);
-        if (btn) btn.textContent = '清除暫存快取（保留裝置 ID）';
-
-        try {
-          var toDel = [];
-          for (var i = 0; i < localStorage.length; i++) {
-            var k = localStorage.key(i);
-            if (!k) continue;
-            if (k !== 'chem_device_id' && k !== THEME_PREF_KEY && k.indexOf('chem_') === 0) toDel.push(k);
-          }
-          for (var j = 0; j < toDel.length; j++) localStorage.removeItem(toDel[j]);
-        } catch (_) {}
-
-        state.session = null;
-        state.sessionLoaded = false;
-        state.betsToday = [];
-        state.betsLoaded = false;
-        state.summary = { leaderboard: {}, history: [] };
-        state.dataVersion += 1;
-        state.summaryVersion += 1;
-        state.lastProbKey = '';
-        scheduleRender({ clock: true, bets: true, reports: true, probs: true, lb: true, chart: true, diag: true });
-        if (fb && fbDb && state.userId) bindTodayListeners(true);
-        haptic('success');
-        toast('已清除本機暫存快取並重新同步雲端', 'success');
-      }
-
-      /* ========================================================================
-         21.5 歷史賠率與積分重算工具（依序累積歷史因子，首場為 0，自動過濾異常場次）
-         ======================================================================== */
-      function resetRecalcUI() {
-        clearTimeout(recalcArmTimer);
-        state.recalcApplyArmed = false;
-        state.recalcDraft = null;
-        state.recalcLoadedRounds = null;
-        var panel = document.getElementById('recalc-panel');
-        var tableWrap = document.getElementById('recalc-table-wrap');
-        var applyBtn = document.getElementById('btn-recalc-apply');
-        if (panel) panel.classList.add('hidden');
-        if (tableWrap) {
-          tableWrap.innerHTML = '';
-          tableWrap.classList.add('hidden');
-        }
-        if (applyBtn) {
-          applyBtn.disabled = true;
-          applyBtn.textContent = '確認覆寫雲端排行';
-        }
-      }
-
-      function computeRecalcPreviewFromRounds(loadedRounds) {
-        var statusEl = document.getElementById('recalc-status');
-        var tableWrap = document.getElementById('recalc-table-wrap');
-        var applyBtn = document.getElementById('btn-recalc-apply');
-        var excludeCb = document.getElementById('recalc-exclude-anomalies');
-        var excludeAnomalies = excludeCb ? Boolean(excludeCb.checked) : true;
-
-        var newLb = {};
-        var newHistory = [];
-        var priorValidHistory = [];
-        var recalculatedRounds = 0;
-        var skippedEmptyRounds = 0;
-        var excludedAnomalyDates = [];
-        var totalBetsProcessed = 0;
-
-        for (var rIdx = 0; rIdx < loadedRounds.length; rIdx++) {
-          var round = loadedRounds[rIdx];
-          var sInfo = round.session;
-          var dateKey = String(sInfo.dateKey || sInfo.sid);
-          var parts = dateKey.split('-');
-          var weekday = sInfo.weekday !== undefined && sInfo.weekday !== null
-            ? Number(sInfo.weekday)
-            : (parts.length === 3 ? new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))).getUTCDay() : 1);
-          var sched = getScheduleForDate(dateKey, weekday);
-          var arrSec = toSec(sInfo.arrRaw, sched.defaultArrSec);
-          var clsSec = Math.max(arrSec, toSec(sInfo.clsRaw, sched.defaultClsSec));
-          var shortLabel = dateKey.length >= 10 ? (dateKey.slice(5, 7) + '/' + dateKey.slice(8, 10)) : dateKey;
-
-          if (!round.bets.length) {
-            skippedEmptyRounds += 1;
-            continue;
-          }
-
-          if (excludeAnomalies && isAnomalousSessionTime(arrSec, clsSec)) {
-            excludedAnomalyDates.push(shortLabel + '(到' + fmtShortSec(arrSec) + '/課' + fmtShortSec(clsSec) + ')');
-            continue;
-          }
-
-          recalculatedRounds += 1;
-          totalBetsProcessed += round.bets.length;
-
-          var normalizedBets = round.bets.map(function (b) {
-            var aS = clampArrSec(toSec(b.arrRaw, sched.defaultArrSec), sched);
-            var cS = Math.max(aS, clampClsSec(toSec(b.clsRaw, sched.defaultClsSec), sched));
-            return { seat: b.seat, nickname: b.nickname, arrivalSec: aS, classSec: cS };
-          });
-
-          /* 依時間順序重算：首場 priorValidHistory 為空陣列 []（無歷史因子），第二場起逐場累積 */
-          var metrics = computeBetsOddsAndProb(normalizedBets, sched.closeSec, sched, arrSec, priorValidHistory);
-          var ranked = metrics.map(function (m) {
-            var arrDiffSec = m.bet.arrivalSec - arrSec;
-            var arrErrSec = Math.abs(arrDiffSec);
-            var clsErrSec = Math.abs(m.bet.classSec - clsSec);
-            return {
-              seat: m.bet.seat,
-              nickname: m.bet.nickname,
-              odds: m.odds,
-              arrDiffSec: arrDiffSec,
-              arrErrSec: arrErrSec,
-              clsErrSec: clsErrSec,
-              totalDiffSec: arrErrSec + clsErrSec,
-              comboScore: 0,
-              arrScore: 0,
-              clsScore: 0
-            };
-          }).sort(function (a, b) {
-            return a.totalDiffSec - b.totalDiffSec || a.seat - b.seat;
-          });
-
-          assignCappedScores(ranked, 'totalDiffSec', 'comboScore', 1);
-
-          var arrRanked = ranked.slice().sort(function (a, b) { return a.arrErrSec - b.arrErrSec || a.seat - b.seat; });
-          var clsRanked = ranked.slice().sort(function (a, b) { return a.clsErrSec - b.clsErrSec || a.seat - b.seat; });
-          assignCappedScores(arrRanked, 'arrErrSec', 'arrScore', 2);
-          assignCappedScores(clsRanked, 'clsErrSec', 'clsScore', 2);
-
-          var fifthDiffSec = ranked.length >= 5 ? ranked[4].totalDiffSec : Infinity;
-          var top5 = {};
-          for (var ri = 0; ri < ranked.length; ri++) {
-            if (ri < 5 || ranked[ri].totalDiffSec <= fifthDiffSec) top5[String(ranked[ri].seat)] = true;
-          }
-
-          var bestDiffSec = ranked.length ? ranked[0].totalDiffSec : Infinity;
-          var winSeats = {};
-          for (var wi = 0; wi < ranked.length; wi++) {
-            if (ranked[wi].totalDiffSec === bestDiffSec) winSeats[String(ranked[wi].seat)] = true;
-          }
-
-          var winner = ranked.filter(function (x) { return x.totalDiffSec === bestDiffSec; })
-            .map(function (x) { return x.seat + '號 ' + x.nickname; })
-            .join('、');
-
-          var punishInfo = sInfo.punishment
-            ? ((sInfo.punishment.targetDisplay || (sInfo.punishment.targetSeat + '號 ' + sInfo.punishment.targetName)) + ' → ' + sInfo.punishment.ruleText)
-            : (sInfo.punishmentText || '');
-
-          var deltas = {};
-          for (var i = 0; i < ranked.length; i++) {
-            var r = ranked[i];
-            var sk = String(r.seat);
-            var prev = newLb[sk] || {
-              seat: r.seat,
-              nickname: r.nickname,
-              games: 0,
-              arrErr: 0,
-              clsErr: 0,
-              totalDiffSec: 0,
-              comboScore: 0,
-              arrScore: 0,
-              clsScore: 0,
-              allScore: 0,
-              oddsSum: 0,
-              exactHits: 0,
-              top5Streak: 0,
-              arrBiasSec: 0,
-              bestDiffSec: null,
-              winCount: 0
-            };
-
-            var won = Boolean(winSeats[sk]);
-            var exactHit = (r.arrErrSec === 0 || r.clsErrSec === 0);
-            var nextBest = prev.bestDiffSec === null ? r.totalDiffSec : Math.min(prev.bestDiffSec, r.totalDiffSec);
-
-            deltas[sk] = {
-              arrErrMin: r.arrErrSec / 60,
-              clsErrMin: r.clsErrSec / 60,
-              totalDiffSec: r.totalDiffSec,
-              comboScore: r.comboScore,
-              arrScore: r.arrScore,
-              clsScore: r.clsScore,
-              odds: r.odds,
-              exactHit: exactHit,
-              prevTop5Streak: Number(prev.top5Streak) || 0,
-              prevBestDiffSec: prev.bestDiffSec,
-              arrDiffSec: r.arrDiffSec,
-              won: won
-            };
-
-            var nextCombo = Math.round((prev.comboScore + r.comboScore) * 100) / 100;
-            var nextArrScore = Math.round((prev.arrScore + r.arrScore) * 100) / 100;
-            var nextClsScore = Math.round((prev.clsScore + r.clsScore) * 100) / 100;
-            var nextOddsSum = Math.round((prev.oddsSum + r.odds) * 100) / 100;
-
-            newLb[sk] = {
-              seat: r.seat,
-              nickname: r.nickname,
-              games: prev.games + 1,
-              arrErr: prev.arrErr + (r.arrErrSec / 60),
-              clsErr: prev.clsErr + (r.clsErrSec / 60),
-              totalDiffSec: prev.totalDiffSec + r.totalDiffSec,
-              comboScore: nextCombo,
-              arrScore: nextArrScore,
-              clsScore: nextClsScore,
-              allScore: nextCombo,
-              oddsSum: nextOddsSum,
-              exactHits: prev.exactHits + (exactHit ? 1 : 0),
-              top5Streak: top5[sk] ? (prev.top5Streak + 1) : 0,
-              arrBiasSec: prev.arrBiasSec + r.arrDiffSec,
-              bestDiffSec: nextBest,
-              winCount: prev.winCount + (won ? 1 : 0)
-            };
-          }
-
-          newHistory.push({
-            d: sInfo.sid,
-            l: shortLabel,
-            w: weekday,
-            a: arrSec,
-            c: clsSec,
-            t: winner,
-            p: punishInfo,
-            deltas: deltas
-          });
-
-          if (!isAnomalousSessionTime(arrSec, clsSec)) {
-            priorValidHistory.push({ a: arrSec, c: clsSec });
-          }
-        }
-
-        if (!recalculatedRounds) {
-          state.recalcDraft = null;
-          if (applyBtn) applyBtn.disabled = true;
-          if (tableWrap) tableWrap.classList.add('hidden');
-          if (statusEl) statusEl.textContent = '無符合條件的有效歷史場次可供重算。';
-          return;
-        }
-
-        var oldLb = state.summary.leaderboard || {};
-        var seatKeys = {};
-        for (var ok in oldLb) if (Object.prototype.hasOwnProperty.call(oldLb, ok)) seatKeys[ok] = true;
-        for (var nk in newLb) if (Object.prototype.hasOwnProperty.call(newLb, nk)) seatKeys[nk] = true;
-
-        var diffRows = Object.keys(seatKeys).map(function (sk) {
-          var o = oldLb[sk];
-          var n = newLb[sk];
-          var oldScore = o ? (o.comboScore !== undefined ? Number(o.comboScore) : (Number(o.allScore) || 0)) : 0;
-          var newScore = n ? Number(n.comboScore) : 0;
-          return {
-            seat: Number(n ? n.seat : o.seat),
-            nickname: (n && n.nickname) || (o && o.nickname) || (sk + '號'),
-            oldScore: Math.round(oldScore * 100) / 100,
-            newScore: Math.round(newScore * 100) / 100,
-            delta: Math.round((newScore - oldScore) * 100) / 100
-          };
-        }).sort(function (a, b) {
-          return b.newScore - a.newScore || a.seat - b.seat;
-        });
-
-        var trimmedHistory = newHistory.length > MAX_HISTORY_KEEP ? newHistory.slice(-MAX_HISTORY_KEEP) : newHistory;
-        state.recalcDraft = {
-          leaderboard: newLb,
-          history: trimmedHistory,
-          recalculatedRounds: recalculatedRounds,
-          skippedRounds: skippedEmptyRounds,
-          excludedAnomalyDates: excludedAnomalyDates,
-          totalBetsProcessed: totalBetsProcessed
-        };
-
-        if (statusEl) {
-          var exNote = excludedAnomalyDates.length
-            ? ('；已剔除 ' + excludedAnomalyDates.length + ' 場異常測試紀錄：' + excludedAnomalyDates.join('、'))
-            : '';
-          statusEl.textContent = '重算預覽完成：納入 ' + recalculatedRounds + ' 場正常課程（' + totalBetsProcessed + ' 筆預測，首場無歷史因子、後續逐場累積' +
-            (skippedEmptyRounds ? ('，略過無預測 ' + skippedEmptyRounds + ' 場') : '') + exNote + '）。確認後即可覆寫雲端排行榜與歷史圖表。';
-        }
-
-        if (tableWrap) {
-          tableWrap.innerHTML = '<table class="tbl tnum"><thead><tr><th>座號／暱稱</th><th class="ta-r">原總分</th><th class="ta-r">新總分</th><th class="ta-r">變化</th></tr></thead><tbody>' +
-            diffRows.map(function (row) {
-              var dCls = row.delta > 0.005 ? 'recalc-delta-up' : (row.delta < -0.005 ? 'recalc-delta-down' : 'recalc-delta-flat');
-              var dTxt = row.delta > 0.005 ? ('+' + formatScoreNum(row.delta)) : (row.delta < -0.005 ? formatScoreNum(row.delta) : '0');
-              return '<tr>' +
-                '<td><span class="mono" style="color:var(--ink-3);margin-right:4px;">' + row.seat + '號</span>' + esc(row.nickname) + '</td>' +
-                '<td class="ta-r mono">' + formatScoreNum(row.oldScore) + '</td>' +
-                '<td class="ta-r mono" style="font-weight:800;">' + formatScoreNum(row.newScore) + '</td>' +
-                '<td class="ta-r mono ' + dCls + '">' + dTxt + '</td>' +
-              '</tr>';
-            }).join('') +
-            '</tbody></table>';
-          tableWrap.classList.remove('hidden');
-        }
-
-        if (applyBtn) applyBtn.disabled = false;
-      }
-
-      function previewRecalculateHistory() {
-        if (state.recalcBusy) return;
-        if (!fb || !fbDb || typeof fb.getDocs !== 'function') {
-          toast('雲端尚未連線完成，請稍候再試', 'warn');
-          return;
-        }
-
-        state.recalcBusy = true;
-        clearTimeout(recalcArmTimer);
-        state.recalcApplyArmed = false;
-        state.recalcDraft = null;
-
-        var panel = document.getElementById('recalc-panel');
-        var statusEl = document.getElementById('recalc-status');
-        var tableWrap = document.getElementById('recalc-table-wrap');
-        var applyBtn = document.getElementById('btn-recalc-apply');
-        var triggerBtn = document.getElementById('btn-recalc-preview');
-
-        if (panel) panel.classList.remove('hidden');
-        if (tableWrap) tableWrap.classList.add('hidden');
-        if (applyBtn) {
-          applyBtn.disabled = true;
-          applyBtn.textContent = '確認覆寫雲端排行';
-        }
-        if (triggerBtn) triggerBtn.disabled = true;
-        if (statusEl) statusEl.textContent = '正在讀取雲端歷史場次與原始預測紀錄...';
-
-        var sessionsCol = fb.collection(fbDb, 'artifacts', APP_ID, 'public', 'data', 'chem_sessions');
-        withTimeout(fb.getDocs(sessionsCol), 15000, '讀取歷史場次').then(function (sessSnap) {
-          var sessionMap = {};
-          sessSnap.forEach(function (docSnap) {
-            var sid = docSnap.id;
-            var d = docSnap.data();
-            if (!d || !d.settled || d.cancelled) return;
-            var hasArr = (d.arrivalConfirmedSec !== undefined && d.arrivalConfirmedSec !== null) ||
-                         (d.arrivalConfirmedMin !== undefined && d.arrivalConfirmedMin !== null);
-            var hasCls = (d.classConfirmedSec !== undefined && d.classConfirmedSec !== null) ||
-                         (d.classConfirmedMin !== undefined && d.classConfirmedMin !== null);
-            if (!hasArr || !hasCls) return;
-            sessionMap[sid] = {
-              sid: sid,
-              dateKey: d.dateKey || sid,
-              weekday: d.weekday,
-              arrRaw: d.arrivalConfirmedSec !== undefined && d.arrivalConfirmedSec !== null ? d.arrivalConfirmedSec : d.arrivalConfirmedMin,
-              clsRaw: d.classConfirmedSec !== undefined && d.classConfirmedSec !== null ? d.classConfirmedSec : d.classConfirmedMin,
-              punishment: d.punishment || null
-            };
-          });
-
-          var existingHist = Array.isArray(state.summary.history) ? state.summary.history : [];
-          for (var h0 = 0; h0 < existingHist.length; h0++) {
-            var eh = existingHist[h0];
-            if (!eh || !eh.d || sessionMap[eh.d]) continue;
-            sessionMap[eh.d] = {
-              sid: eh.d,
-              dateKey: eh.d,
-              weekday: eh.w,
-              arrRaw: eh.a,
-              clsRaw: eh.c,
-              punishmentText: eh.p || ''
-            };
-          }
-
-          var sessions = Object.keys(sessionMap).sort().map(function (k) { return sessionMap[k]; });
-          if (!sessions.length) {
-            throw new Error('找不到任何已結算的歷史場次可供重算');
-          }
-
-          if (statusEl) statusEl.textContent = '已找到 ' + sessions.length + ' 場歷史紀錄，正在逐場讀取預測並重算賠率...';
-
-          var fetchPromises = sessions.map(function (sInfo) {
-            return fb.getDocs(betsColRef(sInfo.sid)).then(function (bSnap) {
-              var bets = [];
-              bSnap.forEach(function (bd) {
-                var v = bd.data();
-                var seatNum = v ? clampSeat(v.seat) : null;
-                if (!seatNum) return;
-                bets.push({
-                  seat: seatNum,
-                  nickname: sanitizeNickname(v.nickname, seatNum),
-                  arrRaw: v.arrivalSec !== undefined ? v.arrivalSec : v.arrivalMin,
-                  clsRaw: v.classSec !== undefined ? v.classSec : v.classMin
-                });
-              });
-              bets.sort(function (a, b) { return a.seat - b.seat; });
-              return { session: sInfo, bets: bets };
-            });
-          });
-
-          return Promise.all(fetchPromises);
-        }).then(function (loadedRounds) {
-          state.recalcLoadedRounds = loadedRounds;
-          computeRecalcPreviewFromRounds(loadedRounds);
-          state.recalcBusy = false;
-          if (triggerBtn) triggerBtn.disabled = false;
-          haptic('success');
-        }).catch(function (err) {
-          state.recalcBusy = false;
-          if (triggerBtn) triggerBtn.disabled = false;
-          if (statusEl) statusEl.textContent = '重算失敗：' + ((err && err.message) ? err.message : String(err));
-          logCloudError('RecalcPreview', err);
-          toast('歷史重算預覽失敗', 'warn');
-        });
-      }
-
-      function applyRecalculatedSummary() {
-        if (state.recalcBusy || !state.recalcDraft) return;
-        if (!fb || !fbDb) {
-          toast('雲端尚未連線完成', 'warn');
-          return;
-        }
-        var applyBtn = document.getElementById('btn-recalc-apply');
-        if (!state.recalcApplyArmed) {
-          state.recalcApplyArmed = true;
-          clearTimeout(recalcArmTimer);
-          if (applyBtn) applyBtn.textContent = '再次點擊覆寫雲端（5秒內）';
-          toast('請再按一次確認覆寫雲端排行榜', 'warn');
-          recalcArmTimer = setTimeout(function () {
-            state.recalcApplyArmed = false;
-            if (applyBtn) applyBtn.textContent = '確認覆寫雲端排行';
-          }, 5000);
-          return;
-        }
-
-        clearTimeout(recalcArmTimer);
-        state.recalcApplyArmed = false;
-        state.recalcBusy = true;
-        if (applyBtn) {
-          applyBtn.disabled = true;
-          applyBtn.textContent = '正在寫入雲端...';
-        }
-
-        var sumId = getActiveSched().summaryId;
-        var payload = {
-          leaderboard: state.recalcDraft.leaderboard,
-          history: state.recalcDraft.history,
-          updatedAt: getNowMs(),
-          recalculatedAt: getNowMs()
-        };
-
-        withTimeout(fb.setDoc(summaryDocRef(sumId), payload), 15000, '覆寫雲端排行').then(function () {
-          state.recalcBusy = false;
-          resetRecalcUI();
-          haptic('success');
-          toast('已完成雲端歷史賠率與積分覆寫！全班排行已同步更新', 'success');
-        }, function (err) {
-          state.recalcBusy = false;
-          if (applyBtn) {
-            applyBtn.disabled = false;
-            applyBtn.textContent = '確認覆寫雲端排行';
-          }
-          logCloudError('RecalcApply', err);
-          toast('覆寫雲端失敗，請檢查連線後重試', 'warn');
-        });
       }
 
       /* ========================================================================
@@ -7941,6 +7323,15 @@
           helpBtn.addEventListener('click', function () {
             var hidden = formulaBox.classList.toggle('hidden');
             helpBtn.textContent = hidden ? '計分說明 ▾' : '計分說明 ▴';
+          });
+        }
+
+        var toggleCurveBtn = document.getElementById('btn-toggle-odds-curve');
+        if (toggleCurveBtn) {
+          toggleCurveBtn.addEventListener('click', function () {
+            state.showOddsCurve = !state.showOddsCurve;
+            toggleCurveBtn.textContent = state.showOddsCurve ? '收合曲線 ▴' : '賠率曲線 ▾';
+            renderTimePickers();
           });
         }
 
@@ -8137,30 +7528,6 @@
           toast('正在重新建立連線...', 'info');
           connectCloud();
         });
-        var healthBtn = document.getElementById('btn-health-check');
-        if (healthBtn) healthBtn.addEventListener('click', runSelfHealthCheck);
-        var exportBtn = document.getElementById('btn-export-json');
-        if (exportBtn) exportBtn.addEventListener('click', exportHistoryJson);
-        var clearCacheBtn = document.getElementById('btn-clear-cache');
-        if (clearCacheBtn) clearCacheBtn.addEventListener('click', handleClearLocalCache);
-        var recalcPreviewBtn = document.getElementById('btn-recalc-preview');
-        if (recalcPreviewBtn) recalcPreviewBtn.addEventListener('click', previewRecalculateHistory);
-        var recalcFilterCb = document.getElementById('recalc-exclude-anomalies');
-        if (recalcFilterCb) {
-          recalcFilterCb.addEventListener('change', function () {
-            if (state.recalcLoadedRounds) {
-              clearTimeout(recalcArmTimer);
-              state.recalcApplyArmed = false;
-              var applyBtn = document.getElementById('btn-recalc-apply');
-              if (applyBtn) applyBtn.textContent = '確認覆寫雲端排行';
-              computeRecalcPreviewFromRounds(state.recalcLoadedRounds);
-            }
-          });
-        }
-        var recalcCancelBtn = document.getElementById('btn-recalc-cancel');
-        if (recalcCancelBtn) recalcCancelBtn.addEventListener('click', resetRecalcUI);
-        var recalcApplyBtn = document.getElementById('btn-recalc-apply');
-        if (recalcApplyBtn) recalcApplyBtn.addEventListener('click', applyRecalculatedSummary);
 
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') closeAllModals();

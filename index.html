@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>今天要趕課</title>
-  <meta name="description" content="每週一、四、五 11:00–12:40 開放預測（精準到秒，可預測至 13:30），封盤前 10 分鐘暗盤保護，滿 3 人實名通報開獎與末名懲罰轉盤。" />
+  <meta name="description" content="每週一、四、五 11:00–13:00 開放預測（精準到秒，可預測 13:00–13:30），封盤前 10 分鐘暗盤保護，滿 3 人實名通報開獎與末名懲罰轉盤。" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="今天要趕課" />
   <meta property="og:title" content="今天要趕課" />
-  <meta property="og:description" content="每週一、四、五 11:00–12:40 開放預測（可預測至 13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。" />
+  <meta property="og:description" content="每週一、四、五 11:00–13:00 開放預測（可預測 13:00–13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。" />
   <meta property="og:url" content="https://chem-bet.vercel.app/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="今天要趕課" />
-  <meta name="twitter:description" content="每週一、四、五 11:00–12:40 開放預測（可預測至 13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。" />
+  <meta name="twitter:description" content="每週一、四、五 11:00–13:00 開放預測（可預測 13:00–13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。" />
 
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
@@ -2157,7 +2157,7 @@
           </div>
 
           <h2 id="idle-title" class="stage-title">等待下次開盤</h2>
-          <p id="idle-sub" class="stage-sub">每週一、四、五 11:00–12:40 開放預測（可預測至 13:30）。</p>
+          <p id="idle-sub" class="stage-sub">每週一、四、五 11:00–13:00 開放預測（可預測 13:00–13:30）。</p>
 
           <div id="idle-today-summary" class="settled-box hidden tnum">
             <div class="settled-row">
@@ -2206,7 +2206,7 @@
           </div>
 
           <div id="blackout-bet-banner" class="blackout-notice hidden">
-            <span>暗盤保密中（12:30–12:40）· 僅顯示個人預測，12:40 封盤後公開全班名單</span>
+            <span>暗盤保密中（12:50–13:00）· 僅顯示個人預測，13:00 封盤後公開全班名單</span>
           </div>
 
           <!-- 已送出後的個人預測憑證 -->
@@ -2274,7 +2274,7 @@
                 </div>
               </div>
               <div id="scale-arr" class="scrubber-scale tnum">
-                <span>12:40</span><span>13:05</span><span>13:30</span>
+                <span>13:00</span><span>13:15</span><span>13:30</span>
               </div>
               <div class="step-row-4 tnum">
                 <button type="button" data-target="arr" data-delta="-30" class="step-btn">−30秒</button>
@@ -2303,7 +2303,7 @@
                 </div>
               </div>
               <div id="scale-cls" class="scrubber-scale tnum">
-                <span>12:40</span><span>13:05</span><span>13:30</span>
+                <span>13:00</span><span>13:15</span><span>13:30</span>
               </div>
               <div class="step-row-4 tnum">
                 <button type="button" data-target="cls" data-delta="-30" class="step-btn">−30秒</button>
@@ -2325,7 +2325,7 @@
             <div id="odds-curve-card" class="odds-curve-card hidden">
               <div class="odds-curve-head">
                 <b>平滑動態賠率曲線</b>
-                <span id="odds-curve-sub">12:40–13:30 連續分布預覽</span>
+                <span id="odds-curve-sub">13:00–13:30 連續分布預覽</span>
               </div>
               <div class="odds-curve-legend">
                 <span><i class="arr-dot"></i>到教室時間</span>
@@ -2416,8 +2416,8 @@
         </div>
 
         <div id="blackout-roster-notice" class="blackout-roster-card hidden">
-          <div style="font-size:12.5px;font-weight:800;color:var(--ink);">暗盤保密中（12:30–12:40）</div>
-          <div style="font-size:11.5px;color:var(--ink-2);">封盤前 10 分鐘隱藏他人預測時間與賠率，12:40 封盤後準時公開。</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink);">暗盤保密中（12:50–13:00）</div>
+          <div style="font-size:11.5px;color:var(--ink-2);">封盤前 10 分鐘隱藏他人預測時間與賠率，13:00 封盤後準時公開。</div>
         </div>
 
         <div id="class-sentiment-bar" class="sentiment-grid hidden tnum">
@@ -2471,7 +2471,7 @@
             <span>排行榜</span>
           </div>
           <div id="seg-lb" class="seg">
-            <button type="button" data-lb="all" class="lb-tab seg-btn active">總積分</button>
+            <button type="button" data-lb="all" class="lb-tab seg-btn active">平均積分</button>
             <button type="button" data-lb="arrival" class="lb-tab seg-btn">猜到教室</button>
             <button type="button" data-lb="class" class="lb-tab seg-btn">猜開課</button>
             <button type="button" data-lb="today" class="lb-tab seg-btn">今日場</button>
@@ -2481,12 +2481,14 @@
 
         <div class="lb-guide-bar">
           <div class="lb-guide-top">
-            <span id="lb-tab-desc" style="font-weight:700;color:var(--ink);">累積積分</span>
+            <span id="lb-tab-desc" style="font-weight:700;color:var(--ink);">平均積分</span>
             <button id="btn-toggle-lb-help" type="button" class="lb-help-btn">計分說明 ▾</button>
           </div>
           <div id="lb-formula-box" class="lb-formula-box hidden">
+            <div>• <b>排行榜排序規則：</b>所有長期榜單皆依「平均分數（場均積分 = 累積總分 ÷ 出賽場次）」由高至低排序，出賽場次不同也能公平比較。</div>
+            <div>• <b>即時勝率規則：</b>完全不採計賠率，純粹依「目前時間（或已確認時間）與預測時間的相差秒數」即時計算，誤差越少勝率越高。</div>
             <div>• <b>單場排名規則：</b>以「到班誤差秒數＋開課誤差秒數」最小者獲勝；完全同秒視為並列，賠率不影響名次先後。</div>
-            <div>• <b>連續準度基礎分：</b>依總誤差秒數 $D$ 連續計算（$100 \div (1 + (D/600)^{1.5})$），0 秒誤差為 100 分，誤差越小分數越高。</div>
+            <div>• <b>連續準度基礎分：</b>依總誤差秒數 D 連續計算（100 ÷ (1 + (D/600)<sup>1.5</sup>)），0 秒誤差為 100 分，誤差越小分數越高。</div>
             <div>• <b>歷史到班平滑賠率與防反超封頂：</b>動態賠率（1.25x–8.50x）融合當場群眾核密度與過往歷史到班／開課時間分布（最高 40% 歷史權重，首場無歷史加成），對應給予 0%–5% 積分微調加成；且設有前一名動態封頂（最高至前一名減 0.01 分），四捨五入後最多與前一名同分並列，絕不反超。</div>
           </div>
         </div>
@@ -2613,11 +2615,11 @@
         </label>
         <label class="notify-check-item">
           <input id="notify-toggle-blackout" type="checkbox" checked />
-          <span>12:30 暗盤倒數</span>
+          <span>12:50 暗盤倒數</span>
         </label>
         <label class="notify-check-item">
           <input id="notify-toggle-lock" type="checkbox" checked />
-          <span>12:40 準時封盤</span>
+          <span>13:00 準時封盤</span>
         </label>
         <label class="notify-check-item">
           <input id="notify-toggle-settle" type="checkbox" checked />
@@ -2662,9 +2664,9 @@
         <button id="btn-close-rules" type="button" class="dialog-close">✕</button>
       </div>
       <ol class="rules-ol">
-        <li><b>開放與預測時間：</b>每週一、四、五 11:00–12:40 開放提交預測（精準到秒）。「到教室時間」與「開始上課時間」皆可預測 12:40:00–13:30:00，且開課不可早於到教室。</li>
-        <li><b>暗盤與封盤：</b>12:30 起進入封盤前 10 分鐘暗盤保密期（隱藏他人預測），12:40 準時封盤並公開全班名單。送出後座號與暱稱鎖定，封盤前皆可修改預測時間。</li>
-        <li><b>排名結算：</b>以「到教室誤差秒數＋開始上課誤差秒數」總和最小者獲勝；完全同秒視為並列。動態賠率僅影響積分微調，不改變名次先後。</li>
+        <li><b>開放與預測時間：</b>每週一、四、五 11:00–13:00 開放提交預測（精準到秒）。「到教室時間」與「開始上課時間」皆可預測 13:00:00–13:30:00，且開課不可早於到教室。</li>
+        <li><b>暗盤與封盤：</b>12:50 起進入封盤前 10 分鐘暗盤保密期（隱藏他人預測），13:00 準時封盤並公開全班名單。送出後座號與暱稱鎖定，封盤前皆可修改預測時間。</li>
+        <li><b>即時勝率與排名結算：</b>封盤後即時勝率純粹依「與目前時間的相差秒數」計算，不受賠率影響。單場排名以「到教室誤差秒數＋開始上課誤差秒數」最小者獲勝；長期排行榜一律依「場均平均分數」排序。</li>
         <li><b>歷史到班平滑賠率與防反超計分：</b>依全班預測密度並融入過往歷史到班時間與開課分布（最高 40% 歷史權重，首場無歷史加成）平滑計算 1.25x–8.50x 動態賠率；單場以誤差秒數計算連續準度基礎分（滿分 100），再依賠率給予最高 +5% 微調加成，並以「前一名得分 − 0.01」封頂，確保最高賠率四捨五入最多追平前一名而不反超。</li>
         <li><b>三人通報與懲罰轉盤：</b>老師提早到班、進教室、開始上課、流局或誤按撤銷，皆需滿 3 人實名通報確認；本場總誤差最大者將啟動末名懲罰轉盤。</li>
       </ol>
@@ -2770,7 +2772,6 @@
       var WEEKDAY_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
       var PUNISHMENT_RULES = [
-        { text: '安全', isSafe: true, color: '#15803d' },
         { text: '自願回答一題問題', isSafe: false, color: '#161922' },
         { text: '大家今天有問題就要點他', isSafe: false, color: '#e03e2d' },
         { text: '今天要問一個問題', isSafe: false, color: '#52586b' }
@@ -2780,14 +2781,14 @@
         {
           icon: '01',
           tag: 'STEP 01 / 04 · 精準到秒開盤與暗盤',
-          title: '每週一、四、五 11:00–12:40 開放預測',
-          desc: '拖曳游標滑桿（10 秒吸附）或按「±30秒／±1秒」微調秒數。送出後座號與暱稱雙鎖定；封盤前 10 分鐘（12:30–12:40）將進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。'
+          title: '每週一、四、五 11:00–13:00 開放預測',
+          desc: '拖曳游標滑桿（10 秒吸附）或按「±30秒／±1秒」微調秒數。送出後座號與暱稱雙鎖定；封盤前 10 分鐘（12:50–13:00）將進入暗盤保密期隱藏他人預測，自己仍可提交或修改時間。'
         },
         {
           icon: '02',
-          tag: 'STEP 02 / 04 · 統一預測至 13:30 與即時勝率',
-          title: '歷史到班平滑賠率、時間推移算即時勝率',
-          desc: '「到教室」與「開始上課」皆可預測 12:40:00–13:30:00。系統融合全班預測密度與過往歷史到班時間分布計算平滑動態賠率；封盤後會隨實際時鐘推進自動排除已過去的時間點，即時更新每個人奪冠機率。'
+          tag: 'STEP 02 / 04 · 統一預測 13:00–13:30 與即時勝率',
+          title: '歷史到班平滑賠率、依相差時間算即時勝率',
+          desc: '「到教室」與「開始上課」皆可預測 13:00:00–13:30:00。系統融合全班預測密度與過往歷史到班時間分布計算平滑動態賠率；封盤後則純粹依「目前時間與預測時間的相差秒數」即時計算每個人勝率，誤差越小勝率越高。'
         },
         {
           icon: '03',
@@ -3088,16 +3089,16 @@
           summaryId: 'summary',
           openHour: 11,
           openMin: 0,
-          closeHour: 12,
-          closeMin: 40,
+          closeHour: 13,
+          closeMin: 0,
           openSec: 11 * 3600,
-          blackoutSec: 12 * 3600 + 30 * 60,
-          closeSec: 12 * 3600 + 40 * 60,
+          blackoutSec: 12 * 3600 + 50 * 60,
+          closeSec: 13 * 3600,
           openLabel: '11:00',
-          closeLabel: '12:40',
-          arrMinSec: 12 * 3600 + 40 * 60,
+          closeLabel: '13:00',
+          arrMinSec: 13 * 3600,
           arrMaxSec: 13 * 3600 + 30 * 60,
-          clsMinSec: 12 * 3600 + 40 * 60,
+          clsMinSec: 13 * 3600,
           clsMaxSec: 13 * 3600 + 30 * 60,
           baselineSec: 13 * 3600,
           defaultArrSec: 13 * 3600 + 2 * 60,
@@ -3432,7 +3433,7 @@
           var manifestObj = {
             name: '今天要趕課',
             short_name: '今天要趕課',
-            description: '每週一、四、五 11:00–12:40 開放預測（可預測至 13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。',
+            description: '每週一、四、五 11:00–13:00 開放預測（可預測 13:00–13:30），動態賠率、秒級即時勝率與末名懲罰轉盤。',
             start_url: window.location.pathname || '/',
             scope: '/',
             display: 'standalone',
@@ -3671,19 +3672,19 @@
         if (phase === 'open' && now.totalSec >= sched.openSec && now.totalSec < sched.openSec + 12) {
           if (!state.notifiedMilestones[keyPrefix + 'open']) {
             state.notifiedMilestones[keyPrefix + 'open'] = true;
-            sendSystemPush('今天要趕課 · 11:00 開盤啦！', '快來預測老師到教室與開始上課秒數（可預測至 13:30，12:40 封盤）', 'open', 'open');
+            sendSystemPush('今天要趕課 · 11:00 開盤啦！', '快來預測老師到教室與開始上課秒數（可預測 13:00–13:30，13:00 封盤）', 'open', 'open');
           }
         }
         if (phase === 'open' && now.totalSec >= sched.blackoutSec && now.totalSec < sched.blackoutSec + 12) {
           if (!state.notifiedMilestones[keyPrefix + 'blackout']) {
             state.notifiedMilestones[keyPrefix + 'blackout'] = true;
-            sendSystemPush('今天要趕課 · 封盤前最後 10 分鐘！', '12:30 起已進入暗盤保密期，把握最後修改時間機會', 'blackout', 'blackout');
+            sendSystemPush('今天要趕課 · 封盤前最後 10 分鐘！', '12:50 起已進入暗盤保密期，把握最後修改時間機會', 'blackout', 'blackout');
           }
         }
         if (phase === 'locked' && now.totalSec >= sched.closeSec && now.totalSec < sched.closeSec + 12 && !isArrivedConfirmed()) {
           if (!state.notifiedMilestones[keyPrefix + 'lock']) {
             state.notifiedMilestones[keyPrefix + 'lock'] = true;
-            sendSystemPush('今天要趕課 · 12:40 已準時封盤！', '所有同學預測時間已公開，緊盯秒級即時勝率！', 'locked', 'lock');
+            sendSystemPush('今天要趕課 · 13:00 已準時封盤！', '所有同學預測時間已公開，緊盯秒級即時勝率！', 'locked', 'lock');
           }
         }
       }
@@ -3698,10 +3699,10 @@
           'UID:chem-bet-weekly-1100@chem-bet.vercel.app',
           'DTSTAMP:20261130T030000Z',
           'DTSTART;TZID=Asia/Taipei:20261130T110000',
-          'DTEND;TZID=Asia/Taipei:20261130T124000',
+          'DTEND;TZID=Asia/Taipei:20261130T130000',
           'RRULE:FREQ=WEEKLY;BYDAY=MO,TH,FR',
-          'SUMMARY:今天要趕課開盤預測（可預測至 13:30，12:40 封盤）',
-          'DESCRIPTION:開啟網站預測老師到教室與開始上課秒數（12:30 起進入暗盤保密）：https://chem-bet.vercel.app/',
+          'SUMMARY:今天要趕課開盤預測（可預測 13:00–13:30，13:00 封盤）',
+          'DESCRIPTION:開啟網站預測老師到教室與開始上課秒數（12:50 起進入暗盤保密）：https://chem-bet.vercel.app/',
           'URL:https://chem-bet.vercel.app/',
           'BEGIN:VALARM',
           'TRIGGER:-PT0M',
@@ -3709,9 +3710,9 @@
           'DESCRIPTION:今天要趕課 11:00 已開盤！',
           'END:VALARM',
           'BEGIN:VALARM',
-          'TRIGGER:PT90M',
+          'TRIGGER;RELATED=END:-PT10M',
           'ACTION:DISPLAY',
-          'DESCRIPTION:今天要趕課封盤前最後 10 分鐘（12:30 暗盤開始）！',
+          'DESCRIPTION:今天要趕課封盤前最後 10 分鐘（12:50 暗盤開始）！',
           'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
@@ -3727,7 +3728,7 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
         }, 300);
-        toast('已下載行事曆提醒檔（每週一四五 11:00 與 12:30 提醒）', 'success');
+        toast('已下載行事曆提醒檔（每週一四五 11:00 與 12:50 提醒）', 'success');
       }
 
       /* ========================================================================
@@ -3915,7 +3916,7 @@
         }
       }
 
-      function computeBetsOddsAndProb(bets, nowSec, sched, confirmedArrSec, priorHistoryOpt) {
+      function computeBetsOddsAndProb(bets, nowSec, sched, confirmedArrSec, priorHistoryOpt, confirmedClsSec) {
         if (!Array.isArray(bets) || !bets.length) return [];
         var activeSched = sched || getActiveSched();
         var n = bets.length;
@@ -3948,106 +3949,86 @@
           heatLabels[i] = roundedOdds <= 2.75 ? '熱門時段' : (roundedOdds <= 4.99 ? '一般時段' : '冷門時段');
         }
 
-        function integrateTimeDiffProb(fieldKey, minSec, maxSec, settledSec, fixedFieldKey, fixedTarget) {
+        /* 依據「相差的時間（秒數誤差）」計算即時勝率，完全不受賠率影響 */
+        function calcTimeDiffProbs(diffs, decaySec, isLocked) {
           var weights = new Array(n);
-          for (var k = 0; k < n; k++) weights[k] = 0;
-
-          if (settledSec !== null && settledSec !== undefined && !isNaN(Number(settledSec))) {
-            var target = Number(settledSec);
-            var bestDiff = Infinity;
-            for (var k0 = 0; k0 < n; k0++) {
-              var d0 = Math.abs(Number(bets[k0][fieldKey]) - target);
-              if (d0 < bestDiff) bestDiff = d0;
-            }
-            var winners = [];
+          if (n === 0) return weights;
+          var bestDiff = Infinity;
+          for (var k0 = 0; k0 < n; k0++) {
+            var d0 = Math.max(0, Number(diffs[k0]) || 0);
+            if (d0 < bestDiff) bestDiff = d0;
+          }
+          if (isLocked) {
+            var winners = 0;
             for (var k1 = 0; k1 < n; k1++) {
-              if (Math.abs(Number(bets[k1][fieldKey]) - target) === bestDiff) winners.push(k1);
+              if (Math.max(0, Number(diffs[k1]) || 0) === bestDiff) winners++;
             }
-            var share0 = winners.length ? (100 / winners.length) : 0;
-            for (var w0 = 0; w0 < winners.length; w0++) weights[winners[w0]] = share0;
+            var share = winners ? (100 / winners) : (100 / n);
+            for (var k2 = 0; k2 < n; k2++) {
+              weights[k2] = (Math.max(0, Number(diffs[k2]) || 0) === bestDiff) ? share : 0;
+            }
             return weights;
           }
-
-          var betSecs = new Array(n);
-          for (var bIdx = 0; bIdx < n; bIdx++) betSecs[bIdx] = Number(bets[bIdx][fieldKey]);
-
-          var startT = minSec;
-          var endT = Math.max(maxSec, startT + 60);
-          var stepT = 5;
-          var totalW = 0;
-
-          for (var t = startT; t <= endT; t += stepT) {
-            totalW += 1;
-            var minDiffAtT = Infinity;
-            var diffs = new Array(n);
-            var winnersAtT = 0;
-            for (var i0 = 0; i0 < n; i0++) {
-              diffs[i0] = Math.abs(betSecs[i0] - t) + (fixedFieldKey ? Math.abs(Number(bets[i0][fixedFieldKey]) - Number(fixedTarget)) : 0);
-              if (diffs[i0] < minDiffAtT) minDiffAtT = diffs[i0];
-            }
-            for (var i1 = 0; i1 < n; i1++) {
-              if (diffs[i1] === minDiffAtT) winnersAtT++;
-            }
-            var share = winnersAtT ? (1 / winnersAtT) : 0;
-            for (var i2 = 0; i2 < n; i2++) {
-              if (diffs[i2] === minDiffAtT) weights[i2] += share;
-            }
+          var tau = Math.max(30, Number(decaySec) || 120);
+          var sumW = 0;
+          for (var i0 = 0; i0 < n; i0++) {
+            var relDiff = Math.max(0, (Number(diffs[i0]) || 0) - bestDiff);
+            var w = Math.exp(-relDiff / tau);
+            weights[i0] = w;
+            sumW += w;
           }
-
-          if (totalW <= 0) {
-            var even = 100 / n;
-            for (var e0 = 0; e0 < n; e0++) weights[e0] = even;
-          } else {
-            for (var n0 = 0; n0 < n; n0++) weights[n0] = (weights[n0] / totalW) * 100;
+          for (var j0 = 0; j0 < n; j0++) {
+            weights[j0] = sumW > 0 ? (weights[j0] / sumW) * 100 : (100 / n);
           }
           return weights;
         }
 
         var hasConfirmedArr = confirmedArrSec !== null && confirmedArrSec !== undefined && !isNaN(Number(confirmedArrSec));
-        var safeNow = Number(nowSec) || activeSched.arrMinSec;
+        var hasConfirmedCls = confirmedClsSec !== null && confirmedClsSec !== undefined && !isNaN(Number(confirmedClsSec));
+        var numericNow = (nowSec !== null && nowSec !== undefined && !isNaN(Number(nowSec))) ? Number(nowSec) : null;
 
-        var forwardArrFloor = hasConfirmedArr
-          ? Number(confirmedArrSec)
-          : Math.max(activeSched.arrMinSec, Math.min(activeSched.arrMaxSec - 30, safeNow));
-
-        var arrProbs = integrateTimeDiffProb(
-          'arrivalSec',
-          forwardArrFloor,
-          activeSched.arrMaxSec,
-          hasConfirmedArr ? Number(confirmedArrSec) : null
-        );
-
-        var clsBaseFloor = hasConfirmedArr
-          ? Math.max(activeSched.clsMinSec, Number(confirmedArrSec))
-          : activeSched.clsMinSec;
-        var forwardClsFloor = Math.max(clsBaseFloor, Math.min(activeSched.clsMaxSec - 30, safeNow));
-
-        var clsProbs = integrateTimeDiffProb(
-          'classSec',
-          forwardClsFloor,
-          activeSched.clsMaxSec,
-          null,
-          hasConfirmedArr ? 'arrivalSec' : null,
-          hasConfirmedArr ? Number(confirmedArrSec) : null
-        );
-
-        var rawCombo = new Array(n);
-        var comboSum = 0;
-        for (var c0 = 0; c0 < n; c0++) {
-          rawCombo[c0] = hasConfirmedArr ? clsProbs[c0] : (0.5 * arrProbs[c0] + 0.5 * clsProbs[c0]);
-          comboSum += rawCombo[c0];
+        /* 開盤預覽時（未達 13:00 封盤且無即時時鐘）以歷史平均或預設時間為基準；封盤後即時以目前時鐘秒數計算相差時間 */
+        var isLiveClock = hasConfirmedArr || hasConfirmedCls || (numericNow !== null && numericNow >= activeSched.closeSec);
+        var safeNow = numericNow !== null ? numericNow : activeSched.defaultArrSec;
+        var expectedArrRef = activeSched.defaultArrSec;
+        var expectedClsRef = activeSched.defaultClsSec;
+        if (!isLiveClock && validHist.length > 0) {
+          var sumHA = 0;
+          var sumHC = 0;
+          for (var hi = 0; hi < validHist.length; hi++) {
+            sumHA += validHist[hi].a;
+            sumHC += validHist[hi].c;
+          }
+          expectedArrRef = Math.round(sumHA / validHist.length);
+          expectedClsRef = Math.round(sumHC / validHist.length);
         }
+
+        var arrTarget = hasConfirmedArr ? Number(confirmedArrSec) : (isLiveClock ? safeNow : expectedArrRef);
+        var clsTarget = hasConfirmedCls ? Number(confirmedClsSec) : (isLiveClock ? safeNow : expectedClsRef);
+
+        var arrDiffs = new Array(n);
+        var clsDiffs = new Array(n);
+        var comboDiffs = new Array(n);
+        for (var dIdx = 0; dIdx < n; dIdx++) {
+          arrDiffs[dIdx] = Math.abs(arrSecs[dIdx] - arrTarget);
+          clsDiffs[dIdx] = Math.abs(clsSecs[dIdx] - clsTarget);
+          comboDiffs[dIdx] = arrDiffs[dIdx] + clsDiffs[dIdx];
+        }
+
+        var arrProbs = calcTimeDiffProbs(arrDiffs, 120, hasConfirmedArr);
+        var clsProbs = calcTimeDiffProbs(clsDiffs, 120, hasConfirmedCls);
+        var comboDecay = hasConfirmedArr ? 120 : 180;
+        var comboProbs = calcTimeDiffProbs(comboDiffs, comboDecay, hasConfirmedArr && hasConfirmedCls);
 
         var results = new Array(n);
         for (var outIdx = 0; outIdx < n; outIdx++) {
-          var comboPct = comboSum > 0 ? (rawCombo[outIdx] / comboSum) * 100 : (100 / n);
           results[outIdx] = {
             bet: bets[outIdx],
             odds: oddsList[outIdx],
             heatLabel: heatLabels[outIdx],
             arrProbPct: arrProbs[outIdx],
             clsProbPct: clsProbs[outIdx],
-            comboProbPct: comboPct
+            comboProbPct: comboProbs[outIdx]
           };
         }
         return results;
@@ -4273,13 +4254,13 @@
           });
           var chartBets = simBets.slice();
           simBets.push({ seat: 999, nickname: 'draft', arrivalSec: arr, classSec: cls });
-          var metrics = computeBetsOddsAndProb(simBets, sched.arrMinSec, sched, null, validHist);
+          var metrics = computeBetsOddsAndProb(simBets, null, sched, null, validHist, null);
           if (state.showOddsCurve) {
             var curveSub = document.getElementById('odds-curve-sub');
             if (curveSub) {
               curveSub.textContent = validHist.length > 0
-                ? ('12:40–13:30 連續分布（含 ' + validHist.length + ' 場歷史到班分布）')
-                : '12:40–13:30 連續分布（首場無歷史資料）';
+                ? ('13:00–13:30 連續分布（含 ' + validHist.length + ' 場歷史到班分布）')
+                : '13:00–13:30 連續分布（首場無歷史資料）';
             }
             drawOddsTimeChart(sched, chartBets, arr, cls, validHist);
           }
@@ -5628,21 +5609,18 @@
           ctx.fillStyle = '#ffffff';
           var txt = PUNISHMENT_RULES[i].text;
           var labelR = r * 0.62;
-          if (txt === '安全') {
-            ctx.font = '800 16px -apple-system, sans-serif';
-            ctx.fillText(txt, labelR, 6);
-          } else if (txt === '自願回答一題問題') {
-            ctx.font = '800 11.5px -apple-system, sans-serif';
+          if (txt === '自願回答一題問題') {
+            ctx.font = '800 12.5px -apple-system, sans-serif';
             ctx.fillText('自願回答', labelR, -3);
-            ctx.fillText('一題問題', labelR, 12);
+            ctx.fillText('一題問題', labelR, 13);
           } else if (txt === '大家今天有問題就要點他') {
-            ctx.font = '800 10.5px -apple-system, sans-serif';
+            ctx.font = '800 11px -apple-system, sans-serif';
             ctx.fillText('大家今天有問題', labelR, -3);
-            ctx.fillText('就要點他', labelR, 12);
+            ctx.fillText('就要點他', labelR, 13);
           } else if (txt === '今天要問一個問題') {
-            ctx.font = '800 11.5px -apple-system, sans-serif';
+            ctx.font = '800 12.5px -apple-system, sans-serif';
             ctx.fillText('今天要問', labelR, -3);
-            ctx.fillText('一個問題', labelR, 12);
+            ctx.fillText('一個問題', labelR, 13);
           } else {
             ctx.font = '800 11px -apple-system, sans-serif';
             ctx.fillText(txt, labelR, 4);
@@ -5916,7 +5894,17 @@
 
         if (!isArr && ranked.length > 0) {
           var p2 = sess.punishment;
-          var rIdx = (p2 && typeof p2.ruleIndex === 'number') ? p2.ruleIndex : 0;
+          var rIdx = 0;
+          if (p2 && p2.ruleText) {
+            var matchedIdx = -1;
+            for (var pi = 0; pi < PUNISHMENT_RULES.length; pi++) {
+              if (PUNISHMENT_RULES[pi].text === p2.ruleText) { matchedIdx = pi; break; }
+            }
+            if (matchedIdx >= 0) rIdx = matchedIdx;
+            else if (typeof p2.ruleIndex === 'number') rIdx = ((p2.ruleIndex % PUNISHMENT_RULES.length) + PUNISHMENT_RULES.length) % PUNISHMENT_RULES.length;
+          } else if (p2 && typeof p2.ruleIndex === 'number') {
+            rIdx = ((p2.ruleIndex % PUNISHMENT_RULES.length) + PUNISHMENT_RULES.length) % PUNISHMENT_RULES.length;
+          }
           var rRule = PUNISHMENT_RULES[rIdx] || PUNISHMENT_RULES[0];
           var wheelCv = document.getElementById('punishment-wheel-cv');
           var verdictBox = document.getElementById('wheel-verdict-box');
@@ -5927,8 +5915,8 @@
             }
             spinPunishmentWheel(wheelCv, rIdx, targetSeat, function () {
               if (!verdictBox) return;
-              verdictBox.className = 'wheel-verdict ' + (rRule.isSafe ? 'is-safe' : 'is-punish');
-              verdictBox.textContent = rRule.isSafe ? ('結果：' + rRule.text + '（逃過一劫！）') : ('最終法則：' + rRule.text);
+              verdictBox.className = 'wheel-verdict is-punish';
+              verdictBox.textContent = '最終法則：' + rRule.text;
             });
           };
           runSpin();
@@ -6020,8 +6008,8 @@
           }
           spinPunishmentWheel(wheelCv, rIdx, demoSeat, function () {
             if (!verdictBox) return;
-            verdictBox.className = 'wheel-verdict ' + (rRule.isSafe ? 'is-safe' : 'is-punish');
-            verdictBox.textContent = rRule.isSafe ? ('結果：' + rRule.text + '（逃過一劫！）') : ('最終法則：' + rRule.text);
+            verdictBox.className = 'wheel-verdict is-punish';
+            verdictBox.textContent = '最終法則：' + rRule.text;
           });
         };
         runDemoSpin();
@@ -6169,7 +6157,7 @@
           if (state.session && state.session.settled && !state.session.cancelled) {
             document.getElementById('idle-eyebrow-text').textContent = '今日已開獎';
             idleTitleEl.textContent = '今日成績與轉盤已公布';
-            document.getElementById('idle-sub').textContent = '今日預測已圓滿結算，下次開盤為每週一、四、五 11:00–12:40。';
+            document.getElementById('idle-sub').textContent = '今日預測已圓滿結算，下次開盤為每週一、四、五 11:00–13:00（可預測 13:00–13:30）。';
             idleSum.classList.remove('hidden');
             var aSec = toSec(state.session.arrivalConfirmedSec !== undefined ? state.session.arrivalConfirmedSec : state.session.arrivalConfirmedMin, sched.defaultArrSec);
             var cSec = toSec(state.session.classConfirmedSec !== undefined ? state.session.classConfirmedSec : state.session.classConfirmedMin, sched.defaultClsSec);
@@ -6191,13 +6179,13 @@
           } else if (sched.isOpenDay && now.totalSec < sched.openSec) {
             document.getElementById('idle-eyebrow-text').textContent = '開盤倒數中';
             idleTitleEl.textContent = '今日 11:00 準時開盤';
-            document.getElementById('idle-sub').textContent = '開放時段 11:00–12:40（精準到秒，可預測至 13:30）。';
+            document.getElementById('idle-sub').textContent = '開放時段 11:00–13:00（精準到秒，可預測 13:00–13:30）。';
             idleSum.classList.add('hidden');
             punishSum.classList.add('hidden');
           } else {
             document.getElementById('idle-eyebrow-text').textContent = '休盤中';
             idleTitleEl.textContent = '等待下次開盤';
-            document.getElementById('idle-sub').textContent = '每週一、四、五 11:00–12:40 開放預測（可預測至 13:30）。';
+            document.getElementById('idle-sub').textContent = '每週一、四、五 11:00–13:00 開放預測（可預測 13:00–13:30）。';
             idleSum.classList.add('hidden');
             punishSum.classList.add('hidden');
           }
@@ -6251,9 +6239,9 @@
 
             var myOddsEl = document.getElementById('my-bet-odds');
             if (blackoutNow) {
-              myOddsEl.textContent = '暗盤保密中 · 12:40 公開賠率';
+              myOddsEl.textContent = '暗盤保密中 · 13:00 公開賠率';
             } else {
-              var myMetrics = computeBetsOddsAndProb(activeBets, sched.arrMinSec, sched, null);
+              var myMetrics = computeBetsOddsAndProb(activeBets, null, sched, null, undefined, null);
               var foundM = null;
               for (var mi = 0; mi < myMetrics.length; mi++) {
                 if (Number(myMetrics[mi].bet.seat) === Number(myBet.seat)) { foundM = myMetrics[mi]; break; }
@@ -6579,7 +6567,7 @@
         }
 
         var myBet = getMyBet();
-        var metrics = computeBetsOddsAndProb(state.betsToday, now.totalSec, sched, confArr);
+        var metrics = computeBetsOddsAndProb(state.betsToday, now.totalSec, sched, confArr, undefined, confCls);
         var rows = metrics.map(function (m) {
           var pct = mode === 'arrival' ? m.arrProbPct : (mode === 'class' ? m.clsProbPct : m.comboProbPct);
           var arrRef = confArr !== null ? confArr : now.totalSec;
@@ -6650,13 +6638,12 @@
                 '<span class="mono" style="font-size:12px;font-weight:700;color:var(--ink-3);flex-shrink:0;">' + r.bet.seat + '號</span>' +
                 '<span class="truncate" style="font-weight:700;font-size:13px;">' + esc(r.bet.nickname) + '</span>' +
                 (isMe ? '<span class="me-chip">我</span>' : '') +
-                '<span class="odds-tag shrink-0">' + r.odds.toFixed(2) + 'x</span>' +
               '</div>' +
               '<span class="mono shrink-0" style="font-size:14px;font-weight:800;color:' + (isMe ? 'var(--signal)' : 'var(--ink)') + ';">' + r.pct.toFixed(1) + '%</span>' +
             '</div>' +
             '<div class="prob-row-sub">' +
               '<span>預測 ' + fmtSec(r.bet.arrivalSec) + ' → ' + fmtSec(r.bet.classSec) + '</span>' +
-              '<span>目前誤差 ' + fmtDurationSec(r.diffSec) + '</span>' +
+              '<span>目前相差 ' + fmtDurationSec(r.diffSec) + '</span>' +
             '</div>' +
             '<div class="prob-track"><div class="prob-bar" style="width:' + Math.max(2, Math.min(100, r.pct)).toFixed(1) + '%;background:' + barColor + ';"></div></div>' +
           '</div>';
@@ -6707,7 +6694,7 @@
             return;
           }
           if (isPreLockBlackout(now)) {
-            listEl.innerHTML = '<div class="empty-cell">暗盤保密中，12:40 封盤後公開今日預測排行</div>';
+            listEl.innerHTML = '<div class="empty-cell">暗盤保密中，13:00 封盤後公開今日預測排行</div>';
             return;
           }
 
@@ -6760,10 +6747,10 @@
         }
 
         if (!rows.length) {
-          if (descEl) descEl.textContent = '累積積分排行（滿 3 人通報開獎後自動結算上榜）';
+          if (descEl) descEl.textContent = '平均積分排行（滿 3 人通報開獎後自動結算上榜）';
           if (mySummaryEl) mySummaryEl.classList.add('hidden');
           if (awardsEl) awardsEl.classList.add('hidden');
-          listEl.innerHTML = '<div class="empty-cell">尚無開獎紀錄，完成首場結算後將自動累積積分</div>';
+          listEl.innerHTML = '<div class="empty-cell">尚無開獎紀錄，完成首場結算後將自動計算平均分數</div>';
           return;
         }
 
@@ -6806,7 +6793,11 @@
           }
 
           var styleSorted = rows.slice().sort(function (a, b) {
-            return (Number(b.comboScore !== undefined ? b.comboScore : b.allScore) || 0) - (Number(a.comboScore !== undefined ? a.comboScore : a.allScore) || 0);
+            var ga = Math.max(1, Number(a.games) || 1);
+            var gb = Math.max(1, Number(b.games) || 1);
+            var avgA = (Number(a.comboScore !== undefined ? a.comboScore : a.allScore) || 0) / ga;
+            var avgB = (Number(b.comboScore !== undefined ? b.comboScore : b.allScore) || 0) / gb;
+            return avgB - avgA || a.seat - b.seat;
           });
           listEl.innerHTML = styleSorted.map(function (r) {
             var g = Math.max(1, Number(r.games) || 1);
@@ -6833,16 +6824,17 @@
 
         if (awardsEl) awardsEl.classList.add('hidden');
         if (descEl) {
-          if (tab === 'all') descEl.textContent = '全學期累積總積分（連續準度分 × 歷史平滑賠率微調，分數越高越前）';
-          else if (tab === 'arrival') descEl.textContent = '猜到教室專項積分（到教室準度分 × 歷史平滑賠率微調）';
-          else descEl.textContent = '猜開課專項積分（開始上課準度分 × 歷史平滑賠率微調）';
+          if (tab === 'all') descEl.textContent = '全學期平均積分排行（依單場平均得分由高至低排序，與出賽場次無關）';
+          else if (tab === 'arrival') descEl.textContent = '猜到教室平均積分排行（依到教室單場平均得分排序）';
+          else descEl.textContent = '猜開課平均積分排行（依開始上課單場平均得分排序）';
         }
 
         var scoredList = rows.map(function (r) {
           var g = Math.max(1, Number(r.games) || 1);
-          var score = tab === 'all'
+          var totalScore = tab === 'all'
             ? (r.comboScore !== undefined ? Number(r.comboScore) : (Number(r.allScore) || 0))
             : (tab === 'arrival' ? (Number(r.arrScore) || 0) : (Number(r.clsScore) || 0));
+          var avgScore = Math.round((totalScore / g) * 1000) / 1000;
           var avgDiffSec = tab === 'all'
             ? Math.round((r.totalDiffSec !== undefined ? Number(r.totalDiffSec) : (((Number(r.arrErr) || 0) + (Number(r.clsErr) || 0)) * 60)) / g)
             : (tab === 'arrival'
@@ -6853,13 +6845,14 @@
             seat: Number(r.seat),
             nickname: r.nickname,
             games: g,
-            score: Math.round(score * 100) / 100,
+            totalScore: Math.round(totalScore * 100) / 100,
+            avgScore: avgScore,
             avgDiffSec: avgDiffSec,
             avgOdds: avgOdds,
             winCount: Number(r.winCount) || 0
           };
         }).sort(function (a, b) {
-          return b.score - a.score || a.avgDiffSec - b.avgDiffSec || a.seat - b.seat;
+          return b.avgScore - a.avgScore || a.avgDiffSec - b.avgDiffSec || b.games - a.games || a.seat - b.seat;
         });
 
         if (mySummaryEl) {
@@ -6871,7 +6864,7 @@
             if (myRank >= 0) {
               var meItem = scoredList[myRank];
               mySummaryEl.innerHTML = '<div><div style="font-size:11px;color:var(--ink-2);">我的目前排名（' + meItem.seat + '號 ' + esc(meItem.nickname) + '）</div><div style="font-size:15px;font-weight:800;margin-top:2px;">第 ' + (myRank + 1) + ' 名 <span style="font-size:12px;font-weight:600;color:var(--ink-2);">/ ' + scoredList.length + ' 人 · 出賽 ' + meItem.games + ' 場</span></div></div>' +
-                '<div style="text-align:right;"><div style="font-size:17px;font-weight:800;color:var(--signal);" class="mono">' + formatScoreNum(meItem.score) + ' 分</div><div style="font-size:11px;color:var(--ink-2);">場均誤差 ' + fmtDurationSec(meItem.avgDiffSec) + '</div></div>';
+                '<div style="text-align:right;"><div style="font-size:17px;font-weight:800;color:var(--signal);" class="mono">場均 ' + formatScoreNum(meItem.avgScore) + ' 分</div><div style="font-size:11px;color:var(--ink-2);">場均誤差 ' + fmtDurationSec(meItem.avgDiffSec) + '</div></div>';
               mySummaryEl.classList.remove('hidden');
             } else {
               mySummaryEl.classList.add('hidden');
@@ -6898,8 +6891,8 @@
               '</div>' +
             '</div>' +
             '<div class="lb-row-right">' +
-              '<div class="lb-score-val ' + (idx === 0 ? 'is-top' : '') + '">' + formatScoreNum(r.score) + ' 分</div>' +
-              '<div class="lb-score-unit">場均 ' + (r.score / r.games).toFixed(1) + ' 分</div>' +
+              '<div class="lb-score-val ' + (idx === 0 ? 'is-top' : '') + '">' + formatScoreNum(r.avgScore) + ' 分</div>' +
+              '<div class="lb-score-unit">場均得分</div>' +
             '</div>' +
           '</div>';
         }).join('');
